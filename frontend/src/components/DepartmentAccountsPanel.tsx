@@ -241,7 +241,7 @@ export const DepartmentAccountsPanel: React.FC<DepartmentAccountsPanelProps> = (
   const visibleUsers = roleFilter === 'all' ? users : users.filter((u) => u.role === roleFilter);
 
   return (
-    <section className="sk-container" style={{ paddingTop: 28, paddingBottom: 42 }}>
+    <section className="sk-container sk-admin-section" style={{ paddingTop: 28, paddingBottom: 42 }}>
       <div className="sk-admin-head">
         <div>
           <h2 className="sk-admin-title">科室账号、邀请码与权限审计中心</h2>

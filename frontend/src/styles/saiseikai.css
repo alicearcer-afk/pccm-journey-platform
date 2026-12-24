@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'PccmHeroHand';
+  src: url('/fonts/hero-motto-wenkai.woff') format('woff');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* 济生会川口综合医院 REA 实测核心视觉 Token */
   --sk-blue: #0278c7;
@@ -372,7 +380,7 @@ textarea:focus-visible {
 
 .sk-hero-motto {
   margin: 0;
-  font-family: "Hannotate SC", "Klee", "HanziPen SC", "Kaiti SC", "STKaiti", serif;
+  font-family: "Hannotate SC", "PccmHeroHand", "Klee", "HanziPen SC", "Kaiti SC", "STKaiti", serif;
   font-size: clamp(42px, 4.7vw, 60px);
   font-weight: 800;
   line-height: 1.48;
@@ -2612,7 +2620,7 @@ textarea:focus-visible {
 ============================================================================ */
 .rea-wb-section {
   background: #ffffff;
-  padding: 40px 0 56px;
+  padding: 40px 24px 56px;
 }
 
 .rea-wb-section--sand-edge {
@@ -6965,7 +6973,7 @@ body {
   }
 
   .rea-sbs-side {
-    gap: 12px;
+    gap: 18px;
   }
 
   .rea-side-heading {
@@ -7052,8 +7060,8 @@ body {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto;
     align-items: center;
-    gap: 6px 8px;
-    padding: 8px 12px 0;
+    gap: 8px 10px;
+    padding: 9px 16px 0;
   }
 
   .sk-header-right {
@@ -7129,10 +7137,10 @@ body {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    margin: 0 -12px;
-    padding: 0 10px;
+    margin: 0 -16px;
+    padding: 0 14px;
     border-top: 1px solid #f0ece5;
-    gap: 2px;
+    gap: 4px;
   }
 
   .sk-nav-row::-webkit-scrollbar {
@@ -7184,7 +7192,7 @@ body {
 
   /* 顶部预警条紧凑布局 */
   .sk-top-alert-inner {
-    padding: 9px 12px;
+    padding: 10px 16px;
     gap: 8px;
   }
 
@@ -7213,15 +7221,17 @@ body {
   .sk-hero-content {
     flex-direction: column;
     align-items: stretch;
-    padding: 20px 16px 54px;
-    gap: 14px;
+    padding: 26px 20px 60px;
+    gap: 18px;
   }
 
   .sk-hero-motto {
-    font-size: clamp(26px, 7.6vw, 34px);
-    line-height: 1.38;
-    letter-spacing: 0.04em;
-    -webkit-text-stroke: 0.85px currentColor;
+    font-family: "PccmHeroHand", "Hannotate SC", "Kaiti SC", "STKaiti", cursive, serif;
+    font-size: clamp(28px, 7.8vw, 36px);
+    font-weight: 700;
+    line-height: 1.44;
+    letter-spacing: 0.06em;
+    -webkit-text-stroke: 0.35px currentColor;
   }
 
   .sk-hero-motto > span:nth-child(2) {
@@ -7327,20 +7337,20 @@ body {
   }
 
   .sk-portal-dock-band {
-    padding: 14px 12px 24px;
-    border-radius: 0 0 26px 26px;
+    padding: 18px 18px 28px;
+    border-radius: 0 0 28px 28px;
   }
 
   .sk-portal-dock {
     margin-top: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 
   .sk-portal-card {
-    padding: 14px 10px 12px;
-    border-radius: 14px;
-    gap: 6px;
+    padding: 16px 12px 14px;
+    border-radius: 16px;
+    gap: 7px;
   }
 
   .sk-portal-icon-ring {
@@ -7363,7 +7373,7 @@ body {
   }
 
   .sk-auth-header-inner {
-    padding: 10px 12px;
+    padding: 12px 16px;
     gap: 10px;
   }
 
@@ -7382,7 +7392,7 @@ body {
   }
 
   .sk-auth-main {
-    padding: 16px 12px calc(32px + env(safe-area-inset-bottom));
+    padding: 20px 18px calc(36px + env(safe-area-inset-bottom));
   }
 
   .sk-auth-shell {
@@ -7405,24 +7415,41 @@ body {
     font-size: 20px;
   }
 
-  /* 5. 四方工作台、通用网格与账号管理适配 */
+  /* 5. 四方工作台、通用网格与账号管理适配（充足左右呼吸留白，不贴屏幕边） */
   .sk-band-white {
-    padding: 28px 12px;
+    padding: 32px 18px;
   }
 
   .sk-band-sand {
     border-radius: 22px;
-    margin: 8px 6px;
-    padding: 22px 12px;
+    margin: 14px 14px;
+    padding: 24px 16px;
   }
 
   .rea-wb-section {
-    padding-top: 18px;
-    padding-bottom: 28px;
+    padding: 26px 18px 48px;
+  }
+
+  .sk-admin-section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .rea-sbs-layout {
+    gap: 24px;
+  }
+
+  .rea-side-box {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .rea-dept-intake-cta {
+    padding: 15px 16px;
   }
 
   .sk-section-header {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     gap: 12px;
   }
 
@@ -7524,12 +7551,12 @@ body {
 
   /* 6. 旅程地图、四代家谱与泳道矩阵 */
   .jm-mist-band {
-    padding: 28px 10px;
+    padding: 28px 16px;
   }
 
   .jm-island {
-    padding: 20px 14px;
-    border-radius: 18px;
+    padding: 22px 16px;
+    border-radius: 20px;
   }
 
   .jm-island-head {
@@ -8074,15 +8101,22 @@ html.elder-mode .sk-pagetop-ico {
 
 @media screen and (max-width: 767px) {
   .sk-pagetop-btn {
-    bottom: max(25px, env(safe-area-inset-bottom));
-    right: 12px;
-    width: 50px;
-    height: 50px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    background-color: rgba(3, 141, 216, 0.9);
+    box-shadow: 0 4px 14px rgba(2, 120, 199, 0.24);
+  }
+
+  .sk-pagetop-ico {
+    width: 17px;
+    height: 17px;
   }
 
   html.elder-mode .sk-pagetop-btn {
-    width: 56px;
-    height: 56px;
+    width: 52px;
+    height: 52px;
   }
 }
 
