@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Box, Gamepad2, Maximize2, Minimize2, Pause, Play, StepForward } from 'lucide-react';
+import { Box, Clock, Gamepad2, Maximize2, Minimize2, Pause, Play, RotateCcw, StepForward } from 'lucide-react';
 import { AppState, PatientRecord, apiRequest } from '../api';
 import {
   CharacterId,
   HotspotId,
   InteractionChoice,
   ROOM_HOTSPOTS,
+  TimeOfDay,
 } from '../b6/dayScripts';
 import { buildDynamicDayScripts } from '../b6/patientDynamicScripts';
 import {
@@ -24,13 +25,23 @@ interface B6ReplaySectionProps {
   onStateUpdated?: (next: AppState, toastMsg?: string) => void;
 }
 
+const TOD_LABELS: Record<TimeOfDay, string> = {
+  morning: '上午',
+  noon: '中午',
+  afternoon: '下午',
+  evening: '晚间',
+};
+
 export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onStateUpdated }) => {
   const [viewMode, setViewMode] = useState<'2d' | '3d'>('2d');
   const [isStageFullscreen, setIsStageFullscreen] = useState(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [dayIndex, setDayIndex] = useState(3);
-  const [beatIndex, setBeatIndex] = useState(2);
+  const [beatIndex, setBeatIndex] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(false);
+  const [dayDemoCompleted, setDayDemoCompleted] = useState(false);
+  const [directorNonce, setDirectorNonce] = useState(0);
+  const [beatProgressPct, setBeatProgressPct] = useState(0);
   const [selectedHotspot, setSelectedHotspot] = useState<HotspotId | null>(null);
   const [customDialogue, setCustomDialogue] = useState<{
     speaker: CharacterId;
@@ -80,36 +91,92 @@ export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onSta
     };
   }, [customDialogue, activeBeat]);
 
-  const selectDay = (idx: number) => {
+  const selectDay = useCallback((idx: number, autoStart = false) => {
     setDayIndex(idx);
     setBeatIndex(0);
     setSelectedHotspot(null);
     setCustomDialogue(null);
-    setIsAutoPlay(false);
-  };
+    setDayDemoCompleted(false);
+    setBeatProgressPct(0);
+    setIsAutoPlay(autoStart);
+    if (autoStart) {
+      setDirectorNonce((n) => n + 1);
+    }
+  }, []);
 
-  const selectBeat = useCallback((idx: number) => {
+  const selectBeat = useCallback((idx: number, triggerDirector = true) => {
     setBeatIndex(idx);
     setCustomDialogue(null);
+    setDayDemoCompleted(false);
+    setBeatProgressPct(0);
     const b = dayScripts[safeDayIndex]?.beats[idx];
     if (b) setSelectedHotspot(b.focusTarget);
+    if (triggerDirector) {
+      setDirectorNonce((n) => n + 1);
+    }
   }, [dayScripts, safeDayIndex]);
+
+  const pauseAutoPlay = useCallback(() => {
+    setIsAutoPlay(false);
+  }, []);
+
+  const toggleAutoPlayDay = useCallback(() => {
+    setIsAutoPlay((prev) => {
+      if (prev) {
+        return false;
+      }
+      // 开启「演示这一天」：若已在当天最后一段或演示完毕，则自动从上午第一时段重头完整演示
+      const shouldRestart = dayDemoCompleted || beatIndex >= dayScript.beats.length - 1;
+      const startIdx = shouldRestart ? 0 : beatIndex;
+      setDayDemoCompleted(false);
+      setBeatProgressPct(0);
+      setBeatIndex(startIdx);
+      setCustomDialogue(null);
+      const b = dayScript.beats[startIdx];
+      if (b) setSelectedHotspot(b.focusTarget);
+      setDirectorNonce((n) => n + 1);
+      return true;
+    });
+  }, [beatIndex, dayDemoCompleted, dayScript.beats]);
 
   const handleNextBeat = useCallback(() => {
     if (beatIndex < dayScript.beats.length - 1) {
-      selectBeat(beatIndex + 1);
-    } else if (safeDayIndex < dayScripts.length - 1) {
-      selectDay(safeDayIndex + 1);
-    } else {
+      selectBeat(beatIndex + 1, true);
+    } else if (isAutoPlay) {
+      // 自动演示完整跑完这一天的全部时段后，优雅停在本天终点并提示可重播或进入下一天
       setIsAutoPlay(false);
+      setDayDemoCompleted(true);
+      setBeatProgressPct(100);
+    } else if (safeDayIndex < dayScripts.length - 1) {
+      selectDay(safeDayIndex + 1, false);
+    } else {
+      selectBeat(0, true);
     }
-  }, [beatIndex, safeDayIndex, dayScript.beats.length, dayScripts.length, selectBeat]);
+  }, [beatIndex, dayScript.beats.length, dayScripts.length, isAutoPlay, safeDayIndex, selectBeat, selectDay]);
 
+  // 2D 与 3D 统一自动播放节奏引擎（按当段台词字数动态给足 5.8s - 8.6s 舒适阅读与运镜时间）
   useEffect(() => {
-    if (!isAutoPlay || viewMode !== '2d') return;
-    const t = window.setInterval(handleNextBeat, 5200);
-    return () => window.clearInterval(t);
-  }, [isAutoPlay, viewMode, handleNextBeat]);
+    if (!isAutoPlay) {
+      return;
+    }
+    const durationMs = Math.max(5800, Math.min(8600, 3400 + activeBeat.dialogue.length * 75));
+    const startedAt = performance.now();
+    setBeatProgressPct(0);
+
+    const progTimer = window.setInterval(() => {
+      const pct = Math.min(100, ((performance.now() - startedAt) / durationMs) * 100);
+      setBeatProgressPct(pct);
+    }, 80);
+
+    const nextTimer = window.setTimeout(() => {
+      handleNextBeat();
+    }, durationMs);
+
+    return () => {
+      window.clearInterval(progTimer);
+      window.clearTimeout(nextTimer);
+    };
+  }, [isAutoPlay, safeDayIndex, beatIndex, viewMode, activeBeat.dialogue.length, handleNextBeat]);
 
   useEffect(() => {
     if (!isStageFullscreen) return;
@@ -296,7 +363,7 @@ export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onSta
             )}
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-            <div style={{ display: 'inline-flex', background: '#ffffff', padding: 3, borderRadius: 10, border: '1px solid #dfdbd5', gap: 3 }}>
+            <div style={{ display: 'inline-flex', background: '#ffffff', padding: 3, borderRadius: 10, border: '1px solid #d8e4ee', gap: 3 }}>
               <button
                 type="button"
                 onClick={() => setViewMode('2d')}
@@ -336,18 +403,29 @@ export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onSta
                 3D
               </button>
             </div>
-            {viewMode === '2d' && (
-              <>
-                <button type="button" className="sk-btn-ghost" onClick={() => setIsAutoPlay((v) => !v)}>
-                  {isAutoPlay ? <Pause size={14} /> : <Play size={14} />}
-                  {isAutoPlay ? '暂停回放' : '自动播放'}
-                </button>
-                <button type="button" className="sk-btn-ghost" onClick={handleNextBeat}>
-                  <StepForward size={14} />
-                  下一时段
-                </button>
-              </>
-            )}
+            <button
+              type="button"
+              className="sk-btn-ghost"
+              onClick={toggleAutoPlayDay}
+              style={
+                isAutoPlay
+                  ? {
+                      background: viewMode === '3d' ? '#1E876C' : '#9C5620',
+                      color: '#ffffff',
+                      borderColor: 'transparent',
+                    }
+                  : undefined
+              }
+            >
+              {isAutoPlay ? <Pause size={14} /> : <Play size={14} />}
+              {isAutoPlay
+                ? `暂停演示 (${beatIndex + 1}/${dayScript.beats.length})`
+                : '自动播放这一天'}
+            </button>
+            <button type="button" className="sk-btn-ghost" onClick={handleNextBeat}>
+              <StepForward size={14} />
+              下一时段
+            </button>
             <button
               type="button"
               className="sk-btn-ghost"
@@ -361,17 +439,17 @@ export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onSta
         </div>
 
         {/* 按住院天数动态生成的选择横条 */}
-        <div className="b6-day-strip" style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 12 }}>
+        <div className="b6-day-strip" style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 10 }}>
           {dayScripts.map((d, idx) => (
             <button
               key={`${patient?.id ?? 'demo'}-${d.day}-${d.dateLabel}`}
               type="button"
-              onClick={() => selectDay(idx)}
+              onClick={() => selectDay(idx, false)}
               style={{
                 flexShrink: 0,
                 padding: '8px 14px',
                 borderRadius: 14,
-                border: idx === safeDayIndex ? '2px solid #0278C7' : '1px solid #dfdbd5',
+                border: idx === safeDayIndex ? '2px solid #0278C7' : '1px solid #d8e4ee',
                 background: idx === safeDayIndex ? '#eef7fd' : '#ffffff',
                 textAlign: 'left',
               }}
@@ -384,6 +462,108 @@ export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onSta
               </div>
             </button>
           ))}
+        </div>
+
+        {/* 当日时段演示进度条（2D 与 3D 通用，支持点击任意时段跳转或一键看完整天演示） */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            flexWrap: 'wrap',
+            marginBottom: 10,
+            padding: '8px 12px',
+            borderRadius: 14,
+            background: '#ffffff',
+            border: '1px solid #dce6f0',
+          }}
+        >
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 5,
+              fontSize: 12,
+              fontWeight: 700,
+              color: isAutoPlay ? (viewMode === '3d' ? '#1E876C' : '#9C5620') : '#4b6178',
+              flexShrink: 0,
+            }}
+          >
+            <Clock size={13} />
+            {isAutoPlay ? '正在演示当日进程' : `${dayScript.dateLabel} 当日时段`}
+          </span>
+          <div style={{ display: 'flex', gap: 6, flex: 1, overflowX: 'auto', alignItems: 'center' }}>
+            {dayScript.beats.map((b, idx) => {
+              const isCur = idx === beatIndex;
+              const isPast = idx < beatIndex;
+              const accent = viewMode === '3d' ? '#1E876C' : '#9C5620';
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => {
+                    selectBeat(idx, true);
+                  }}
+                  style={{
+                    position: 'relative',
+                    overflow: 'hidden',
+                    flexShrink: 0,
+                    padding: '5px 11px',
+                    borderRadius: 999,
+                    border: isCur ? `1.5px solid ${accent}` : '1px solid #dce6f0',
+                    background: isCur ? (viewMode === '3d' ? '#eaf7f2' : '#fdf4e7') : isPast ? '#f4f8fb' : '#ffffff',
+                    color: isCur ? accent : '#395168',
+                    fontSize: 12,
+                    fontWeight: isCur ? 700 : 500,
+                    cursor: 'pointer',
+                  }}
+                >
+                  {isCur && isAutoPlay && (
+                    <span
+                      style={{
+                        position: 'absolute',
+                        left: 0,
+                        bottom: 0,
+                        height: 3,
+                        width: `${beatProgressPct}%`,
+                        background: accent,
+                        transition: 'width 0.1s linear',
+                      }}
+                    />
+                  )}
+                  <span className="num-tabular" style={{ marginRight: 5, opacity: 0.85 }}>
+                    {TOD_LABELS[b.timeOfDay]} {b.time}
+                  </span>
+                  <span>{b.title}</span>
+                </button>
+              );
+            })}
+          </div>
+          {dayDemoCompleted && (
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+              <span style={{ fontSize: 12, fontWeight: 700, color: '#166a54' }}>本日演示完成</span>
+              <button
+                type="button"
+                className="sk-btn-ghost"
+                style={{ padding: '4px 10px', fontSize: 12 }}
+                onClick={() => selectDay(safeDayIndex, true)}
+              >
+                <RotateCcw size={12} />
+                重播本日
+              </button>
+              {safeDayIndex < dayScripts.length - 1 && (
+                <button
+                  type="button"
+                  className="sk-btn-ghost"
+                  style={{ padding: '4px 10px', fontSize: 12, background: '#0278C7', color: '#fff', borderColor: '#0278C7' }}
+                  onClick={() => selectDay(safeDayIndex + 1, true)}
+                >
+                  <Play size={12} />
+                  继续演示下一天
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         {/* 100% 全宽沉浸式舞台（支持手机横屏全屏沉浸体验） */}
@@ -415,6 +595,9 @@ export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onSta
               npcMessages={npcMessages}
               characters={characters}
               patientNickname={patientNick}
+              isAutoPlay={isAutoPlay}
+              directorNonce={directorNonce}
+              onPauseAutoPlay={pauseAutoPlay}
               onSelectHotspot={handleSelectHotspot}
               onNextBeat={handleNextBeat}
               onSendMessage={(npc, content) => handleSendNpcMessage(npc, content, '2d')}
@@ -427,6 +610,9 @@ export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onSta
               npcMessages={npcMessages}
               characters={characters}
               patientNickname={patientNick}
+              isAutoPlay={isAutoPlay}
+              directorNonce={directorNonce}
+              onPauseAutoPlay={pauseAutoPlay}
               onBeatChange={(idx) => setBeatIndex(idx)}
               onSendMessage={(npc, content) => handleSendNpcMessage(npc, content, '3d')}
             />

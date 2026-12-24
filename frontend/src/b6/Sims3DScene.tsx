@@ -63,6 +63,9 @@ interface Sims3DSceneProps {
   npcMessages: NpcMessage[];
   characters?: Record<CharacterId, CharacterMeta>;
   patientNickname?: string;
+  isAutoPlay?: boolean;
+  directorNonce?: number;
+  onPauseAutoPlay?: () => void;
   onBeatChange?: (beatIndex: number) => void;
   onSendMessage: (targetNpc: NpcRecipientId, content: string) => NpcMessage;
 }
@@ -251,6 +254,9 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
   npcMessages,
   characters,
   patientNickname = '老陈',
+  isAutoPlay = false,
+  directorNonce = 0,
+  onPauseAutoPlay,
   onBeatChange,
   onSendMessage,
 }) => {
@@ -262,6 +268,13 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
   const [inBedPosture, setInBedPosture] = useState<boolean>(!dayScript.canWalkFreely);
   const inBedPostureRef = useRef<boolean>(!dayScript.canWalkFreely);
   const togglePostureActionRef = useRef<((toBed: boolean) => void) | null>(null);
+  const directorFocusBeatRef = useRef<((beat: StoryBeat) => void) | null>(null);
+  const activeBeatRef = useRef<StoryBeat>(activeBeat);
+  activeBeatRef.current = activeBeat;
+  const isAutoPlayRef = useRef<boolean>(isAutoPlay);
+  isAutoPlayRef.current = isAutoPlay;
+  const onPauseAutoPlayRef = useRef(onPauseAutoPlay);
+  onPauseAutoPlayRef.current = onPauseAutoPlay;
 
   const [nearbyPrompt, setNearbyPrompt] = useState<{ id: HotspotId; label: string } | null>(null);
   const [hoverLabel, setHoverLabel] = useState<string | null>(null);
@@ -295,6 +308,12 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
   useEffect(() => {
     perspectiveRef.current = perspective;
   }, [perspective]);
+
+  // 自动播放或外部点击「下一时段」/时段导览条时，平滑驱动 3D 运镜、时辰光影与对话展示（零闪屏）
+  useEffect(() => {
+    if (!isAutoPlay && directorNonce === 0) return;
+    directorFocusBeatRef.current?.(activeBeat);
+  }, [activeBeat.id, isAutoPlay, directorNonce, activeBeat]);
 
   const openConversation = (targetId: HotspotId, beatListPos = 0) => {
     const conv = buildConversationForTarget(dayScript, targetId, beatListPos);
@@ -353,20 +372,18 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     if (!container) return;
 
     const isWard = dayScript.roomType === 'ward';
-    const tod = activeBeat.timeOfDay;
-    const isEvening = tod === 'evening';
+    const initialTod = activeBeatRef.current.timeOfDay;
+    const isEvening = initialTod === 'evening';
 
     const scene = new THREE.Scene();
     const brightBgHex = isWard ? '#EEF6FC' : '#E6EEF6';
+    const afternoonBgHex = '#F4EAE0';
     const dimBgHex = '#232D42';
-    const bgMap = {
-      morning: isWard ? '#EBF4FA' : '#E2EAF2',
-      noon: isWard ? '#EFF7FC' : '#E6EEF5',
-      afternoon: '#F4EAE0',
-      evening: inBedPostureRef.current ? dimBgHex : brightBgHex,
-    };
-    const bgColor = new THREE.Color(bgMap[tod]);
-    const brightBgColor = new THREE.Color(tod === 'afternoon' ? '#F4EAE0' : brightBgHex);
+    const bgColor = new THREE.Color(
+      initialTod === 'afternoon' ? afternoonBgHex : isEvening && inBedPostureRef.current ? dimBgHex : brightBgHex
+    );
+    const brightBgColor = new THREE.Color(brightBgHex);
+    const afternoonBgColor = new THREE.Color(afternoonBgHex);
     const dimBgColor = new THREE.Color(dimBgHex);
     scene.background = bgColor;
     scene.fog = new THREE.Fog(bgColor.clone(), 18, 36);
@@ -416,7 +433,7 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     scene.add(hemi);
 
     const sun = new THREE.DirectionalLight(
-      tod === 'afternoon' ? '#FFD8A4' : isEvening ? '#93AEE6' : '#FFF6E5',
+      initialTod === 'afternoon' ? '#FFD8A4' : isEvening ? '#93AEE6' : '#FFF6E5',
       isEvening ? 0.52 : 1.18
     );
     sun.position.set(5.4, 8.2, 4.4);
@@ -624,13 +641,13 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     }
 
     if (!isEvening) {
-      const sunbeamTex = createWindowSunbeamTexture(tod === 'afternoon' ? '#FFE2A8' : '#FFF9E2');
+      const sunbeamTex = createWindowSunbeamTexture(initialTod === 'afternoon' ? '#FFE2A8' : '#FFF9E2');
       const sunbeam = new THREE.Mesh(
         new THREE.PlaneGeometry(2.8, 2.6),
         new THREE.MeshBasicMaterial({
           map: sunbeamTex,
           transparent: true,
-          opacity: tod === 'afternoon' ? 0.14 : 0.1,
+          opacity: initialTod === 'afternoon' ? 0.14 : 0.1,
           depthWrite: false,
           blending: THREE.AdditiveBlending,
         })
@@ -660,7 +677,7 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
 
     const viewPlaneMat = new THREE.MeshBasicMaterial({
       map: parkTex,
-      color: isEvening && inBedPostureRef.current ? '#4C6494' : tod === 'afternoon' ? '#FFF0D6' : '#FFFFFF',
+      color: isEvening && inBedPostureRef.current ? '#4C6494' : initialTod === 'afternoon' ? '#FFF0D6' : '#FFFFFF',
     });
     const viewPlane = new THREE.Mesh(new THREE.PlaneGeometry(winW, winH), viewPlaneMat);
     viewPlane.position.z = 0.01;
@@ -734,7 +751,7 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
 
     // 日间柔和斜射体积晨光束（极具 Sims 4 阳光明媚治愈感！）
     if (!isEvening) {
-      const shafts = createSimsSunShafts(tod === 'afternoon' ? '#FFE4B0' : '#FFF8E2');
+      const shafts = createSimsSunShafts(initialTod === 'afternoon' ? '#FFE4B0' : '#FFF8E2');
       shafts.position.set(-0.25, -winH / 2 - 0.35, 0.12);
       winGroup.add(shafts);
     }
@@ -811,12 +828,13 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     headwall.position.set(0.55, 1.88, -roomD / 2 + 0.18);
     scene.add(headwall);
 
-    const clockTex = createClockTexture(activeBeat.time);
+    let clockTex = createClockTexture(activeBeatRef.current.time);
+    const clockFaceMat = new THREE.MeshStandardMaterial({ map: clockTex, roughness: 0.45 });
     const clockMesh = new THREE.Mesh(
       new THREE.CylinderGeometry(0.38, 0.38, 0.07, 36),
       [
         new THREE.MeshStandardMaterial({ color: '#CBD5E1', metalness: 0.5, roughness: 0.3 }),
-        new THREE.MeshStandardMaterial({ map: clockTex, roughness: 0.45 }),
+        clockFaceMat,
         new THREE.MeshStandardMaterial({ color: '#CBD5E1', roughness: 0.4 }),
       ]
     );
@@ -1225,6 +1243,114 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     };
     togglePostureActionRef.current = setPosture;
 
+    // 3D 自动演示导演函数：根据当前时段零闪屏更新挂钟、平滑转身/走位、弹出简洁对话并释放表情气泡
+    const focusBeatDirector = (beat: StoryBeat) => {
+      // 实时刷新墙面挂钟指针至该时段真实时间
+      const nextClockTex = createClockTexture(beat.time);
+      clockFaceMat.map = nextClockTex;
+      clockFaceMat.needsUpdate = true;
+      clockTex.dispose();
+      clockTex = nextClockTex;
+
+      // 优先锁定当段主讲 NPC，其次锁定关注道具
+      const preferredIds: HotspotId[] = [];
+      if (beat.actor !== 'chen') preferredIds.push(beat.actor);
+      if (beat.focusTarget) preferredIds.push(beat.focusTarget);
+      if (beat.title.includes('风筝')) preferredIds.push('wallArt', 'grandson');
+      preferredIds.push('nurse', 'bed');
+
+      const entry =
+        preferredIds
+          .map((pid) => interactables.find((it) => it.id === pid))
+          .find((found): found is InteractableEntry => Boolean(found)) ?? interactables[0];
+
+      const shouldRestInBed =
+        !isWard &&
+        (beat.focusTarget === 'bed' || (beat.timeOfDay === 'evening' && beat.actor === 'chen'));
+
+      if (shouldRestInBed) {
+        inBedPostureRef.current = true;
+        setInBedPosture(true);
+        moveTarget = null;
+        pendingTalkTarget = null;
+        fpPos.copy(BED_EYE_POS);
+        fpTargetYaw = dayScript.day === 4 ? Math.PI + 0.52 : Math.PI + 0.18;
+        fpTargetPitch = -0.14;
+        syncVisibilityForMode();
+      } else if (entry) {
+        const shouldWalkToTarget =
+          isWard ||
+          !inBedPostureRef.current ||
+          entry.id === 'whiteboard' ||
+          entry.id === 'radio' ||
+          entry.id === 'walker';
+
+        if (shouldWalkToTarget) {
+          if (inBedPostureRef.current) {
+            inBedPostureRef.current = false;
+            setInBedPosture(false);
+            fpPos.set(0.55, 1.58, 0.78);
+            syncVisibilityForMode();
+          }
+          const [tx, tz] = clampPlayerPos(entry.standPoint.x, entry.standPoint.z);
+          const dist = Math.hypot(fpPos.x - tx, fpPos.z - tz);
+          if (dist > 0.35) {
+            moveTarget = new THREE.Vector3(tx, 0, tz);
+            pendingTalkTarget = null;
+            moveRing.position.set(tx, 0.03, tz);
+            moveRingFade = 0.85;
+          }
+          const dx = entry.pos.x - tx;
+          const dz = entry.pos.z - tz;
+          const dy = entry.lookY - 1.58;
+          const horiz = Math.max(0.25, Math.hypot(dx, dz));
+          fpTargetYaw = Math.atan2(-dx, -dz);
+          fpTargetPitch = THREE.MathUtils.clamp(Math.atan2(dy, horiz), -0.45, 0.45);
+        } else {
+          // ICU 卧床期间：平滑转头自然望向床旁医护、监护仪、风筝画或隔玻璃招手的亲人
+          lookAtPointSmooth(new THREE.Vector3(entry.pos.x, entry.lookY, entry.pos.z));
+        }
+      }
+
+      const targetId = entry?.id ?? beat.focusTarget;
+      const beatIdx = dayScript.beats.findIndex((b) => b.id === beat.id);
+      setConversation({
+        targetId,
+        speaker: beat.actor,
+        title: beat.title,
+        timeLabel: beat.time,
+        category: beat.category,
+        categoryLabel: beat.categoryLabel,
+        text: beat.dialogue,
+        thought: beat.patientThought,
+        choices: beat.choices,
+        beatList: beatIdx >= 0 ? [{ idx: beatIdx, beat }] : [],
+        currentBeatListPos: 0,
+        pickedChoiceId: null,
+      });
+      setIsLeavingMsg(false);
+      setDraftMsg('');
+
+      emoteQueueRef.current = {
+        id: Date.now(),
+        kind:
+          beat.category === 'family'
+            ? 'heart'
+            : beat.category === 'psychological'
+              ? beat.focusTarget === 'radio'
+                ? 'music'
+                : 'sparkle'
+              : 'breath',
+        target: targetId,
+      };
+    };
+    directorFocusBeatRef.current = focusBeatDirector;
+
+    // 若切到 3D 时自动播放已处于开启态，立即编排首帧导演镜头
+    if (isAutoPlayRef.current) {
+      focusBeatDirector(activeBeatRef.current);
+    }
+
     // 修正第一人称初始 yaw（Three.js 相机默认看向 -Z，所以 yaw=Math.PI 看向 +Z 房间前部！）
     if (inBedPostureRef.current) {
       // 躺在床头 z=-1.52，房间中心和张护士在 +Z 方向（+X 为右侧玻璃走廊）
@@ -1255,6 +1381,7 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
         pendingTalkTarget = null;
         fpTargetYaw = null;
         wakeUpToWalk();
+        onPauseAutoPlayRef.current?.();
         if (conversationRef.current) closeConversation();
       } else if (k === 's' || k === 'arrowdown') {
         keys.s = true;
@@ -1262,6 +1389,7 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
         pendingTalkTarget = null;
         fpTargetYaw = null;
         wakeUpToWalk();
+        onPauseAutoPlayRef.current?.();
         if (conversationRef.current) closeConversation();
       } else if (k === 'a' || k === 'arrowleft') {
         keys.a = true;
@@ -1269,6 +1397,7 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
         pendingTalkTarget = null;
         fpTargetYaw = null;
         wakeUpToWalk();
+        onPauseAutoPlayRef.current?.();
         if (conversationRef.current) closeConversation();
       } else if (k === 'd' || k === 'arrowright') {
         keys.d = true;
@@ -1276,6 +1405,7 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
         pendingTalkTarget = null;
         fpTargetYaw = null;
         wakeUpToWalk();
+        onPauseAutoPlayRef.current?.();
         if (conversationRef.current) closeConversation();
       } else if (k === 'q') {
         keys.q = true;
@@ -1349,6 +1479,9 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
         fpPitch = THREE.MathUtils.clamp(fpPitch + dy * 0.0036, -0.68, 0.72);
         fpTargetYaw = null;
         fpTargetPitch = null;
+        if (Math.abs(dx) + Math.abs(dy) > 3) {
+          onPauseAutoPlayRef.current?.();
+        }
         return;
       }
 
@@ -1388,6 +1521,7 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
       const hits = castRay(ev);
       const hitObj = hits.find((h) => h.object.userData?.hotspotId);
       if (hitObj) {
+        onPauseAutoPlayRef.current?.();
         const id = hitObj.object.userData.hotspotId as HotspotId;
         const entry = interactables.find((it) => it.id === id);
         if (entry) {
@@ -1421,9 +1555,10 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
         }
       }
 
-      // 单击地板任意空地：第一人称缓步走过去，立即结束当前聊天
+      // 单击地板任意空地：第一人称缓步走过去，立即结束当前聊天并暂停自动播放
       const hitFloor = hits.find((h) => h.object.userData?.isWalkableFloor);
       if (hitFloor) {
+        onPauseAutoPlayRef.current?.();
         wakeUpToWalk();
         const [tx, tz] = clampPlayerPos(hitFloor.point.x, hitFloor.point.z);
         moveTarget = new THREE.Vector3(tx, 0, tz);
@@ -1467,9 +1602,16 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     let lastNearbyId: HotspotId | null = null;
     let lastPerspectiveState: ViewPerspective = perspectiveRef.current;
     // 主角清醒亮度混合因子（0 = 晚间卧床柔和暗调；1 = 醒来后通透明亮病房）
-    let awakeBright = !inBedPostureRef.current ? 1 : isEvening ? 0 : 0.9;
-    const brightViewColor = new THREE.Color(tod === 'afternoon' ? '#FFF0D6' : '#FFFFFF');
+    let awakeBright = !inBedPostureRef.current ? 1 : isEvening ? 0 : 0.94;
+    const morningViewColor = new THREE.Color('#FFFFFF');
+    const afternoonViewColor = new THREE.Color('#FFF0D6');
     const dimViewColor = new THREE.Color('#4C6494');
+    const sunDayCol = new THREE.Color('#FFF6E5');
+    const sunAfternoonCol = new THREE.Color('#FFD8A4');
+    const sunEveningCol = new THREE.Color('#93AEE6');
+    const targetBgTmp = new THREE.Color();
+    const targetViewTmp = new THREE.Color();
+    const targetSunTmp = new THREE.Color();
 
     const lerpAngle = (cur: number, target: number, alpha: number) => {
       let diff = target - cur;
@@ -1495,27 +1637,43 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
         ecgTexture.needsUpdate = true;
       }
 
-      // === 主角醒来后平滑提亮整个 3D 病房光照与背景（绝不继续灰暗） ===
-      const targetBright = !inBedPostureRef.current ? 1.0 : isEvening ? 0.0 : 0.94;
-      if (Math.abs(targetBright - awakeBright) > 0.002) {
-        awakeBright = THREE.MathUtils.lerp(awakeBright, targetBright, Math.min(1, dt * 3.4));
-        hemi.intensity = THREE.MathUtils.lerp(0.64, 1.0, awakeBright);
-        sun.intensity = THREE.MathUtils.lerp(0.5, 1.24, awakeBright);
-        fillLight.intensity = THREE.MathUtils.lerp(0.3, 0.52, awakeBright);
-        ceilingLight.intensity = THREE.MathUtils.lerp(0.85, 1.42, awakeBright);
-        headLamp.intensity = THREE.MathUtils.lerp(2.1, 0.72, awakeBright);
-        floorLampLight.intensity = THREE.MathUtils.lerp(1.5, 0.78, awakeBright);
-        corridorLight.intensity = THREE.MathUtils.lerp(0.9, 1.25, awakeBright);
-        panelLampMat.emissiveIntensity = THREE.MathUtils.lerp(0.75, 1.35, awakeBright);
-        sconceLampMat.emissiveIntensity = THREE.MathUtils.lerp(1.5, 0.95, awakeBright);
-        renderer.toneMappingExposure = THREE.MathUtils.lerp(0.94, 1.05, awakeBright);
-        scene.environmentIntensity = THREE.MathUtils.lerp(0.4, 0.66, awakeBright);
-        bgColor.copy(dimBgColor).lerp(brightBgColor, awakeBright);
-        if (scene.fog instanceof THREE.Fog) {
-          scene.fog.color.copy(bgColor);
-        }
-        viewPlaneMat.color.copy(dimViewColor).lerp(brightViewColor, awakeBright);
+      // === 动态时辰（上午/中午/下午暖阳/晚间柔灯）与主角清醒亮度平滑过渡 ===
+      const curTod = activeBeatRef.current.timeOfDay;
+      const curEvening = curTod === 'evening';
+      const curAfternoon = curTod === 'afternoon';
+      const targetBright = !inBedPostureRef.current ? 1.0 : curEvening ? 0.0 : 0.94;
+      awakeBright = THREE.MathUtils.lerp(awakeBright, targetBright, Math.min(1, dt * 3.0));
+
+      const lerpAlpha = Math.min(1, dt * 2.6);
+      hemi.intensity = THREE.MathUtils.lerp(hemi.intensity, THREE.MathUtils.lerp(0.64, 1.0, awakeBright), lerpAlpha);
+      sun.intensity = THREE.MathUtils.lerp(sun.intensity, THREE.MathUtils.lerp(0.5, curAfternoon ? 1.28 : 1.18, awakeBright), lerpAlpha);
+      fillLight.intensity = THREE.MathUtils.lerp(fillLight.intensity, THREE.MathUtils.lerp(0.3, 0.52, awakeBright), lerpAlpha);
+      ceilingLight.intensity = THREE.MathUtils.lerp(ceilingLight.intensity, THREE.MathUtils.lerp(0.85, 1.42, awakeBright), lerpAlpha);
+      headLamp.intensity = THREE.MathUtils.lerp(headLamp.intensity, THREE.MathUtils.lerp(2.15, 0.72, awakeBright), lerpAlpha);
+      floorLampLight.intensity = THREE.MathUtils.lerp(floorLampLight.intensity, THREE.MathUtils.lerp(1.6, 0.78, awakeBright), lerpAlpha);
+      corridorLight.intensity = THREE.MathUtils.lerp(corridorLight.intensity, THREE.MathUtils.lerp(0.95, 1.25, awakeBright), lerpAlpha);
+      panelLampMat.emissiveIntensity = THREE.MathUtils.lerp(panelLampMat.emissiveIntensity, THREE.MathUtils.lerp(0.75, 1.35, awakeBright), lerpAlpha);
+      sconceLampMat.emissiveIntensity = THREE.MathUtils.lerp(sconceLampMat.emissiveIntensity, THREE.MathUtils.lerp(1.5, 0.95, awakeBright), lerpAlpha);
+      renderer.toneMappingExposure = THREE.MathUtils.lerp(renderer.toneMappingExposure, THREE.MathUtils.lerp(0.94, 1.05, awakeBright), lerpAlpha);
+      scene.environmentIntensity = THREE.MathUtils.lerp(scene.environmentIntensity, THREE.MathUtils.lerp(0.4, 0.66, awakeBright), lerpAlpha);
+
+      targetBgTmp
+        .copy(curAfternoon ? afternoonBgColor : brightBgColor)
+        .lerp(dimBgColor, 1 - awakeBright);
+      bgColor.lerp(targetBgTmp, lerpAlpha);
+      if (scene.fog instanceof THREE.Fog) {
+        scene.fog.color.copy(bgColor);
       }
+
+      targetViewTmp
+        .copy(curAfternoon ? afternoonViewColor : morningViewColor)
+        .lerp(dimViewColor, 1 - awakeBright);
+      viewPlaneMat.color.lerp(targetViewTmp, lerpAlpha);
+
+      targetSunTmp
+        .copy(curAfternoon ? sunAfternoonCol : sunDayCol)
+        .lerp(sunEveningCol, 1 - awakeBright);
+      sun.color.lerp(targetSunTmp, lerpAlpha);
 
       // === A. 第一人称移动与丝滑人眼转向 ===
       let walkSpeed = 0;
@@ -1605,6 +1763,12 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
         camera.position.set(fpPos.x, baseEyeY + headBob, fpPos.z);
         camera.rotation.set(fpPitch, fpYaw, 0, 'YXZ');
       } else {
+        // 俯视全景自动演示期间，缓慢环绕病房展现全景氛围
+        if (isAutoPlayRef.current) {
+          const offset = camera.position.clone().sub(orbitControls.target);
+          offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), dt * 0.14);
+          camera.position.copy(orbitControls.target).add(offset);
+        }
         orbitControls.update();
       }
 
@@ -1748,9 +1912,11 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
       envRT.dispose();
       roomEnv.dispose();
       pmrem.dispose();
+      clockTex.dispose();
+      directorFocusBeatRef.current = null;
       renderer.dispose();
     };
-  }, [dayScript, activeBeat.time, activeBeat.timeOfDay, activeChars]);
+  }, [dayScript, activeChars]);
 
   const speakerMeta = useMemo(
     () => (conversation ? activeChars[conversation.speaker] : null),
@@ -1806,8 +1972,22 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
             }}
           />
           <span style={{ fontSize: 12.5, fontWeight: 800, color: '#1b3047' }}>
-            {dayScript.dateLabel}  {dayScript.roomLabel}
+            {dayScript.dateLabel}  {activeBeat.time}  {dayScript.roomLabel}
           </span>
+          {isAutoPlay && (
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '2px 8px',
+                borderRadius: 999,
+                background: '#1e876c',
+                color: '#ffffff',
+              }}
+            >
+              自动演示中
+            </span>
+          )}
         </div>
 
         <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
@@ -1916,7 +2096,10 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
                   <button
                     type="button"
                     className={`sims-topic-pill ${isLeavingMsg ? 'is-active' : ''}`}
-                    onClick={() => setIsLeavingMsg((v) => !v)}
+                    onClick={() => {
+                      onPauseAutoPlayRef.current?.();
+                      setIsLeavingMsg((v) => !v);
+                    }}
                     style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
                   >
                     <MessageSquareHeart size={12} />

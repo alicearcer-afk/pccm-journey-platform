@@ -33,6 +33,9 @@ interface Stardew2DSceneProps {
   npcMessages: NpcMessage[];
   characters?: Record<CharacterId, CharacterMeta>;
   patientNickname?: string;
+  isAutoPlay?: boolean;
+  directorNonce?: number;
+  onPauseAutoPlay?: () => void;
   onSelectHotspot: (id: HotspotId) => void;
   onNextBeat: () => void;
   onSendMessage: (targetNpc: NpcRecipientId, content: string) => NpcMessage;
@@ -191,6 +194,9 @@ export const Stardew2DScene: React.FC<Stardew2DSceneProps> = ({
   npcMessages,
   characters,
   patientNickname = '老陈',
+  isAutoPlay = false,
+  directorNonce = 0,
+  onPauseAutoPlay,
   onSelectHotspot,
   onNextBeat,
   onSendMessage,
@@ -240,6 +246,8 @@ export const Stardew2DScene: React.FC<Stardew2DSceneProps> = ({
   const wakeGlowRef = useRef(0);
   const onWakeUpRef = useRef(onWakeUp);
   onWakeUpRef.current = onWakeUp;
+  const onPauseAutoPlayRef = useRef(onPauseAutoPlay);
+  onPauseAutoPlayRef.current = onPauseAutoPlay;
   const npcMessagesRef = useRef(npcMessages);
   npcMessagesRef.current = npcMessages;
   const keysRef = useRef<Record<string, boolean>>({});
@@ -316,12 +324,85 @@ export const Stardew2DScene: React.FC<Stardew2DSceneProps> = ({
       : { x: 356, y: 392, tx: 356, ty: 392, walking: false, flipX: false };
   }, [dayScript.day, dayScript.canWalkFreely]);
 
-  // 外部主动推进时段（如点击顶部「下一时段」或自动播放）时，切回正常对话显示并退出留言态
+  // 外部主动推进时段（如点击「自动播放这一天」/「下一时段」/时段导览条）时，编排老陈 2D 走位、卧床休养与对话表情
   useEffect(() => {
     setIsLeavingMsg(false);
     setDraftMsg('');
     setChatOpen(true);
-  }, [activeBeat.id]);
+
+    if (!isAutoPlay && directorNonce === 0) return;
+
+    const isWard = dayScript.roomType === 'ward';
+    const shouldRestInBed =
+      !isWard &&
+      (activeBeat.focusTarget === 'bed' ||
+        (activeBeat.timeOfDay === 'evening' && activeBeat.actor === 'chen'));
+
+    if (shouldRestInBed) {
+      chenInBedRef.current = true;
+      setChenInBed(true);
+    } else {
+      if (chenInBedRef.current) {
+        chenInBedRef.current = false;
+        setChenInBed(false);
+        wakeGlowRef.current = 0.9;
+      }
+      // 根据当前时段主讲人或关注道具，规划老陈自动漫步的目标点（避开家具且面朝对话者）
+      const keyTarget: HotspotId =
+        activeBeat.actor !== 'chen' ? activeBeat.actor : activeBeat.focusTarget;
+      const icuTargets: Record<HotspotId, { x: number; y: number; faceRight?: boolean }> = {
+        doctor: { x: 294, y: 342, faceRight: false },
+        nurse: { x: 404, y: 356, faceRight: true },
+        wife: { x: 492, y: 382, faceRight: true },
+        daughter: { x: 492, y: 416, faceRight: true },
+        grandson: { x: 492, y: 412, faceRight: true },
+        window: { x: 492, y: 386, faceRight: true },
+        monitor: { x: 332, y: 334, faceRight: false },
+        niv: { x: 392, y: 336, faceRight: true },
+        whiteboard: { x: 256, y: 386, faceRight: false },
+        thermos: { x: 456, y: 336, faceRight: true },
+        radio: { x: 254, y: 356, faceRight: false },
+        wallArt: { x: 274, y: 336, faceRight: false },
+        bed: { x: 344, y: 360, faceRight: false },
+        walker: { x: 364, y: 396, faceRight: true },
+      };
+      const wardTargets: Record<HotspotId, { x: number; y: number; faceRight?: boolean }> = {
+        doctor: { x: 366, y: 374, faceRight: false },
+        nurse: { x: 552, y: 376, faceRight: true },
+        wife: { x: 628, y: 376, faceRight: true },
+        daughter: { x: 694, y: 418, faceRight: true },
+        grandson: { x: 590, y: 426, faceRight: true },
+        window: { x: 676, y: 334, faceRight: true },
+        monitor: { x: 412, y: 326, faceRight: false },
+        niv: { x: 440, y: 346, faceRight: false },
+        whiteboard: { x: 342, y: 388, faceRight: false },
+        thermos: { x: 562, y: 344, faceRight: true },
+        radio: { x: 214, y: 344, faceRight: false },
+        wallArt: { x: 204, y: 336, faceRight: false },
+        bed: { x: 482, y: 386, faceRight: false },
+        walker: { x: 472, y: 424, faceRight: true },
+      };
+      const dest = (isWard ? wardTargets : icuTargets)[keyTarget] ?? { x: isWard ? 472 : 356, y: 396 };
+      playerPosRef.current.tx = dest.x;
+      playerPosRef.current.ty = dest.y;
+      if (dest.faceRight !== undefined) {
+        playerPosRef.current.flipX = !dest.faceRight;
+      }
+    }
+
+    activeEmoteRef.current = {
+      kind:
+        activeBeat.category === 'family'
+          ? 'heart'
+          : activeBeat.category === 'psychological'
+            ? activeBeat.focusTarget === 'radio'
+              ? 'music'
+              : 'sparkle'
+            : 'breath',
+      target: activeBeat.actor !== 'chen' ? activeBeat.actor : activeBeat.focusTarget,
+      until: performance.now() + 3400,
+    };
+  }, [activeBeat.id, activeBeat.actor, activeBeat.focusTarget, activeBeat.timeOfDay, activeBeat.category, dayScript.roomType, isAutoPlay, directorNonce]);
 
   useEffect(() => {
     if (emotePulse) {
@@ -347,7 +428,8 @@ export const Stardew2DScene: React.FC<Stardew2DSceneProps> = ({
         )
       ) {
         keysRef.current[e.key.toLowerCase()] = true;
-        // 走开时立即结束当前聊天与留言状态
+        // 手动走动时暂停自动演示并结束当前聊天
+        onPauseAutoPlayRef.current?.();
         if (chatOpenRef.current) {
           closeChatRef.current();
         }
@@ -1149,6 +1231,8 @@ export const Stardew2DScene: React.FC<Stardew2DSceneProps> = ({
   const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const pt = toVirtualCoords(e);
     if (!pt) return;
+    // 手动点击画布互动或走动时自动暂停演示，将操控权平滑交还给用户
+    onPauseAutoPlayRef.current?.();
     const found = [...hitRectsRef.current]
       .reverse()
       .find((h) => pt.vx >= h.x && pt.vx <= h.x + h.w && pt.vy >= h.y && pt.vy <= h.y + h.h);
@@ -1277,17 +1361,19 @@ export const Stardew2DScene: React.FC<Stardew2DSceneProps> = ({
         </div>
 
         <div className="stardew-hint-pill">
-          {hoveredMeta
-            ? `点击互动：${hoveredMeta.name}（${hoveredMeta.shortDesc}）`
-            : chenInBed
-              ? isTouchPrimary
-                ? `${patientNickname}卧床休养中，点地板起身走动，点人物交谈`
-                : `${patientNickname}正在卧床休养，按 WASD 或点击地板醒来变亮并起身走动`
-              : isTouchPrimary
-                ? `点地板走动，点医护或家属交谈与留言`
-                : dayScript.canWalkFreely
-                  ? `WASD / 点地板操控${patientNickname}漫步，点击人物交谈或留言`
-                  : `WASD / 点地板操控${patientNickname}走动，点击医护、家属或病床互动与留言`}
+          {isAutoPlay
+            ? `自动演示中  ${activeBeat.time} ${activeBeat.title}（点击画面随时接管操控）`
+            : hoveredMeta
+              ? `点击互动：${hoveredMeta.name}（${hoveredMeta.shortDesc}）`
+              : chenInBed
+                ? isTouchPrimary
+                  ? `${patientNickname}卧床休养中，点地板起身走动，点人物交谈`
+                  : `${patientNickname}正在卧床休养，按 WASD 或点击地板醒来变亮并起身走动`
+                : isTouchPrimary
+                  ? `点地板走动，点医护或家属交谈与留言`
+                  : dayScript.canWalkFreely
+                    ? `WASD / 点地板操控${patientNickname}漫步，点击人物交谈或留言`
+                    : `WASD / 点地板操控${patientNickname}走动，点击医护、家属或病床互动与留言`}
         </div>
       </div>
 
@@ -1312,6 +1398,7 @@ export const Stardew2DScene: React.FC<Stardew2DSceneProps> = ({
                   className={`stardew-msg-toggle ${isLeavingMsg ? 'is-open' : ''}`}
                   onClick={(e) => {
                     e.stopPropagation();
+                    onPauseAutoPlayRef.current?.();
                     setIsLeavingMsg((v) => !v);
                   }}
                 >
