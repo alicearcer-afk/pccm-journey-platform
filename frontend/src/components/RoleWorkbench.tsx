@@ -196,7 +196,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
   // 科室端：自由粘贴病历 / 图片 OCR 一键建档
   const DEFAULT_SAMPLE_MEDICAL_RECORD =
     '患者：赵建军（化名），男，66岁，15床，主管医生：李明远。过敏史：无药物过敏史。主诉：受凉发热咳嗽 5 天，活动后胸闷气短 1 天。诊断：社区获得性肺炎伴轻度低氧血症。检查：胸部 CT 示右下肺斑片影，静息指氧 92%。';
-  const [rawMedicalRecord, setRawMedicalRecord] = useState(DEFAULT_SAMPLE_MEDICAL_RECORD);
+  const [rawMedicalRecord, setRawMedicalRecord] = useState('');
   const [intakeOcrBusy, setIntakeOcrBusy] = useState(false);
   const [intakeOcrHint, setIntakeOcrHint] = useState('');
   const [intakeOcrImages, setIntakeOcrImages] = useState<Array<{ key: string; name: string; dataUrl: string }>>([]);
@@ -467,7 +467,9 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
   );
 
   // 济生会左侧目录当前显示页（每次仅展示一页）
-  const [activePageId, setActivePageId] = useState('');
+  const [activePageId, setActivePageId] = useState(() =>
+    role === 'department' ? 'dept-intake' : role === 'nurse' ? 'nurse-upload' : ''
+  );
 
   const allDeptFeedbacks = useMemo(() => {
     if (role !== 'department') return [] as ManagementFeedback[];
@@ -563,7 +565,9 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
   ]);
 
   useEffect(() => {
-    if (role === 'nurse') {
+    if (role === 'department') {
+      setActivePageId('dept-intake');
+    } else if (role === 'nurse') {
       setActivePageId('nurse-upload');
     } else {
       setActivePageId(tocItems[0]?.id ?? '');
@@ -597,9 +601,9 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
   };
 
   // 护士端：极简自由文字 + 图片上传
-  const [nurseRawText, setNurseRawText] = useState(
-    '10月19日 查房复测体温 36.5℃，指氧 SpO2 96%，双肺呼吸音较前清晰；气道分泌物略多，指导缩唇呼吸与有效咳嗽排痰。中午老陈高兴吃了半个软烂肉夹馍配小米汤，老伴来探视送来热毛巾，下午精神很踏实。'
-  );
+  const DEFAULT_SAMPLE_NURSE_LOG =
+    '10月19日 查房复测体温 36.5℃，指氧 SpO2 96%，双肺呼吸音较前清晰；气道分泌物略多，指导缩唇呼吸与有效咳嗽排痰。中午老陈高兴吃了半个软烂肉夹馍配小米汤，老伴来探视送来热毛巾，下午精神很踏实。';
+  const [nurseRawText, setNurseRawText] = useState('');
   const [nurseImageDataUrl, setNurseImageDataUrl] = useState('');
   const [nurseVoiceActive, setNurseVoiceActive] = useState(false);
   const [nurseVoiceSeconds, setNurseVoiceSeconds] = useState(0);
@@ -3159,7 +3163,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                         className="rea-wb-textarea"
                         rows={6}
                         required
-                        placeholder="粘贴入院记录或病历摘要；也可点击右上角上传病历照片（支持多页）或直接按 Ctrl/Cmd+V 粘贴截图自动 OCR 录入..."
+                        placeholder={`示例：${DEFAULT_SAMPLE_MEDICAL_RECORD}`}
                         value={rawMedicalRecord}
                         onChange={(e) => setRawMedicalRecord(e.target.value)}
                         onPaste={handleIntakePaste}
@@ -3451,7 +3455,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                     <textarea
                       className="rea-wb-textarea"
                       rows={5}
-                      placeholder="直接输入、点击「语音录入」口述或点击「OCR 识别图片」导入手写护理单与监护仪数据，后台自动整理诊疗与情绪记录..."
+                      placeholder={`示例：${DEFAULT_SAMPLE_NURSE_LOG}`}
                       value={nurseRawText}
                       onChange={(e) => setNurseRawText(e.target.value)}
                     />
