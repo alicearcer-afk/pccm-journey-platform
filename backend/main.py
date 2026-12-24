@@ -3071,15 +3071,19 @@ def get_patient_a3_preflight(
     return {"ok": True, **report}
 
 
+_A3_PREVIEW_CACHE: dict[tuple[str, str, str, bool], tuple[bytes, int, dict[str, Any]]] = {}
+
+
 @app.get("/api/patients/{patient_id}/a3-preview")
 def generate_patient_a3_preview(
     patient_id: str,
     scope: Literal["published", "all"] = "published",
     postDischargeMode: Literal["filled", "blank"] = "filled",
     fullRes: bool = False,
+    forceRefresh: bool = False,
     user: dict[str, Any] = Depends(get_current_user),
 ) -> Response:
-    """点击「预览并打印」时实时合成当前患者标准 A3 开放式地图叙事满幅大图（PNG），内置手册 V2.0 硬指标与 QA 自检。"""
+    """点击「预览并打印」时合成当前患者标准 A3 开放式地图叙事满幅大图（PNG），默认复用已生成缓存，仅在显式点击「更新」时重绘。"""
     state = load_state()
     p = find_patient(state, patient_id)
     check_patient_access(user, p)
@@ -3087,38 +3091,51 @@ def generate_patient_a3_preview(
 
     # 患者端与家属端严格只允许合成已终审投放的每日单元；医护端可自由切换已终审版 / 含待审校对版
     include_unapproved = (scope == "all") and user["role"] in ("department", "nurse")
-    render_patient = copy.deepcopy(p)
-    if not include_unapproved:
-        pub_nodes: list[dict[str, Any]] = []
-        for n in p.get("journeyNodes", []):
-            if n.get("reviewStatus", "published") == "published":
-                cp = copy.deepcopy(n)
-                cp.pop("_publishedSnapshot", None)
-                pub_nodes.append(cp)
-            elif isinstance(n.get("_publishedSnapshot"), dict):
-                snap = copy.deepcopy(n["_publishedSnapshot"])
-                snap["reviewStatus"] = "published"
-                pub_nodes.append(snap)
-        render_patient["journeyNodes"] = pub_nodes
+    eff_scope = "all" if include_unapproved else "published"
+    cache_key = (patient_id, eff_scope, postDischargeMode, bool(fullRes))
 
-    qa_report = run_a3_preflight_checks(
-        render_patient,
-        include_unapproved=include_unapproved,
-        post_discharge_mode=postDischargeMode,
-    )
-    png_bytes, unit_count = render_patient_a3_png(
-        render_patient,
-        include_unapproved=include_unapproved,
-        post_discharge_mode=postDischargeMode,
-        full_res=fullRes,
-    )
+    if not forceRefresh and cache_key in _A3_PREVIEW_CACHE:
+        png_bytes, unit_count, qa_report = _A3_PREVIEW_CACHE[cache_key]
+    else:
+        render_patient = copy.deepcopy(p)
+        if not include_unapproved:
+            pub_nodes: list[dict[str, Any]] = []
+            for n in p.get("journeyNodes", []):
+                if n.get("reviewStatus", "published") == "published":
+                    cp = copy.deepcopy(n)
+                    cp.pop("_publishedSnapshot", None)
+                    pub_nodes.append(cp)
+                elif isinstance(n.get("_publishedSnapshot"), dict):
+                    snap = copy.deepcopy(n["_publishedSnapshot"])
+                    snap["reviewStatus"] = "published"
+                    pub_nodes.append(snap)
+            render_patient["journeyNodes"] = pub_nodes
+
+        qa_report = run_a3_preflight_checks(
+            render_patient,
+            include_unapproved=include_unapproved,
+            post_discharge_mode=postDischargeMode,
+        )
+        png_bytes, unit_count = render_patient_a3_png(
+            render_patient,
+            include_unapproved=include_unapproved,
+            post_discharge_mode=postDischargeMode,
+            full_res=fullRes,
+        )
+        if len(_A3_PREVIEW_CACHE) >= 12:
+            _A3_PREVIEW_CACHE.pop(next(iter(_A3_PREVIEW_CACHE)))
+        _A3_PREVIEW_CACHE[cache_key] = (png_bytes, unit_count, qa_report)
+        # 强制更新预览图时，顺带清除对应 300 DPI 原图缓存
+        if forceRefresh and not fullRes:
+            _A3_PREVIEW_CACHE.pop((patient_id, eff_scope, postDischargeMode, True), None)
+
     return Response(
         content=png_bytes,
         media_type="image/png",
         headers={
             "Cache-Control": "no-store",
             "X-A3-Included-Units": str(unit_count),
-            "X-A3-Scope": "all" if include_unapproved else "published",
+            "X-A3-Scope": eff_scope,
             "X-A3-Post-Mode": postDischargeMode,
             "X-A3-QA-Passed": str(qa_report["passedCount"]),
             "X-A3-QA-Total": str(qa_report["totalCount"]),
