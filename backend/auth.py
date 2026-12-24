@@ -11,10 +11,12 @@ PCCM 患者全周期生命旅程共创平台 — 认证、会话、邀请码与�
 
 from __future__ import annotations
 
+import base64
 import copy
 import datetime as dt
 import hashlib
 import hmac
+import json
 import os
 import secrets
 import sqlite3
@@ -26,6 +28,8 @@ from fastapi import Header, HTTPException, Request, Response
 DB_PATH = Path(os.environ.get("PCCM_DB_PATH", str(Path(__file__).parent / "pccm_journey.db")))
 COOKIE_NAME = "pccm_session"
 COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "0").strip().lower() in ("1", "true", "yes")
+SESSION_SECRET = os.environ.get("SESSION_SECRET", "pccm-pku-humanities-2026-session-key")
+STATELESS_SESSION_FALLBACK = bool(os.environ.get("VERCEL")) or os.environ.get("STATELESS_SESSION", "0").strip().lower() in ("1", "true", "yes")
 PBKDF2_ITERATIONS = 120_000
 DEMO_MODE = os.environ.get("DEMO_MODE", "1").strip().lower() not in ("0", "false", "no")
 
@@ -415,10 +419,40 @@ def record_audit(
     conn.close()
 
 
+def _sign_stateless_token(user_id: str, expires: str) -> str:
+    payload = {"u": user_id, "e": expires, "n": secrets.token_hex(8)}
+    raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    b64 = base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+    sig = hmac.new(SESSION_SECRET.encode("utf-8"), b64.encode("ascii"), hashlib.sha256).hexdigest()[:32]
+    return f"v2.{b64}.{sig}"
+
+
+def _verify_stateless_token(raw_token: str) -> Optional[tuple[str, str]]:
+    if not raw_token or not raw_token.startswith("v2."):
+        return None
+    parts = raw_token.split(".")
+    if len(parts) != 3:
+        return None
+    _, b64, sig = parts
+    expected = hmac.new(SESSION_SECRET.encode("utf-8"), b64.encode("ascii"), hashlib.sha256).hexdigest()[:32]
+    if not hmac.compare_digest(sig, expected):
+        return None
+    try:
+        pad = "=" * (-len(b64) % 4)
+        payload = json.loads(base64.urlsafe_b64decode(b64 + pad).decode("utf-8"))
+        uid = str(payload.get("u") or "")
+        exp = str(payload.get("e") or "")
+        if not uid or not exp or exp < now_iso():
+            return None
+        return uid, exp
+    except Exception:
+        return None
+
+
 def create_session(user_id: str, remember_days: int = 7, user_agent: str = "") -> tuple[str, str]:
-    raw_token = secrets.token_urlsafe(32)
-    t_hash = hash_token(raw_token)
     expires = future_iso(days=max(1, min(remember_days, 30)))
+    raw_token = _sign_stateless_token(user_id, expires)
+    t_hash = hash_token(raw_token)
     ts = now_iso()
     conn = _conn()
     conn.execute(
@@ -475,14 +509,27 @@ def get_user_by_token(raw_token: str) -> Optional[dict[str, Any]]:
         """,
         (t_hash,),
     ).fetchone()
+    if row:
+        conn.close()
+        if row["revoked"] or row["status"] != "active":
+            return None
+        if row["expires_at"] < now_iso():
+            return None
+        return serialize_user(row)
+
+    # Serverless（如 Vercel）跨冷启动实例兜底：验证 HMAC 自包含令牌并匹配有效用户
+    if STATELESS_SESSION_FALLBACK:
+        verified = _verify_stateless_token(raw_token)
+        if verified:
+            uid, _ = verified
+            urow = conn.execute("SELECT * FROM auth_users WHERE id = ?", (uid,)).fetchone()
+            conn.close()
+            if urow and urow["status"] == "active":
+                return serialize_user(urow)
+            return None
+
     conn.close()
-    if not row:
-        return None
-    if row["revoked"] or row["status"] != "active":
-        return None
-    if row["expires_at"] < now_iso():
-        return None
-    return serialize_user(row)
+    return None
 
 
 def revoke_token(raw_token: str) -> None:
