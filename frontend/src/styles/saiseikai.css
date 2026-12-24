@@ -7034,7 +7034,7 @@ body {
    手机竖屏全面兼容层（375px–430px / <= 767px，含 Safe Area 与 iOS/微信适配）
 ============================================================================ */
 @media (max-width: 767px) {
-  /* 1. 防止 iOS Safari 聚焦输入框自动放大页面 */
+  /* 1. 防止 iOS Safari 聚焦输入框自动放大页面，同时保持 placeholder 示例灰字小巧清秀 */
   input,
   select,
   textarea,
@@ -7047,6 +7047,23 @@ body {
   .sk-auth-input,
   .stardew-msg-input,
   .sims-msg-input {
+    font-size: 16px !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder,
+  .sk-input::placeholder,
+  .sk-textarea::placeholder,
+  .rea-wb-input::placeholder,
+  .rea-wb-textarea::placeholder,
+  .sk-auth-input::placeholder {
+    font-size: 13px !important;
+    line-height: 1.55;
+    color: #8c96a0;
+  }
+
+  html.elder-mode input::placeholder,
+  html.elder-mode textarea::placeholder {
     font-size: 16px !important;
   }
 
