@@ -59,29 +59,41 @@ function createMedicalCaster(): THREE.Group {
   return g;
 }
 
-/** 1. 高精度 Sims 4 级电动医疗病床（参考图 1/2/3，动态切换卧床自然休养 CG / 空床 3D 立体枕被，零穿模） */
+/** 1. 高精度 Sims 4 级电动医疗病床（贴入 Nano Banana 3 褶皱棉被 + 针织搭毯 + 温润木纹床尾饰板） */
 export function createSimsHospitalBed(opts: {
   day: number;
   isWard: boolean;
   canWalkFreely: boolean;
   bedChenTex: THREE.Texture | null;
   shadowTex: THREE.Texture;
+  duvetTex?: THREE.Texture | null;
+  knitThrowTex?: THREE.Texture | null;
 }): {
   group: THREE.Group;
   duvet: THREE.Mesh;
   chenBedMesh: THREE.Mesh | null;
   emptyBedExtras: THREE.Group;
 } {
-  const { day, isWard, canWalkFreely, bedChenTex, shadowTex } = opts;
+  const { day, isWard, canWalkFreely, bedChenTex, shadowTex, duvetTex = null, knitThrowTex = null } = opts;
   const g = new THREE.Group();
 
-  const whitePaint = new THREE.MeshStandardMaterial({ color: '#F4F7FA', roughness: 0.36, metalness: 0.08 });
+  const whitePaint = new THREE.MeshStandardMaterial({ color: '#F6F8FA', roughness: 0.34, metalness: 0.06 });
   const slateFrame = new THREE.MeshStandardMaterial({ color: '#6E859E', roughness: 0.42, metalness: 0.25 });
   const chromeMat = new THREE.MeshStandardMaterial({ color: '#DCE3EC', metalness: 0.82, roughness: 0.2 });
-  const mattressMat = new THREE.MeshStandardMaterial({ color: '#FAFBFD', roughness: 0.82 });
-  const duvetColor = isWard ? '#99C2E2' : '#8AB6DA';
-  const duvetMat = new THREE.MeshStandardMaterial({ color: duvetColor, roughness: 0.78 });
-  const accentBlueMat = new THREE.MeshStandardMaterial({ color: '#5D87B0', roughness: 0.46 });
+  const oakAccent = new THREE.MeshStandardMaterial({ color: '#D6B792', roughness: 0.52 });
+  const mattressMat = new THREE.MeshStandardMaterial({ color: '#FAFBFD', roughness: 0.86 });
+  const duvetColor = isWard ? '#EEF5FA' : '#EBF4FA';
+  const duvetMat = duvetTex
+    ? new THREE.MeshStandardMaterial({
+        map: duvetTex,
+        bumpMap: duvetTex,
+        bumpScale: 0.026,
+        color: duvetColor,
+        roughness: 0.86,
+        metalness: 0.02,
+      })
+    : new THREE.MeshStandardMaterial({ color: isWard ? '#99C2E2' : '#8AB6DA', roughness: 0.78 });
+  const accentBlueMat = new THREE.MeshStandardMaterial({ color: '#5D87B0', roughness: 0.44 });
 
   addContactShadow(g, shadowTex, 2.25, 3.05, 0, 0, 0.78);
 
@@ -159,23 +171,58 @@ export function createSimsHospitalBed(opts: {
   emptyBedExtras.visible = canWalkFreely || !bedChenTex;
   g.add(emptyBedExtras);
 
-  // 柔和 3D 羽绒被（圆润多层）
-  const duvet = new THREE.Mesh(new RoundedBoxGeometry(1.54, 0.19, 1.48, 6, 0.08), duvetMat);
-  duvet.position.set(0, 0.82, 0.40);
+  // 柔和 3D 羽绒被（Nano Banana 3 褶皱棉被 + 双侧自然垂摆 + 床尾温暖华夫格针织搭毯）
+  const duvet = new THREE.Mesh(new RoundedBoxGeometry(1.56, 0.2, 1.5, 6, 0.085), duvetMat);
+  duvet.position.set(0, 0.83, 0.4);
   duvet.castShadow = true;
   duvet.receiveShadow = true;
   duvet.name = 'duvet';
   g.add(duvet);
 
-  // 镂空弧形现代注塑床头板 & 床尾板（参考图 3）
+  // 被褥两侧柔和包边垂坠（打破硬盒感）
+  [-0.77, 0.77].forEach((xSide) => {
+    const drape = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.22, 1.44, 4, 0.036), duvetMat);
+    drape.position.set(xSide, 0.74, 0.4);
+    drape.castShadow = true;
+    g.add(drape);
+  });
+
+  // 床尾横搭的温暖奶油燕麦华夫格针织毛毯（圆润贴合棉被弧面，柔和垂坠不生硬）
+  const throwMat = knitThrowTex
+    ? new THREE.MeshStandardMaterial({
+        map: knitThrowTex,
+        bumpMap: knitThrowTex,
+        bumpScale: 0.02,
+        roughness: 0.92,
+      })
+    : new THREE.MeshStandardMaterial({ color: '#EFE5D6', roughness: 0.9 });
+  const bedThrowTop = new THREE.Mesh(new RoundedBoxGeometry(1.58, 0.034, 0.46, 6, 0.016), throwMat);
+  bedThrowTop.position.set(0, 0.922, 0.86);
+  bedThrowTop.castShadow = true;
+  bedThrowTop.receiveShadow = true;
+  g.add(bedThrowTop);
+  [-0.785, 0.785].forEach((xSide) => {
+    const throwDrop = new THREE.Mesh(new RoundedBoxGeometry(0.044, 0.22, 0.44, 5, 0.02), throwMat);
+    throwDrop.position.set(xSide, 0.815, 0.86);
+    throwDrop.castShadow = true;
+    g.add(throwDrop);
+  });
+
+  // 镂空弧形现代注塑床头板 & 床尾板（融入温润浅橡木饰条 + 柔光圆角，告别塑料白盒）
   const buildBoard = (zPos: number, height: number) => {
     const bg = new THREE.Group();
     const main = new THREE.Mesh(new RoundedBoxGeometry(1.62, height, 0.09, 5, 0.04), whitePaint);
     main.position.y = height / 2 + 0.52;
     main.castShadow = true;
     bg.add(main);
-    const accent = new THREE.Mesh(new RoundedBoxGeometry(1.26, height * 0.46, 0.105, 4, 0.03), accentBlueMat);
-    accent.position.y = height * 0.56 + 0.52;
+    const woodInlay = new THREE.Mesh(
+      new RoundedBoxGeometry(1.32, height * 0.52, 0.102, 4, 0.028),
+      oakAccent
+    );
+    woodInlay.position.y = height * 0.54 + 0.52;
+    bg.add(woodInlay);
+    const accent = new THREE.Mesh(new RoundedBoxGeometry(1.16, height * 0.14, 0.108, 3, 0.015), accentBlueMat);
+    accent.position.y = height * 0.82 + 0.52;
     bg.add(accent);
     // 顶栏圆弧金属握杆
     const topRail = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.48, 12), chromeMat);

@@ -23,11 +23,14 @@ import {
   createClockTexture,
   createContactShadowTexture,
   createMedicalTileTextures,
-  createWainscotingWallTexture,
   createWarmWoodFloorTextures,
   createWindowSunbeamTexture,
   drawLiveEcgMonitor,
 } from './sims3dTextures';
+import {
+  buildSims3DArchitecture,
+  createSimsMedicalTrolley,
+} from './sims3dArchitecture';
 import {
   createSimsHospitalBed,
   createSimsIVStand,
@@ -93,26 +96,6 @@ interface InteractableEntry {
   rig?: Sims3DTurntableRig;
   waving?: boolean;
   promptSprite?: THREE.Sprite;
-}
-
-function createDoorSignTexture(label: string): THREE.CanvasTexture {
-  const c = document.createElement('canvas');
-  c.width = 256;
-  c.height = 96;
-  const ctx = c.getContext('2d')!;
-  ctx.fillStyle = '#F7FAFC';
-  ctx.fillRect(0, 0, 256, 96);
-  ctx.strokeStyle = '#6B8CAE';
-  ctx.lineWidth = 8;
-  ctx.strokeRect(4, 4, 248, 88);
-  ctx.fillStyle = '#244A6E';
-  ctx.font = 'bold 34px "PingFang SC", "Noto Sans SC", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(label, 128, 48);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
 }
 
 function createPromptBadgeSprite(label: string): THREE.Sprite {
@@ -417,17 +400,17 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     orbitControls.minPolarAngle = Math.PI / 6.5;
     orbitControls.enabled = perspectiveRef.current === 'overview';
 
-    // 柔和模拟人生 4 光影
+    // 柔和模拟人生 4 高调暖白光影（冷暖漫反射均衡，拒绝死灰塑料感）
     const hemi = new THREE.HemisphereLight(
-      isEvening ? '#8EA8D8' : '#FFFBF2',
-      isWard ? '#CDB498' : '#BAC7D4',
-      isEvening ? 0.62 : 0.82
+      isEvening ? '#98B2DC' : '#FFFDF8',
+      isWard ? '#D6BD9F' : '#C9C2B6',
+      isEvening ? 0.68 : 0.96
     );
     scene.add(hemi);
 
     const sun = new THREE.DirectionalLight(
-      tod === 'afternoon' ? '#FFD7A3' : isEvening ? '#8DA9E6' : '#FFF7E8',
-      isEvening ? 0.48 : 1.08
+      tod === 'afternoon' ? '#FFD8A4' : isEvening ? '#93AEE6' : '#FFF6E5',
+      isEvening ? 0.52 : 1.18
     );
     sun.position.set(5.4, 8.2, 4.4);
     sun.castShadow = true;
@@ -439,18 +422,18 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     sun.shadow.camera.top = 6.5;
     sun.shadow.camera.bottom = -6.5;
     sun.shadow.bias = -0.0004;
-    sun.shadow.radius = 2.8;
+    sun.shadow.radius = 3.0;
     scene.add(sun);
 
-    const fillLight = new THREE.DirectionalLight('#E8F3FF', isEvening ? 0.28 : 0.42);
+    const fillLight = new THREE.DirectionalLight('#EEF5FF', isEvening ? 0.32 : 0.48);
     fillLight.position.set(-5.0, 4.0, 4.8);
     scene.add(fillLight);
 
-    const ceilingLight = new THREE.PointLight('#FFF9EB', isEvening ? 1.85 : 0.65, 11, 1.4);
-    ceilingLight.position.set(0.2, 3.25, 0.1);
+    const ceilingLight = new THREE.PointLight('#FFF7E6', isEvening ? 1.85 : 0.95, 12, 1.35);
+    ceilingLight.position.set(0.2, 3.22, 0.25);
     scene.add(ceilingLight);
 
-    const headLamp = new THREE.PointLight('#FFE7B5', isEvening ? 2.2 : 0.55, 6.2, 1.6);
+    const headLamp = new THREE.PointLight('#FFE6B3', isEvening ? 2.15 : 0.68, 6.4, 1.55);
     headLamp.position.set(0.55, 2.25, -1.75);
     scene.add(headLamp);
 
@@ -458,7 +441,7 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     const loadSRGB = (url: string, onLoad?: (t: THREE.Texture) => void) => {
       const t = texLoader.load(url, (loaded) => onLoad?.(loaded));
       t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = 4;
+      t.anisotropy = 8;
       return t;
     };
 
@@ -468,6 +451,21 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     const botanicalTex = loadSRGB('/assets/sims3d/tex_botanical_art.jpg');
     const kiteTex = loadSRGB('/assets/grandson_kite_drawing.jpg');
     const rugTex = loadSRGB('/assets/sims3d/tex_woven_rug.jpg');
+    // Nano Banana 3 全套模拟人生 4 Alpha CC 建筑与软装材质
+    const wallIcuTex = loadSRGB('/assets/sims3d/tex_wall_icu_wainscot.jpg');
+    const wallWardTex = loadSRGB('/assets/sims3d/tex_wall_ward_warm.jpg');
+    const doorTex = loadSRGB('/assets/sims3d/tex_hospital_door.jpg');
+    const duvetTex = loadSRGB('/assets/sims3d/tex_duvet_quilted.jpg');
+    const knitThrowTex = loadSRGB('/assets/sims3d/tex_knit_throw.jpg');
+    const floorTileTex = loadSRGB('/assets/sims3d/tex_floor_medical_terrazzo.jpg');
+    const healingArtTex = loadSRGB('/assets/sims3d/tex_ward_poster_healing.jpg');
+    const privacyCurtainTex = loadSRGB('/assets/sims3d/tex_privacy_curtain.jpg');
+    floorTileTex.wrapS = floorTileTex.wrapT = THREE.RepeatWrapping;
+    floorTileTex.repeat.set(2.8, 2.4);
+    duvetTex.wrapS = duvetTex.wrapT = THREE.RepeatWrapping;
+    knitThrowTex.wrapS = knitThrowTex.wrapT = THREE.RepeatWrapping;
+    knitThrowTex.repeat.set(2.2, 1.2);
+
     let chenBedMeshRef: THREE.Mesh | null = null;
     const chenBedTex = loadSRGB('/assets/sims3d/char_chen_bed_natural.png', (loaded) => {
       if (chenBedMeshRef && loaded.image?.naturalHeight) {
@@ -477,19 +475,28 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
         chenBedMeshRef.geometry = new THREE.PlaneGeometry(h * aspect, h);
       }
     });
-    const shadowTex = createContactShadowTexture(0.36);
+    const shadowTex = createContactShadowTexture(0.38);
 
-    // === 1. 360° 完整封闭病房建筑空间（第一人称模式下展示完整四墙与天花板，俯视全景自动剖面隐藏） ===
-    const cutawayCapMat = new THREE.MeshStandardMaterial({ color: '#394362', roughness: 0.72 });
+    // === 1. 360° Sims 4 Alpha CC 精装病房建筑空间 ===
+    const cutawayCapMat = new THREE.MeshStandardMaterial({ color: '#394764', roughness: 0.72 });
     const outerShellMat = new THREE.MeshStandardMaterial({ color: '#E8ECEF', roughness: 0.85 });
 
     const floorTexSet = isWard ? createWarmWoodFloorTextures() : createMedicalTileTextures();
-    const floorMat = new THREE.MeshStandardMaterial({
-      map: floorTexSet.map,
-      roughnessMap: floorTexSet.roughnessMap,
-      roughness: isWard ? 0.66 : 0.44,
-      metalness: 0.04,
-    });
+    const floorMat = isWard
+      ? new THREE.MeshStandardMaterial({
+          map: floorTexSet.map,
+          roughnessMap: floorTexSet.roughnessMap,
+          roughness: 0.62,
+          metalness: 0.04,
+        })
+      : new THREE.MeshStandardMaterial({
+          map: floorTileTex,
+          roughnessMap: floorTexSet.roughnessMap,
+          bumpMap: floorTileTex,
+          bumpScale: 0.006,
+          roughness: 0.42,
+          metalness: 0.05,
+        });
 
     const roomW = 6.6;
     const roomD = 5.8;
@@ -511,19 +518,29 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     scene.add(baseSkirt);
 
     if (!isWard) {
-      const corrTile = createMedicalTileTextures();
-      corrTile.map.repeat.set(0.95, 2.2);
+      const corrTileMap = floorTileTex.clone();
+      corrTileMap.wrapS = corrTileMap.wrapT = THREE.RepeatWrapping;
+      corrTileMap.repeat.set(0.95, 2.4);
+      corrTileMap.needsUpdate = true;
       const corrFloor = new THREE.Mesh(
         new THREE.BoxGeometry(corridorW, 0.24, roomD),
-        new THREE.MeshStandardMaterial({ map: corrTile.map, color: '#DFE7EE', roughness: 0.48 })
+        new THREE.MeshStandardMaterial({
+          map: corrTileMap,
+          color: '#EFF3F7',
+          roughness: 0.45,
+          metalness: 0.04,
+        })
       );
       corrFloor.position.set(roomW / 2 + corridorW / 2, -0.12, 0);
       corrFloor.receiveShadow = true;
       scene.add(corrFloor);
     }
 
-    const wallTex = createWainscotingWallTexture(isWard);
-    const wallInnerMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.8 });
+    const wallTex = isWard ? wallWardTex : wallIcuTex;
+    wallTex.wrapS = THREE.RepeatWrapping;
+    wallTex.wrapT = THREE.ClampToEdgeWrapping;
+    wallTex.repeat.set(2.4, 1);
+    const wallInnerMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.84, metalness: 0.02 });
 
     // 后墙
     const backWall = new THREE.Mesh(new THREE.BoxGeometry(totalW + 0.18, wallH, 0.18), [
@@ -551,166 +568,34 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     leftWall.receiveShadow = true;
     scene.add(leftWall);
 
-    // 仅在第一人称下显示的完整封闭围合群组（天花板、LED 吸顶灯、前墙与病房门、最右侧外墙）
-    const fpEnclosureGroup = new THREE.Group();
-
-    // 天花板 + 现代简约 LED 面板灯
-    const ceiling = new THREE.Mesh(
-      new THREE.PlaneGeometry(totalW + 0.2, roomD + 0.2),
-      new THREE.MeshStandardMaterial({ color: isWard ? '#FAF7F2' : '#F2F5F9', roughness: 0.88 })
-    );
-    ceiling.rotation.x = Math.PI / 2;
-    ceiling.position.set(corridorW / 2, wallH - 0.02, 0);
-    fpEnclosureGroup.add(ceiling);
-
-    const panelLampMat = new THREE.MeshStandardMaterial({
-      color: '#FFFFFF',
-      emissive: '#FFF9E8',
-      emissiveIntensity: isEvening ? 1.35 : 0.85,
+    // Sims 4 Alpha CC 完整精装建筑构件、前墙北欧门、陪护软装角、吊顶灯带、弧形褶皱拉帘与阳光探视走廊
+    const {
+      fpEnclosureGroup,
+      panelLampMat,
+      sconceLampMat,
+      floorLampLight,
+      corridorLight,
+    } = buildSims3DArchitecture({
+      scene,
+      isWard,
+      isEvening,
+      roomW,
+      roomD,
+      corridorW,
+      wallH,
+      fpVisible: perspectiveRef.current === 'fp',
+      textures: {
+        wallIcuTex,
+        wallWardTex,
+        doorTex,
+        knitThrowTex,
+        floorTileTex,
+        healingArtTex,
+        botanicalArtTex: botanicalTex,
+        privacyCurtainTex,
+        shadowTex,
+      },
     });
-    const panelLamp = new THREE.Mesh(
-      new RoundedBoxGeometry(1.45, 0.05, 0.72, 3, 0.015),
-      panelLampMat
-    );
-    panelLamp.position.set(0.15, wallH - 0.05, 0.15);
-    fpEnclosureGroup.add(panelLamp);
-
-    // 前墙（Z = +roomD/2，含精致浅木病房门与门牌 + 暖心陪护沙发椅，回头看 100% 真实温馨！）
-    const frontWall = new THREE.Mesh(
-      new THREE.BoxGeometry(totalW + 0.18, wallH, 0.16),
-      wallInnerMat
-    );
-    frontWall.position.set(corridorW / 2, wallH / 2, roomD / 2 - 0.04);
-    frontWall.receiveShadow = true;
-    fpEnclosureGroup.add(frontWall);
-
-    // 病房木门（位于前墙右侧）
-    const doorGroup = new THREE.Group();
-    const doorFrame = new THREE.Mesh(
-      new RoundedBoxGeometry(1.16, 2.28, 0.12, 3, 0.02),
-      new THREE.MeshStandardMaterial({ color: '#F5F2EC', roughness: 0.5 })
-    );
-    doorFrame.position.y = 1.14;
-    const doorLeaf = new THREE.Mesh(
-      new RoundedBoxGeometry(1.02, 2.18, 0.08, 3, 0.02),
-      new THREE.MeshStandardMaterial({ color: isWard ? '#DFC3A0' : '#D5E1EC', roughness: 0.55 })
-    );
-    doorLeaf.position.set(0, 1.09, -0.03);
-    const doorWindow = new THREE.Mesh(
-      new RoundedBoxGeometry(0.28, 0.82, 0.09, 2, 0.015),
-      new THREE.MeshPhysicalMaterial({ color: '#DCEEFB', roughness: 0.1, transparent: true, opacity: 0.5 })
-    );
-    doorWindow.position.set(0.2, 1.42, -0.035);
-    const handle = new THREE.Mesh(
-      new RoundedBoxGeometry(0.14, 0.03, 0.06, 2, 0.01),
-      new THREE.MeshStandardMaterial({ color: '#C9A87C', metalness: 0.75, roughness: 0.25 })
-    );
-    handle.position.set(-0.36, 1.05, -0.08);
-    const signMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.46, 0.17),
-      new THREE.MeshStandardMaterial({ map: createDoorSignTexture(isWard ? '普通 12 床' : '监 8 床'), roughness: 0.45 })
-    );
-    signMesh.rotation.y = Math.PI;
-    signMesh.position.set(-0.18, 1.66, -0.078);
-    doorGroup.add(doorFrame, doorLeaf, doorWindow, handle, signMesh);
-    doorGroup.position.set(1.85, 0, roomD / 2 - 0.1);
-    fpEnclosureGroup.add(doorGroup);
-
-    // 前墙左侧舒适陪护沙发（让老陈躺床上正面望过去温馨自然！）
-    const sofaGroup = new THREE.Group();
-    const sofaMat = new THREE.MeshStandardMaterial({ color: isWard ? '#DCE7E2' : '#D6E2EC', roughness: 0.82 });
-    const sofaWood = new THREE.MeshStandardMaterial({ color: '#CFAF8A', roughness: 0.58 });
-    const sofaBase = new THREE.Mesh(new RoundedBoxGeometry(1.75, 0.34, 0.74, 4, 0.06), sofaMat);
-    sofaBase.position.y = 0.28;
-    const sofaBack = new THREE.Mesh(new RoundedBoxGeometry(1.75, 0.56, 0.22, 4, 0.06), sofaMat);
-    sofaBack.position.set(0, 0.64, 0.26);
-    [-0.82, 0.82].forEach((ax) => {
-      const arm = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.46, 0.74, 3, 0.04), sofaWood);
-      arm.position.set(ax, 0.36, 0);
-      sofaGroup.add(arm);
-    });
-    sofaGroup.position.set(-0.65, 0, roomD / 2 - 0.56);
-    fpEnclosureGroup.add(sofaGroup);
-
-    // 最右侧封闭外墙（ICU 走廊外侧墙 / 第 7 天病房右侧墙，确保向右看 100% 完整真实）
-    const rightOuterWall = new THREE.Mesh(
-      new THREE.BoxGeometry(0.16, wallH, roomD),
-      wallInnerMat
-    );
-    rightOuterWall.position.set(roomW / 2 + corridorW - 0.04, wallH / 2, 0);
-    rightOuterWall.receiveShadow = true;
-    fpEnclosureGroup.add(rightOuterWall);
-
-    // 若是 ICU 走廊外墙，挂一幅柔和医疗人文海报和走廊顶灯，隔玻璃看过去超真实！
-    if (!isWard) {
-      const corrLamp = new THREE.Mesh(
-        new RoundedBoxGeometry(0.65, 0.04, 1.35, 2, 0.01),
-        new THREE.MeshStandardMaterial({ color: '#FFFFFF', emissive: '#FFF7E2', emissiveIntensity: 0.85 })
-      );
-      corrLamp.position.set(roomW / 2 + corridorW / 2, wallH - 0.05, -0.4);
-      fpEnclosureGroup.add(corrLamp);
-
-      const corrArt = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.85, 1.12),
-        new THREE.MeshStandardMaterial({ map: botanicalTex, roughness: 0.65 })
-      );
-      corrArt.rotation.y = -Math.PI / 2;
-      corrArt.position.set(roomW / 2 + corridorW - 0.14, 1.95, -0.75);
-      fpEnclosureGroup.add(corrArt);
-    }
-
-    fpEnclosureGroup.visible = perspectiveRef.current === 'fp';
-    scene.add(fpEnclosureGroup);
-
-    // ICU 右侧透明探视玻璃隔断墙（一直存在，无论第一人称还是俯视都隔玻璃清晰看到家人挥手！）
-    if (!isWard) {
-      const glassWallGroup = new THREE.Group();
-      const alumMat = new THREE.MeshStandardMaterial({ color: '#94A3B8', metalness: 0.65, roughness: 0.3 });
-      const lowWall = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.96, roomD - 0.2), [
-        wallInnerMat,
-        wallInnerMat,
-        new THREE.MeshStandardMaterial({ color: '#F1F5F9', roughness: 0.5 }),
-        outerShellMat,
-        outerShellMat,
-        outerShellMat,
-      ]);
-      lowWall.position.y = 0.48;
-      lowWall.receiveShadow = true;
-      glassWallGroup.add(lowWall);
-
-      const glassMat = new THREE.MeshPhysicalMaterial({
-        color: '#DDF2FF',
-        roughness: 0.06,
-        metalness: 0.12,
-        transparent: true,
-        opacity: 0.16,
-        clearcoat: 1.0,
-        depthWrite: false,
-      });
-      const glassPane = new THREE.Mesh(new THREE.BoxGeometry(0.04, 2.38, roomD - 0.5), glassMat);
-      glassPane.position.y = 2.15;
-      glassPane.renderOrder = 10;
-      glassWallGroup.add(glassPane);
-
-      [-2.6, -0.85, 0.9, 2.65].forEach((zPost) => {
-        const post = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.42, 0.05), alumMat);
-        post.position.set(0, 2.16, zPost);
-        glassWallGroup.add(post);
-      });
-      const topBeam = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.065, roomD), [
-        alumMat,
-        alumMat,
-        cutawayCapMat,
-        alumMat,
-        alumMat,
-        alumMat,
-      ]);
-      topBeam.position.y = wallH - 0.17;
-      glassWallGroup.add(topBeam);
-
-      glassWallGroup.position.set(roomW / 2 - 0.05, 0, 0);
-      scene.add(glassWallGroup);
-    }
 
     if (isWard) {
       const rug = new THREE.Mesh(
@@ -730,7 +615,7 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
         new THREE.MeshBasicMaterial({
           map: sunbeamTex,
           transparent: true,
-          opacity: tod === 'afternoon' ? 0.22 : 0.16,
+          opacity: tod === 'afternoon' ? 0.14 : 0.1,
           depthWrite: false,
           blending: THREE.AdditiveBlending,
         })
@@ -953,13 +838,15 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     cornerPlant.position.set(-roomW / 2 + 0.62, 0, 2.05);
     scene.add(cornerPlant);
 
-    // === 4. 全 3D 病床、医疗设备与生活道具 ===
+    // === 4. 全 3D 病床（贴入 Nano Banana 3 褶皱棉被与针织搭毯）、医疗设备与生活道具 ===
     const { group: bedGroup, duvet, chenBedMesh, emptyBedExtras } = createSimsHospitalBed({
       day: dayScript.day,
       isWard,
       canWalkFreely: dayScript.canWalkFreely,
       bedChenTex: chenBedTex,
       shadowTex,
+      duvetTex,
+      knitThrowTex,
     });
     chenBedMeshRef = chenBedMesh;
     bedGroup.position.set(0.55, 0, -1.12);
@@ -969,6 +856,12 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     const stool = createSimsRollingStool(shadowTex);
     stool.position.set(-1.32, 0, 1.48);
     scene.add(stool);
+
+    // 精致不锈钢三层移动治疗车（满满瓶罐与毛巾，提升 Sims 4 真实医院密度）
+    const trolley = createSimsMedicalTrolley(shadowTex);
+    trolley.position.set(-2.38, 0, 0.42);
+    trolley.rotation.y = 0.28;
+    scene.add(trolley);
 
     if (dayScript.day <= 6) {
       const ivStand = createSimsIVStand(shadowTex);
@@ -1142,51 +1035,51 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
 
     // 李明远医生
     if (dayScript.presentCharacters.includes('doctor')) {
-      const docPos: [number, number, number] = isWard ? [-0.35, 0, -0.35] : [-0.72, 0, 0.15];
-      const docYaw = Math.atan2((isWard ? 0.25 : 0.55) - docPos[0], (isWard ? 1.5 : -1.35) - docPos[2]);
+      const docPos: [number, number, number] = isWard ? [-0.48, 0, -0.35] : [-0.72, 0, 0.15];
+      const docYaw = Math.atan2((isWard ? 0.25 : 0.55) - docPos[0], (isWard ? 2.02 : -1.35) - docPos[2]);
       spawnNpc('doctor', 'doctor', docPos, [docPos[0] + 0.45, 0, docPos[2] + 1.05], docYaw);
     }
 
     // 张护士
     if (dayScript.presentCharacters.includes('nurse')) {
       const nPos: [number, number, number] = isWard ? [-1.58, 0, 0.35] : [1.82, 0, -0.32];
-      const nYaw = Math.atan2((isWard ? 0.25 : 0.55) - nPos[0], (isWard ? 1.5 : -1.35) - nPos[2]);
+      const nYaw = Math.atan2((isWard ? 0.25 : 0.55) - nPos[0], (isWard ? 2.02 : -1.35) - nPos[2]);
       spawnNpc('nurse', 'nurse', nPos, [nPos[0] + (isWard ? 0.85 : -0.42), 0, nPos[2] + 0.95], nYaw);
     }
 
     // 老伴
     if (dayScript.day === 2 || dayScript.day === 4 || dayScript.day === 7) {
       const wPos: [number, number, number] =
-        dayScript.day === 4 ? [roomW / 2 + 0.72, 0, -1.25] : dayScript.day === 7 ? [1.65, 0, 0.25] : [1.85, 0, 0.65];
+        dayScript.day === 4 ? [roomW / 2 + 0.72, 0, -1.25] : dayScript.day === 7 ? [1.38, 0, 0.08] : [1.85, 0, 0.65];
       const wStand: [number, number, number] =
         dayScript.day === 4 ? [roomW / 2 - 0.68, 0, -0.85] : [wPos[0] - 0.88, 0, wPos[2] + 0.65];
-      const wYaw = Math.atan2((isWard ? 0.25 : 0.55) - wPos[0], (isWard ? 1.5 : -1.35) - wPos[2]);
+      const wYaw = Math.atan2((isWard ? 0.25 : 0.55) - wPos[0], (isWard ? 2.02 : -1.35) - wPos[2]);
       spawnNpc('wife', 'wife', wPos, wStand, wYaw, { waving: dayScript.day === 4 });
     }
 
     // 女儿
     if (dayScript.day === 1 || dayScript.day === 3 || dayScript.day === 4 || dayScript.day === 7) {
       const dPos: [number, number, number] =
-        dayScript.day === 4 ? [roomW / 2 + 0.78, 0, -0.35] : dayScript.day === 7 ? [-0.95, 0, 0.68] : [1.88, 0, 0.82];
+        dayScript.day === 4 ? [roomW / 2 + 0.78, 0, -0.35] : dayScript.day === 7 ? [-1.05, 0, 0.32] : [1.88, 0, 0.82];
       const dStand: [number, number, number] =
         dayScript.day === 4 ? [roomW / 2 - 0.68, 0, -0.25] : [dPos[0] + (dayScript.day === 7 ? 0.85 : -0.85), 0, dPos[2] + 0.55];
-      const dYaw = Math.atan2((isWard ? 0.25 : 0.55) - dPos[0], (isWard ? 1.5 : -1.35) - dPos[2]);
+      const dYaw = Math.atan2((isWard ? 0.25 : 0.55) - dPos[0], (isWard ? 2.02 : -1.35) - dPos[2]);
       spawnNpc('daughter', 'daughter', dPos, dStand, dYaw, { waving: dayScript.day === 4 });
     }
 
     // 外孙小宝
     if (dayScript.day === 4 || dayScript.day === 7) {
       const bPos: [number, number, number] =
-        dayScript.day === 4 ? [roomW / 2 + 0.64, 0, 0.48] : [0.88, 0, 0.58];
+        dayScript.day === 4 ? [roomW / 2 + 0.64, 0, 0.48] : [0.68, 0, 0.34];
       const bStand: [number, number, number] =
         dayScript.day === 4 ? [roomW / 2 - 0.68, 0, 0.38] : [0.35, 0, 1.38];
-      const bYaw = Math.atan2((isWard ? 0.25 : 0.55) - bPos[0], (isWard ? 1.5 : -1.35) - bPos[2]);
+      const bYaw = Math.atan2((isWard ? 0.25 : 0.55) - bPos[0], (isWard ? 2.02 : -1.35) - bPos[2]);
       spawnNpc('grandson', 'grandson', bPos, bStand, bYaw, { waving: true });
     }
 
     // === 6. 第一人称主相机状态（卧床眼高 1.42m / 起身平视眼高 1.58m） ===
     const BED_EYE_POS = new THREE.Vector3(0.55, dayScript.day >= 6 ? 1.48 : 1.42, -1.52);
-    const STAND_START_POS = isWard ? new THREE.Vector3(0.25, 1.58, 1.65) : new THREE.Vector3(0.55, 1.58, 0.82);
+    const STAND_START_POS = isWard ? new THREE.Vector3(0.25, 1.58, 2.04) : new THREE.Vector3(0.55, 1.58, 0.82);
 
     // 初始朝向：第 1-6 天在床上默认自然朝向病房正前方略偏右（一眼看见张护士、脚下蓝被、右侧玻璃探视走廊与阳光窗！）
     // 第 7 天站立在阳光康复病房前部，默认朝向病房中央迎接你的全家与医护（-Z 方向）！
@@ -1553,17 +1446,20 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
       }
 
       // === 主角醒来后平滑提亮整个 3D 病房光照与背景（绝不继续灰暗） ===
-      const targetBright = !inBedPostureRef.current ? 1.0 : isEvening ? 0.0 : 0.92;
+      const targetBright = !inBedPostureRef.current ? 1.0 : isEvening ? 0.0 : 0.94;
       if (Math.abs(targetBright - awakeBright) > 0.002) {
         awakeBright = THREE.MathUtils.lerp(awakeBright, targetBright, Math.min(1, dt * 3.4));
-        hemi.intensity = THREE.MathUtils.lerp(0.58, 0.92, awakeBright);
-        sun.intensity = THREE.MathUtils.lerp(0.46, 1.18, awakeBright);
-        fillLight.intensity = THREE.MathUtils.lerp(0.26, 0.48, awakeBright);
-        ceilingLight.intensity = THREE.MathUtils.lerp(0.75, 1.38, awakeBright);
-        headLamp.intensity = THREE.MathUtils.lerp(2.1, 0.65, awakeBright);
-        panelLampMat.emissiveIntensity = THREE.MathUtils.lerp(0.7, 1.35, awakeBright);
-        renderer.toneMappingExposure = THREE.MathUtils.lerp(0.91, 1.03, awakeBright);
-        scene.environmentIntensity = THREE.MathUtils.lerp(0.36, 0.62, awakeBright);
+        hemi.intensity = THREE.MathUtils.lerp(0.64, 1.0, awakeBright);
+        sun.intensity = THREE.MathUtils.lerp(0.5, 1.24, awakeBright);
+        fillLight.intensity = THREE.MathUtils.lerp(0.3, 0.52, awakeBright);
+        ceilingLight.intensity = THREE.MathUtils.lerp(0.85, 1.42, awakeBright);
+        headLamp.intensity = THREE.MathUtils.lerp(2.1, 0.72, awakeBright);
+        floorLampLight.intensity = THREE.MathUtils.lerp(1.5, 0.78, awakeBright);
+        corridorLight.intensity = THREE.MathUtils.lerp(0.9, 1.25, awakeBright);
+        panelLampMat.emissiveIntensity = THREE.MathUtils.lerp(0.75, 1.35, awakeBright);
+        sconceLampMat.emissiveIntensity = THREE.MathUtils.lerp(1.5, 0.95, awakeBright);
+        renderer.toneMappingExposure = THREE.MathUtils.lerp(0.94, 1.05, awakeBright);
+        scene.environmentIntensity = THREE.MathUtils.lerp(0.4, 0.66, awakeBright);
         bgColor.copy(dimBgColor).lerp(brightBgColor, awakeBright);
         if (scene.fog instanceof THREE.Fog) {
           scene.fog.color.copy(bgColor);
