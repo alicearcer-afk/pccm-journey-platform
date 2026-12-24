@@ -144,6 +144,25 @@ export const App: React.FC = () => {
     fetchScopedState();
   }, [currentUser, fetchScopedState]);
 
+  // 跨设备实时协同：手机或电脑从后台切回前台时自动静默同步最新云端数据
+  useEffect(() => {
+    if (!currentUser) return;
+    let lastSyncMs = Date.now();
+    const syncIfStale = () => {
+      if (document.visibilityState !== 'visible') return;
+      const now = Date.now();
+      if (now - lastSyncMs < 4000) return;
+      lastSyncMs = now;
+      void fetchScopedState();
+    };
+    document.addEventListener('visibilitychange', syncIfStale);
+    window.addEventListener('focus', syncIfStale);
+    return () => {
+      document.removeEventListener('visibilitychange', syncIfStale);
+      window.removeEventListener('focus', syncIfStale);
+    };
+  }, [currentUser, fetchScopedState]);
+
   useEffect(() => {
     document.documentElement.classList.toggle('elder-mode', elderMode);
     localStorage.setItem('pccm_elder_mode', elderMode ? '1' : '0');

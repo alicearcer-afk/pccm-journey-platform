@@ -66,6 +66,7 @@ from auth import (
     verify_password,
 )
 from a3_composer import render_patient_a3_png
+from db import DB_PATH, get_db_connection, get_storage_mode, is_postgres_enabled
 from journey_rules import (
     LLM_HUMANITIES_RULES_PROMPT,
     build_character_bible,
@@ -83,9 +84,6 @@ from swimlane_rules import (
     validate_swimlane_matrix,
 )
 
-_DEFAULT_DB = "/tmp/pccm_journey.db" if os.environ.get("VERCEL") else str(Path(__file__).parent / "pccm_journey.db")
-DB_PATH = Path(os.environ.get("PCCM_DB_PATH", _DEFAULT_DB))
-
 app = FastAPI(title="PCCM Patient Journey Co-Creation API", version="2.1.0")
 _CORS_ORIGIN_REGEX = os.environ.get(
     "ALLOWED_ORIGIN_REGEX",
@@ -102,7 +100,8 @@ app.add_middleware(
 
 @app.on_event("startup")
 def _startup_init_db() -> None:
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if not is_postgres_enabled():
+        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     init_db()
 
 
@@ -769,20 +768,29 @@ def build_seed_data() -> dict[str, Any]:
 
 
 # ==============================================================================
-# 2. SQLite 持久化层
+# 2. 持久化层（云端 Postgres 自动同步 / 本地开发 SQLite 自动回退）
 # ==============================================================================
-def init_db() -> None:
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH)
+_APP_DB_INITIALIZED = False
+
+
+def init_db(force: bool = False) -> None:
+    global _APP_DB_INITIALIZED
+    if _APP_DB_INITIALIZED and not force:
+        return
+    conn = get_db_connection()
     conn.execute("CREATE TABLE IF NOT EXISTS app_state (id INTEGER PRIMARY KEY CHECK (id = 1), data TEXT NOT NULL)")
     row = conn.execute("SELECT data FROM app_state WHERE id = 1").fetchone()
     if not row:
         seed = build_seed_data()
         ensure_published_snapshots(seed)
-        conn.execute("INSERT INTO app_state (id, data) VALUES (1, ?)", (json.dumps(seed, ensure_ascii=False),))
-        conn.commit()
+        conn.execute(
+            "INSERT INTO app_state (id, data) VALUES (1, ?) ON CONFLICT(id) DO NOTHING",
+            (json.dumps(seed, ensure_ascii=False),),
+        )
+    conn.commit()
     conn.close()
     init_auth_db()
+    _APP_DB_INITIALIZED = True
 
 
 def _normalize_specific_dates(state: dict[str, Any]) -> bool:
@@ -810,9 +818,14 @@ def _normalize_specific_dates(state: dict[str, Any]) -> bool:
 
 def load_state() -> dict[str, Any]:
     init_db()
-    conn = sqlite3.connect(DB_PATH)
+    conn = get_db_connection()
     row = conn.execute("SELECT data FROM app_state WHERE id = 1").fetchone()
     conn.close()
+    if not row:
+        init_db(force=True)
+        conn = get_db_connection()
+        row = conn.execute("SELECT data FROM app_state WHERE id = 1").fetchone()
+        conn.close()
     state = json.loads(row[0])
     changed = _normalize_specific_dates(state)
     unit_changed = False
@@ -864,8 +877,14 @@ def load_state() -> dict[str, Any]:
 
 
 def save_state(state: dict[str, Any]) -> None:
-    conn = sqlite3.connect(DB_PATH)
-    conn.execute("UPDATE app_state SET data = ? WHERE id = 1", (json.dumps(state, ensure_ascii=False),))
+    conn = get_db_connection()
+    conn.execute(
+        """
+        INSERT INTO app_state (id, data) VALUES (1, ?)
+        ON CONFLICT(id) DO UPDATE SET data = excluded.data
+        """,
+        (json.dumps(state, ensure_ascii=False),),
+    )
     conn.commit()
     conn.close()
 
@@ -1212,7 +1231,14 @@ class CreateQuickCodeReq(BaseModel):
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     init_db()
-    return {"ok": True, "service": "pccm-journey-platform", "demoMode": DEMO_MODE, "time": now_str()}
+    return {
+        "ok": True,
+        "service": "pccm-journey-platform",
+        "demoMode": DEMO_MODE,
+        "storageMode": get_storage_mode(),
+        "cloudSyncEnabled": is_postgres_enabled(),
+        "time": now_str(),
+    }
 
 
 @app.get("/api/auth/demo-accounts")
@@ -3671,7 +3697,11 @@ if FRONTEND_DIST_DIR.exists() and (FRONTEND_DIST_DIR / "index.html").exists():
 
 
 if os.environ.get("VERCEL"):
-    init_db()
+    try:
+        init_db()
+    except Exception:
+        # 云端数据库首次冷唤醒偶发超时时，推迟到首个请求自动重试，避免模块导入失败
+        pass
 
 
 if __name__ == "__main__":

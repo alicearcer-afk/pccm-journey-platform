@@ -19,14 +19,12 @@ import hmac
 import json
 import os
 import secrets
-import sqlite3
-from pathlib import Path
 from typing import Any, Optional
 
 from fastapi import Header, HTTPException, Request, Response
 
-_DEFAULT_DB = "/tmp/pccm_journey.db" if os.environ.get("VERCEL") else str(Path(__file__).parent / "pccm_journey.db")
-DB_PATH = Path(os.environ.get("PCCM_DB_PATH", _DEFAULT_DB))
+from db import CompatConnection, DB_PATH, get_db_connection
+
 COOKIE_NAME = "pccm_session"
 _DEFAULT_SECURE = "1" if os.environ.get("VERCEL") else "0"
 COOKIE_SECURE = os.environ.get("COOKIE_SECURE", _DEFAULT_SECURE).strip().lower() in ("1", "true", "yes")
@@ -92,14 +90,17 @@ class LocalDemoSmsProvider(SmsProvider):
 sms_provider: SmsProvider = LocalDemoSmsProvider()
 
 
-def _conn() -> sqlite3.Connection:
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
+_AUTH_SCHEMA_READY = False
+
+
+def _conn() -> CompatConnection:
+    return get_db_connection()
 
 
 def init_auth_db(force_reseed_demo: bool = False) -> None:
+    global _AUTH_SCHEMA_READY
+    if _AUTH_SCHEMA_READY and not force_reseed_demo:
+        return
     conn = _conn()
     conn.executescript(
         """
@@ -172,6 +173,7 @@ def init_auth_db(force_reseed_demo: bool = False) -> None:
 
     conn.commit()
     conn.close()
+    _AUTH_SCHEMA_READY = True
 
 
 DEFAULT_SEED_USERS: list[dict[str, Any]] = [
@@ -299,7 +301,7 @@ DEFAULT_SEED_USERS: list[dict[str, Any]] = [
 ]
 
 
-def _seed_default_accounts(conn: sqlite3.Connection, reset_existing: bool = False) -> None:
+def _seed_default_accounts(conn: CompatConnection, reset_existing: bool = False) -> None:
     ts = now_iso()
     if reset_existing:
         # 仅保留当前管理员会话，清理旧演示注册账号与过期验证码
@@ -351,10 +353,20 @@ def _seed_default_accounts(conn: sqlite3.Connection, reset_existing: bool = Fals
     for code, pid, pname, rel, max_uses in invites:
         conn.execute(
             """
-            INSERT OR REPLACE INTO family_invites (
+            INSERT INTO family_invites (
                 code, patient_id, patient_name, relation_hint, max_uses, used_count,
                 expires_at, status, created_by, created_at
             ) VALUES (?, ?, ?, ?, ?, 0, ?, 'active', '陈主任', ?)
+            ON CONFLICT(code) DO UPDATE SET
+                patient_id = excluded.patient_id,
+                patient_name = excluded.patient_name,
+                relation_hint = excluded.relation_hint,
+                max_uses = excluded.max_uses,
+                used_count = 0,
+                expires_at = excluded.expires_at,
+                status = 'active',
+                created_by = excluded.created_by,
+                created_at = excluded.created_at
             """,
             (code, pid, pname, rel, max_uses, future_iso(days=30), ts),
         )
@@ -367,15 +379,24 @@ def _seed_default_accounts(conn: sqlite3.Connection, reset_existing: bool = Fals
     for qid, target_key, code, uid in quick_codes:
         conn.execute(
             """
-            INSERT OR REPLACE INTO auth_otp_codes (
+            INSERT INTO auth_otp_codes (
                 id, purpose, target_key, code, user_id, expires_at, used, created_by, created_at
             ) VALUES (?, 'patient_quick_code', ?, ?, ?, ?, 0, '陈主任', ?)
+            ON CONFLICT(id) DO UPDATE SET
+                purpose = excluded.purpose,
+                target_key = excluded.target_key,
+                code = excluded.code,
+                user_id = excluded.user_id,
+                expires_at = excluded.expires_at,
+                used = 0,
+                created_by = excluded.created_by,
+                created_at = excluded.created_at
             """,
             (qid, target_key, code, uid, future_iso(days=30), ts),
         )
 
 
-def serialize_user(row: sqlite3.Row | dict[str, Any]) -> dict[str, Any]:
+def serialize_user(row: Any) -> dict[str, Any]:
     d = dict(row)
     return {
         "id": d["id"],
@@ -784,11 +805,12 @@ def create_patient_auth_account(
     default_pw = "123456"
     conn.execute(
         """
-        INSERT OR IGNORE INTO auth_users (
+        INSERT INTO auth_users (
             id, username, phone, password_hash, role, display_name,
             title_or_relation, linked_entity_id, linked_patient_id,
             status, must_change_password, created_at, last_login_at
         ) VALUES (?, ?, ?, ?, 'patient', ?, ?, ?, ?, 'active', 0, ?, '')
+        ON CONFLICT DO NOTHING
         """,
         (
             uid, patient_id, clean_phone, hash_password(default_pw),
