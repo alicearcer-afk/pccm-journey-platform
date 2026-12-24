@@ -635,7 +635,19 @@ export function buildSims3DArchitecture(opts: {
   frontWall.receiveShadow = true;
   fpEnclosureGroup.add(frontWall);
 
-  addWallTrim(fpEnclosureGroup, totalW, [corridorW / 2, 0, roomD / 2 - 0.13], Math.PI, true);
+  // 前墙立体线脚（踢脚线与护墙腰线在病房门洞 x: 1.22..2.48 处精准断开，彻底消除门扇穿模线；顶角冠线连续贯通）
+  const frontLeftSpan = 1.22 - (-roomW / 2); // -3.30 .. +1.22
+  const frontLeftMidX = (-roomW / 2 + 1.22) / 2;
+  const frontRightStart = 2.48;
+  const frontRightEnd = roomW / 2 + corridorW;
+  const frontRightSpan = frontRightEnd - frontRightStart;
+  const frontRightMidX = (frontRightStart + frontRightEnd) / 2;
+
+  addWallTrim(fpEnclosureGroup, frontLeftSpan, [frontLeftMidX, 0, roomD / 2 - 0.13], Math.PI, false);
+  addWallTrim(fpEnclosureGroup, frontRightSpan, [frontRightMidX, 0, roomD / 2 - 0.13], Math.PI, false);
+  const frontCrown = new THREE.Mesh(new RoundedBoxGeometry(totalW, 0.1, 0.065, 2, 0.014), trimWhite);
+  frontCrown.position.set(corridorW / 2, wallH - 0.06, roomD / 2 - 0.158);
+  fpEnclosureGroup.add(frontCrown);
 
   // 前墙左右拐角收口柱
   [-roomW / 2 + 0.14, roomW / 2 - 0.16].forEach((px) => {

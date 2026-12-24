@@ -31,14 +31,6 @@ export function createSimsOverbedTable(shadowTex: THREE.Texture): THREE.Group {
   const chrome = new THREE.MeshStandardMaterial({ color: '#D8E1EB', metalness: 0.78, roughness: 0.22 });
   const warmOak = new THREE.MeshStandardMaterial({ color: '#DFC5A4', roughness: 0.48 });
   const whiteTrim = new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.36 });
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: '#E5F6FF',
-    roughness: 0.08,
-    metalness: 0.05,
-    transmission: 0.65,
-    transparent: true,
-    opacity: 0.85,
-  });
 
   addContactShadow(g, shadowTex, 0.86, 0.56, 0, 0, 0.52);
 
@@ -79,98 +71,163 @@ export function createSimsOverbedTable(shadowTex: THREE.Texture): THREE.Group {
   tableTop.receiveShadow = true;
   g.add(tableTop);
 
-  // 透明玻璃凉水壶 + 软木塞 + 带吸管水杯
+  // 桌面微接触阴影辅助（让水壶、果盘、书本稳稳贴合桌面，绝不浮空！）
+  const addTableShadow = (w: number, d: number, x: number, z: number, op = 0.42) => {
+    const sh = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, d),
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: op, depthWrite: false })
+    );
+    sh.rotation.x = -Math.PI / 2;
+    sh.position.set(x, 0.9285, z);
+    g.add(sh);
+  };
+
+  // 透明玻璃凉水壶 + 紧嵌软木塞 + 带吸管水杯（降透明穿插，稳固贴桌）
+  const carafeGlassMat = new THREE.MeshPhysicalMaterial({
+    color: '#DDF2FD',
+    roughness: 0.1,
+    metalness: 0.06,
+    transparent: true,
+    opacity: 0.56,
+    clearcoat: 1.0,
+  });
+  addTableShadow(0.15, 0.15, -0.19, -0.08, 0.46);
   const carafePts = [
     new THREE.Vector2(0, 0),
     new THREE.Vector2(0.058, 0),
-    new THREE.Vector2(0.062, 0.08),
-    new THREE.Vector2(0.034, 0.15),
-    new THREE.Vector2(0.042, 0.19),
+    new THREE.Vector2(0.062, 0.075),
+    new THREE.Vector2(0.032, 0.145),
+    new THREE.Vector2(0.038, 0.175),
   ];
-  const carafe = new THREE.Mesh(new THREE.LatheGeometry(carafePts, 20), glassMat);
-  carafe.position.set(-0.19, 0.928, -0.08);
+  const carafe = new THREE.Mesh(new THREE.LatheGeometry(carafePts, 22), carafeGlassMat);
+  carafe.position.set(-0.19, 0.927, -0.08);
   const water = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.048, 0.054, 0.09, 16),
-    new THREE.MeshStandardMaterial({ color: '#BAE6FD', transparent: true, opacity: 0.65, roughness: 0.15 })
+    new THREE.CylinderGeometry(0.046, 0.054, 0.082, 16),
+    new THREE.MeshStandardMaterial({ color: '#A5DDF7', transparent: true, opacity: 0.58, roughness: 0.15 })
   );
-  water.position.set(-0.19, 0.975, -0.08);
+  water.position.set(-0.19, 0.97, -0.08);
   const cork = new THREE.Mesh(
-    new THREE.SphereGeometry(0.03, 12, 10),
+    new THREE.SphereGeometry(0.029, 14, 12),
     new THREE.MeshStandardMaterial({ color: '#C6996A', roughness: 0.85 })
   );
-  cork.position.set(-0.19, 1.12, -0.08);
+  cork.position.set(-0.19, 1.096, -0.08);
 
-  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.03, 0.095, 16), glassMat);
-  cup.position.set(-0.07, 0.976, -0.02);
+  addTableShadow(0.095, 0.095, -0.07, -0.02, 0.4);
+  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.029, 0.092, 16), carafeGlassMat);
+  cup.position.set(-0.07, 0.973, -0.02);
   const straw = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.004, 0.004, 0.14, 6),
+    new THREE.CylinderGeometry(0.004, 0.004, 0.135, 6),
     new THREE.MeshStandardMaterial({ color: '#38BDF8', roughness: 0.4 })
   );
-  straw.position.set(-0.065, 1.01, -0.02);
-  straw.rotation.z = -0.22;
+  straw.position.set(-0.065, 1.005, -0.02);
+  straw.rotation.z = -0.2;
   g.add(carafe, water, cork, cup, straw);
 
-  // 白瓷浅果盘 + 红苹果 + 暖橙橘子（高饱和疗愈小色彩锚点！）
+  // 陶瓷浅果盘（带实底圈足与桌面柔和接触阴影，果子稳稳坐落盘底不浮空！）
+  addTableShadow(0.24, 0.24, 0.14, -0.06, 0.52);
   const bowlPts = [
     new THREE.Vector2(0, 0),
-    new THREE.Vector2(0.065, 0),
-    new THREE.Vector2(0.115, 0.035),
-    new THREE.Vector2(0.12, 0.055),
-    new THREE.Vector2(0.11, 0.055),
-    new THREE.Vector2(0.06, 0.01),
+    new THREE.Vector2(0.078, 0),
+    new THREE.Vector2(0.084, 0.009),
+    new THREE.Vector2(0.118, 0.036),
+    new THREE.Vector2(0.122, 0.052),
+    new THREE.Vector2(0.112, 0.052),
+    new THREE.Vector2(0.072, 0.011),
+    new THREE.Vector2(0, 0.011),
   ];
   const fruitBowl = new THREE.Mesh(
-    new THREE.LatheGeometry(bowlPts, 22),
-    new THREE.MeshStandardMaterial({ color: '#FFFDF9', roughness: 0.22 })
+    new THREE.LatheGeometry(bowlPts, 26),
+    new THREE.MeshStandardMaterial({ color: '#F6F3EC', roughness: 0.26 })
   );
-  fruitBowl.position.set(0.14, 0.928, -0.06);
+  fruitBowl.position.set(0.14, 0.927, -0.06);
   fruitBowl.castShadow = true;
+  fruitBowl.receiveShadow = true;
 
+  const stemMat = new THREE.MeshStandardMaterial({ color: '#6E4A2B', roughness: 0.85 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: '#4E8F5B', roughness: 0.55 });
+
+  // 红苹果（半径 0.036，稳坐盘底 y = 0.938 + 0.033 = 0.971，配果蒂与绿叶）
   const apple1 = new THREE.Mesh(
-    new THREE.SphereGeometry(0.04, 14, 12),
-    new THREE.MeshStandardMaterial({ color: '#D9534F', roughness: 0.32 })
+    new THREE.SphereGeometry(0.036, 16, 14),
+    new THREE.MeshStandardMaterial({ color: '#D9534F', roughness: 0.3 })
   );
   apple1.scale.set(1, 0.92, 1);
-  apple1.position.set(0.11, 0.975, -0.07);
+  apple1.position.set(0.112, 0.967, -0.055);
+  apple1.castShadow = true;
+  const appleStem = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.003, 0.016, 6), stemMat);
+  appleStem.position.set(0.112, 1.004, -0.055);
+  const appleLeaf = new THREE.Mesh(new THREE.SphereGeometry(0.01, 8, 6), leafMat);
+  appleLeaf.scale.set(1.4, 0.25, 0.7);
+  appleLeaf.position.set(0.122, 1.005, -0.055);
+  appleLeaf.rotation.z = 0.35;
+
+  // 蜜橘（微扁，稳坐盘底）
   const apple2 = new THREE.Mesh(
-    new THREE.SphereGeometry(0.036, 14, 12),
-    new THREE.MeshStandardMaterial({ color: '#E88B44', roughness: 0.42 })
+    new THREE.SphereGeometry(0.033, 16, 14),
+    new THREE.MeshStandardMaterial({ color: '#E88B44', roughness: 0.44 })
   );
-  apple2.scale.set(1.06, 0.86, 1.06);
-  apple2.position.set(0.175, 0.97, -0.045);
+  apple2.scale.set(1.06, 0.84, 1.06);
+  apple2.position.set(0.175, 0.963, -0.048);
+  apple2.castShadow = true;
+
+  // 青苹果（稳坐盘底后侧）
   const apple3 = new THREE.Mesh(
-    new THREE.SphereGeometry(0.034, 14, 12),
-    new THREE.MeshStandardMaterial({ color: '#8BBF5B', roughness: 0.36 })
+    new THREE.SphereGeometry(0.032, 16, 14),
+    new THREE.MeshStandardMaterial({ color: '#8BBF5B', roughness: 0.34 })
   );
-  apple3.position.set(0.145, 0.972, -0.105);
-  g.add(fruitBowl, apple1, apple2, apple3);
+  apple3.scale.set(1, 0.92, 1);
+  apple3.position.set(0.145, 0.964, -0.1);
+  apple3.castShadow = true;
+  g.add(fruitBowl, apple1, appleStem, appleLeaf, apple2, apple3);
 
-  // 翻开的彩色康复宣教小册子 + 折叠老花镜
+  // 翻开的康复宣教小册子（整体打组旋转，左右页与中缝精准对齐）
+  addTableShadow(0.28, 0.2, 0.12, 0.11, 0.36);
+  const bookGroup = new THREE.Group();
   const bookCover = new THREE.Mesh(
-    new RoundedBoxGeometry(0.24, 0.012, 0.16, 2, 0.004),
-    new THREE.MeshStandardMaterial({ color: '#5D87B0', roughness: 0.65 })
+    new RoundedBoxGeometry(0.24, 0.008, 0.16, 2, 0.003),
+    new THREE.MeshStandardMaterial({ color: '#5D87B0', roughness: 0.62 })
   );
-  bookCover.position.set(0.12, 0.934, 0.11);
-  bookCover.rotation.y = -0.18;
-  const pageL = new THREE.Mesh(
-    new RoundedBoxGeometry(0.11, 0.014, 0.148, 2, 0.004),
-    new THREE.MeshStandardMaterial({ color: '#FFFDF7', roughness: 0.85 })
+  bookCover.position.y = 0.004;
+  const pageMat = new THREE.MeshStandardMaterial({ color: '#FFFDF7', roughness: 0.85 });
+  const pageL = new THREE.Mesh(new RoundedBoxGeometry(0.11, 0.011, 0.148, 2, 0.003), pageMat);
+  pageL.position.set(-0.056, 0.011, 0);
+  pageL.rotation.z = 0.035;
+  const pageR = new THREE.Mesh(new RoundedBoxGeometry(0.11, 0.011, 0.148, 2, 0.003), pageMat);
+  pageR.position.set(0.056, 0.011, 0);
+  pageR.rotation.z = -0.035;
+  const spineCrease = new THREE.Mesh(
+    new THREE.BoxGeometry(0.006, 0.012, 0.146),
+    new THREE.MeshStandardMaterial({ color: '#CBD5E1', roughness: 0.8 })
   );
-  pageL.position.set(0.065, 0.942, 0.12);
-  pageL.rotation.set(0, -0.18, 0.04);
-  const pageR = pageL.clone();
-  pageR.position.set(0.175, 0.942, 0.1);
-  pageR.rotation.z = -0.04;
+  spineCrease.position.set(0, 0.011, 0);
+  bookGroup.add(bookCover, pageL, pageR, spineCrease);
+  bookGroup.position.set(0.12, 0.927, 0.11);
+  bookGroup.rotation.y = -0.18;
+  g.add(bookGroup);
 
-  // 迷你金丝老花镜
+  // 完整金丝折叠老花镜（镜框 + 鼻梁横杆 + 双侧折叠镜腿）
+  const glassesGroup = new THREE.Group();
   const goldFrame = new THREE.MeshStandardMaterial({ color: '#C8A46E', metalness: 0.82, roughness: 0.24 });
-  [-0.025, 0.025].forEach((gx) => {
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.003, 8, 16), goldFrame);
+  [-0.024, 0.024].forEach((gx) => {
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.0028, 8, 18), goldFrame);
     rim.rotation.x = Math.PI / 2;
-    rim.position.set(-0.12 + gx, 0.936, 0.12);
-    g.add(rim);
+    rim.position.set(gx, 0.004, 0);
+    glassesGroup.add(rim);
   });
-  g.add(bookCover, pageL, pageR);
+  const bridge = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.014, 8), goldFrame);
+  bridge.rotation.z = Math.PI / 2;
+  bridge.position.set(0, 0.005, -0.003);
+  [-0.042, 0.042].forEach((tx, idx) => {
+    const temple = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.072, 8), goldFrame);
+    temple.rotation.z = Math.PI / 2;
+    temple.rotation.y = idx === 0 ? -0.18 : 0.18;
+    temple.position.set(idx === 0 ? -0.008 : 0.008, 0.005, idx === 0 ? 0.016 : 0.022);
+    glassesGroup.add(temple);
+  });
+  glassesGroup.add(bridge);
+  glassesGroup.position.set(-0.12, 0.928, 0.12);
+  glassesGroup.rotation.y = 0.28;
+  g.add(glassesGroup);
 
   return g;
 }
