@@ -1,0 +1,23 @@
+# OS & editor
+.DS_Store
+**/.DS_Store
+*.log
+
+# Python
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+backend/pccm_journey.db
+backend/pccm_journey.db-*
+backend/mac_vision_ocr
+backend/out_a3_map.png
+
+# Node / Frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+
+# Secrets & env
+.env
+.env.*
+!.env.example

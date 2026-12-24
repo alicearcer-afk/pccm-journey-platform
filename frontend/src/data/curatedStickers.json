@@ -1,0 +1,4202 @@
+[
+  {
+    "id": "cur_001",
+    "name": "犯困小狐狸",
+    "src": "/assets/stickers/curated/vs_mood_001.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "困倦",
+      "狐狸",
+      "治愈",
+      "休息"
+    ]
+  },
+  {
+    "id": "cur_002",
+    "name": "小委屈毛绒犬",
+    "src": "/assets/stickers/curated/vs_mood_002.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "委屈",
+      "安慰",
+      "狗狗",
+      "抱抱"
+    ]
+  },
+  {
+    "id": "cur_003",
+    "name": "微笑小猫咪",
+    "src": "/assets/stickers/curated/vs_mood_003.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "微笑",
+      "开心",
+      "猫咪",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_004",
+    "name": "心满意足猫",
+    "src": "/assets/stickers/curated/vs_mood_004.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "满足",
+      "惬意",
+      "猫咪",
+      "开心"
+    ]
+  },
+  {
+    "id": "cur_005",
+    "name": "失落小狗狗",
+    "src": "/assets/stickers/curated/vs_mood_005.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "失落",
+      "抱抱",
+      "狗狗",
+      "情绪"
+    ]
+  },
+  {
+    "id": "cur_006",
+    "name": "满怀期待狗",
+    "src": "/assets/stickers/curated/vs_mood_006.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "期待",
+      "星星眼",
+      "狗狗",
+      "希望"
+    ]
+  },
+  {
+    "id": "cur_007",
+    "name": "闹别扭小狗",
+    "src": "/assets/stickers/curated/vs_mood_007.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "别扭",
+      "撒娇",
+      "狗狗",
+      "情绪"
+    ]
+  },
+  {
+    "id": "cur_008",
+    "name": "惺忪刚醒小猫",
+    "src": "/assets/stickers/curated/vs_mood_008.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "早安",
+      "惺忪",
+      "猫咪",
+      "日常"
+    ]
+  },
+  {
+    "id": "cur_009",
+    "name": "粘人求关注猫",
+    "src": "/assets/stickers/curated/vs_mood_009.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "粘人",
+      "撒娇",
+      "猫咪",
+      "陪伴"
+    ]
+  },
+  {
+    "id": "cur_010",
+    "name": "呼唤伙伴猫咪",
+    "src": "/assets/stickers/curated/vs_mood_010.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "呼唤",
+      "问候",
+      "猫咪",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_011",
+    "name": "瘫软放松猫咪",
+    "src": "/assets/stickers/curated/vs_mood_011.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "放松",
+      "躺平",
+      "猫咪",
+      "惬意"
+    ]
+  },
+  {
+    "id": "cur_012",
+    "name": "探头求进猫咪",
+    "src": "/assets/stickers/curated/vs_mood_012.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "期待",
+      "探头",
+      "猫咪",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_013",
+    "name": "举手要抱小猫",
+    "src": "/assets/stickers/curated/vs_mood_013.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "求抱抱",
+      "撒娇",
+      "猫咪",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_014",
+    "name": "满眼爱意小狗",
+    "src": "/assets/stickers/curated/vs_mood_014.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "喜欢",
+      "爱意",
+      "狗狗",
+      "热情"
+    ]
+  },
+  {
+    "id": "cur_015",
+    "name": "眼巴巴等零食猫",
+    "src": "/assets/stickers/curated/vs_mood_015.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "期待",
+      "嘴馋",
+      "猫咪",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_016",
+    "name": "低头好奇小猫",
+    "src": "/assets/stickers/curated/vs_mood_016.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "好奇",
+      "专注",
+      "猫咪",
+      "萌宠"
+    ]
+  },
+  {
+    "id": "cur_017",
+    "name": "回头凝望小猫",
+    "src": "/assets/stickers/curated/vs_mood_017.webp",
+    "category": "mood",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "凝望",
+      "温柔",
+      "猫咪",
+      "陪伴"
+    ]
+  },
+  {
+    "id": "cur_018",
+    "name": "纯真小红心",
+    "src": "/assets/stickers/curated/cf_mood_001.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "红心",
+      "爱心",
+      "温暖",
+      "喜欢"
+    ]
+  },
+  {
+    "id": "cur_019",
+    "name": "暖萌小爪印",
+    "src": "/assets/stickers/curated/cf_mood_002.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "爪印",
+      "萌宠",
+      "治愈",
+      "足迹"
+    ]
+  },
+  {
+    "id": "cur_020",
+    "name": "温柔对话气泡",
+    "src": "/assets/stickers/curated/cf_mood_003.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "气泡",
+      "倾诉",
+      "聊天",
+      "心声"
+    ]
+  },
+  {
+    "id": "cur_021",
+    "name": "饱满热烈红心",
+    "src": "/assets/stickers/curated/cf_mood_004.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "爱心",
+      "热情",
+      "喜欢",
+      "情感"
+    ]
+  },
+  {
+    "id": "cur_022",
+    "name": "闪耀愿望星星",
+    "src": "/assets/stickers/curated/cf_mood_005.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "星星",
+      "许愿",
+      "闪耀",
+      "希望"
+    ]
+  },
+  {
+    "id": "cur_023",
+    "name": "安心完成对勾",
+    "src": "/assets/stickers/curated/cf_mood_006.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "完成",
+      "安心",
+      "打卡",
+      "肯定"
+    ]
+  },
+  {
+    "id": "cur_024",
+    "name": "双鸽衔橄榄枝",
+    "src": "/assets/stickers/curated/cf_mood_007.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "和平",
+      "宁静",
+      "希望",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_025",
+    "name": "元气绿圆点赞",
+    "src": "/assets/stickers/curated/cf_mood_008.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "点赞",
+      "鼓励",
+      "元气",
+      "好评"
+    ]
+  },
+  {
+    "id": "cur_026",
+    "name": "明亮金色五角星",
+    "src": "/assets/stickers/curated/cf_mood_009.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "五角星",
+      "明亮",
+      "鼓励",
+      "奖励"
+    ]
+  },
+  {
+    "id": "cur_027",
+    "name": "清澈小水滴",
+    "src": "/assets/stickers/curated/cf_mood_010.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "水滴",
+      "清新",
+      "温柔",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_028",
+    "name": "和平橄榄小徽章",
+    "src": "/assets/stickers/curated/cf_mood_011.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "和平",
+      "宁静",
+      "放松",
+      "徽章"
+    ]
+  },
+  {
+    "id": "cur_029",
+    "name": "云端软萌爱心",
+    "src": "/assets/stickers/curated/cf_mood_012.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "云朵",
+      "爱心",
+      "柔软",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_030",
+    "name": "彩绘艺术爱心",
+    "src": "/assets/stickers/curated/cf_mood_013.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "爱心",
+      "彩绘",
+      "温暖",
+      "心情"
+    ]
+  },
+  {
+    "id": "cur_031",
+    "name": "重重暖意红心",
+    "src": "/assets/stickers/curated/cf_mood_014.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "爱心",
+      "温暖",
+      "浪漫",
+      "喜欢"
+    ]
+  },
+  {
+    "id": "cur_032",
+    "name": "暖意围炉篝火",
+    "src": "/assets/stickers/curated/cf_mood_015.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "篝火",
+      "温暖",
+      "露营",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_033",
+    "name": "安抚抱抱小熊印",
+    "src": "/assets/stickers/curated/cf_mood_016.webp",
+    "category": "mood",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "小熊",
+      "安抚",
+      "陪伴",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_034",
+    "name": "经典晶亮红心",
+    "src": "/assets/stickers/curated/pp_mood_001.webp",
+    "category": "mood",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "红心",
+      "温暖",
+      "爱心",
+      "喜欢"
+    ]
+  },
+  {
+    "id": "cur_035",
+    "name": "指尖小爱心",
+    "src": "/assets/stickers/curated/pp_mood_002.webp",
+    "category": "mood",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "比心",
+      "指尖",
+      "喜欢",
+      "温柔"
+    ]
+  },
+  {
+    "id": "cur_036",
+    "name": "微笑点赞徽章",
+    "src": "/assets/stickers/curated/pp_mood_003.webp",
+    "category": "mood",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "微笑",
+      "点赞",
+      "开心",
+      "鼓励"
+    ]
+  },
+  {
+    "id": "cur_037",
+    "name": "温暖牵手陪伴",
+    "src": "/assets/stickers/curated/pp_mood_004.webp",
+    "category": "mood",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "牵手",
+      "陪伴",
+      "信任",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_038",
+    "name": "拉勾约定手势",
+    "src": "/assets/stickers/curated/pp_mood_005.webp",
+    "category": "mood",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "拉勾",
+      "约定",
+      "信赖",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_039",
+    "name": "双手合十祈愿",
+    "src": "/assets/stickers/curated/pp_mood_006.webp",
+    "category": "mood",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "祈愿",
+      "感谢",
+      "安心",
+      "祝福"
+    ]
+  },
+  {
+    "id": "cur_040",
+    "name": "双手比心手势",
+    "src": "/assets/stickers/curated/pp_mood_007.webp",
+    "category": "mood",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "比心",
+      "爱意",
+      "温暖",
+      "手势"
+    ]
+  },
+  {
+    "id": "cur_041",
+    "name": "手绘双颗红心",
+    "src": "/assets/stickers/curated/pp_mood_008.webp",
+    "category": "mood",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "双心",
+      "手绘",
+      "甜蜜",
+      "喜欢"
+    ]
+  },
+  {
+    "id": "cur_042",
+    "name": "柔粉织纹小爱心",
+    "src": "/assets/stickers/curated/pp_mood_009.webp",
+    "category": "mood",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "粉心",
+      "温柔",
+      "浪漫",
+      "爱心"
+    ]
+  },
+  {
+    "id": "cur_043",
+    "name": "满分鼓励徽章",
+    "src": "/assets/stickers/curated/sp_mood_001.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "满分",
+      "鼓励",
+      "加油",
+      "点赞"
+    ]
+  },
+  {
+    "id": "cur_044",
+    "name": "惊喜感叹表情",
+    "src": "/assets/stickers/curated/sp_mood_002.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "惊喜",
+      "惊叹",
+      "表情",
+      "心情"
+    ]
+  },
+  {
+    "id": "cur_045",
+    "name": "经典微笑脸",
+    "src": "/assets/stickers/curated/sp_mood_003.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "微笑",
+      "笑脸",
+      "开心",
+      "简笔"
+    ]
+  },
+  {
+    "id": "cur_046",
+    "name": "害羞脸红表情",
+    "src": "/assets/stickers/curated/sp_mood_004.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "害羞",
+      "脸红",
+      "温柔",
+      "表情"
+    ]
+  },
+  {
+    "id": "cur_047",
+    "name": "笑哭小猫表情",
+    "src": "/assets/stickers/curated/sp_mood_005.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "笑哭",
+      "开心",
+      "猫咪",
+      "幽默"
+    ]
+  },
+  {
+    "id": "cur_048",
+    "name": "酷爽墨镜表情",
+    "src": "/assets/stickers/curated/sp_mood_006.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "墨镜",
+      "自信",
+      "假期",
+      "轻松"
+    ]
+  },
+  {
+    "id": "cur_049",
+    "name": "落泪倾诉表情",
+    "src": "/assets/stickers/curated/sp_mood_007.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "落泪",
+      "倾诉",
+      "情绪",
+      "安慰"
+    ]
+  },
+  {
+    "id": "cur_050",
+    "name": "金色小皇冠",
+    "src": "/assets/stickers/curated/sp_mood_008.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "皇冠",
+      "自信",
+      "夸奖",
+      "闪耀"
+    ]
+  },
+  {
+    "id": "cur_051",
+    "name": "温柔微笑月亮",
+    "src": "/assets/stickers/curated/sp_mood_009.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "月亮",
+      "晚安",
+      "温柔",
+      "心情"
+    ]
+  },
+  {
+    "id": "cur_052",
+    "name": "温暖点赞手势",
+    "src": "/assets/stickers/curated/sp_mood_010.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "点赞",
+      "认可",
+      "鼓励",
+      "棒"
+    ]
+  },
+  {
+    "id": "cur_053",
+    "name": "安睡好梦符号",
+    "src": "/assets/stickers/curated/sp_mood_011.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "睡眠",
+      "晚安",
+      "休息",
+      "好梦"
+    ]
+  },
+  {
+    "id": "cur_054",
+    "name": "俏皮眨眼表情",
+    "src": "/assets/stickers/curated/sp_mood_012.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "眨眼",
+      "俏皮",
+      "开心",
+      "表情"
+    ]
+  },
+  {
+    "id": "cur_055",
+    "name": "甜美羞涩表情",
+    "src": "/assets/stickers/curated/sp_mood_013.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "羞涩",
+      "甜美",
+      "脸红",
+      "表情"
+    ]
+  },
+  {
+    "id": "cur_056",
+    "name": "开心猫咪表情",
+    "src": "/assets/stickers/curated/sp_mood_014.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "猫咪",
+      "微笑",
+      "可爱",
+      "表情"
+    ]
+  },
+  {
+    "id": "cur_057",
+    "name": "灿烂大笑表情",
+    "src": "/assets/stickers/curated/sp_mood_015.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "大笑",
+      "开心",
+      "快乐",
+      "阳光"
+    ]
+  },
+  {
+    "id": "cur_058",
+    "name": "露齿欢笑表情",
+    "src": "/assets/stickers/curated/sp_mood_016.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "欢笑",
+      "喜悦",
+      "开心",
+      "表情"
+    ]
+  },
+  {
+    "id": "cur_059",
+    "name": "调皮吐舌表情",
+    "src": "/assets/stickers/curated/sp_mood_017.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "调皮",
+      "吐舌",
+      "可爱",
+      "轻松"
+    ]
+  },
+  {
+    "id": "cur_060",
+    "name": "满心欢喜爱心",
+    "src": "/assets/stickers/curated/sp_mood_018.webp",
+    "category": "mood",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "爱心",
+      "喜欢",
+      "甜蜜",
+      "心动"
+    ]
+  },
+  {
+    "id": "cur_061",
+    "name": "日式鲱鱼荞麦面",
+    "src": "/assets/stickers/curated/vs_food_001.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "荞麦面",
+      "面条",
+      "日料",
+      "暖胃"
+    ]
+  },
+  {
+    "id": "cur_062",
+    "name": "清香冷荞麦面",
+    "src": "/assets/stickers/curated/vs_food_002.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "荞麦面",
+      "日式",
+      "美食",
+      "清爽"
+    ]
+  },
+  {
+    "id": "cur_063",
+    "name": "圣诞果干面包",
+    "src": "/assets/stickers/curated/vs_food_003.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "面包",
+      "甜点",
+      "烘焙",
+      "节日"
+    ]
+  },
+  {
+    "id": "cur_064",
+    "name": "热气豚骨拉面",
+    "src": "/assets/stickers/curated/vs_food_004.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "拉面",
+      "热汤",
+      "暖胃",
+      "美食"
+    ]
+  },
+  {
+    "id": "cur_065",
+    "name": "冰爽咖啡果冻",
+    "src": "/assets/stickers/curated/vs_food_005.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "咖啡",
+      "果冻",
+      "甜品",
+      "下午茶"
+    ]
+  },
+  {
+    "id": "cur_066",
+    "name": "浓郁巧克力蛋糕",
+    "src": "/assets/stickers/curated/vs_food_006.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "蛋糕",
+      "巧克力",
+      "甜点",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_067",
+    "name": "清爽鲜青柠",
+    "src": "/assets/stickers/curated/vs_food_007.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "青柠",
+      "水果",
+      "清新",
+      "维C"
+    ]
+  },
+  {
+    "id": "cur_068",
+    "name": "手绘多层汉堡",
+    "src": "/assets/stickers/curated/vs_food_008.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "汉堡",
+      "简餐",
+      "美食",
+      "满足"
+    ]
+  },
+  {
+    "id": "cur_069",
+    "name": "香脆黄金薯条",
+    "src": "/assets/stickers/curated/vs_food_009.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "薯条",
+      "零食",
+      "快乐",
+      "美食"
+    ]
+  },
+  {
+    "id": "cur_070",
+    "name": "香醇意式浓缩",
+    "src": "/assets/stickers/curated/vs_food_010.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "咖啡",
+      "意式",
+      "提神",
+      "饮品"
+    ]
+  },
+  {
+    "id": "cur_071",
+    "name": "酥脆炸鸡翅根",
+    "src": "/assets/stickers/curated/vs_food_011.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "炸鸡",
+      "美食",
+      "香脆",
+      "满足"
+    ]
+  },
+  {
+    "id": "cur_072",
+    "name": "法式酥脆长棍",
+    "src": "/assets/stickers/curated/vs_food_012.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "法棍",
+      "面包",
+      "烘焙",
+      "早餐"
+    ]
+  },
+  {
+    "id": "cur_073",
+    "name": "手冲暖香咖啡",
+    "src": "/assets/stickers/curated/vs_food_013.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "咖啡",
+      "手冲",
+      "温暖",
+      "饮品"
+    ]
+  },
+  {
+    "id": "cur_074",
+    "name": "清雅日式绿茶",
+    "src": "/assets/stickers/curated/vs_food_014.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "绿茶",
+      "热茶",
+      "清香",
+      "养生"
+    ]
+  },
+  {
+    "id": "cur_075",
+    "name": "瓷杯热美式",
+    "src": "/assets/stickers/curated/vs_food_015.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "咖啡杯",
+      "热饮",
+      "早安",
+      "日常"
+    ]
+  },
+  {
+    "id": "cur_076",
+    "name": "心形拉花拿铁",
+    "src": "/assets/stickers/curated/vs_food_016.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "拿铁",
+      "拉花",
+      "咖啡",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_077",
+    "name": "夏日清甜椰青",
+    "src": "/assets/stickers/curated/vs_food_017.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "椰子",
+      "果汁",
+      "夏日",
+      "清爽"
+    ]
+  },
+  {
+    "id": "cur_078",
+    "name": "玻璃罐柚子蜜",
+    "src": "/assets/stickers/curated/vs_food_018.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "柚子茶",
+      "蜂蜜",
+      "暖饮",
+      "润喉"
+    ]
+  },
+  {
+    "id": "cur_079",
+    "name": "面包咖啡早餐",
+    "src": "/assets/stickers/curated/vs_food_019.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "早餐",
+      "面包",
+      "咖啡",
+      "元气"
+    ]
+  },
+  {
+    "id": "cur_080",
+    "name": "绵密杯装冰淇淋",
+    "src": "/assets/stickers/curated/vs_food_020.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "冰淇淋",
+      "甜品",
+      "夏日",
+      "快乐"
+    ]
+  },
+  {
+    "id": "cur_081",
+    "name": "外带暖心热汤",
+    "src": "/assets/stickers/curated/vs_food_021.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "热汤",
+      "外带",
+      "暖胃",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_082",
+    "name": "奶油星冰乐",
+    "src": "/assets/stickers/curated/vs_food_022.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "饮品",
+      "奶油",
+      "冰沙",
+      "甜美"
+    ]
+  },
+  {
+    "id": "cur_083",
+    "name": "焦香巴斯克芝士",
+    "src": "/assets/stickers/curated/vs_food_023.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "芝士蛋糕",
+      "甜点",
+      "烘焙",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_084",
+    "name": "草莓奶油切块蛋糕",
+    "src": "/assets/stickers/curated/vs_food_024.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "草莓蛋糕",
+      "奶油",
+      "甜点",
+      "开心"
+    ]
+  },
+  {
+    "id": "cur_085",
+    "name": "蜂蜜黄油厚松饼",
+    "src": "/assets/stickers/curated/vs_food_025.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "松饼",
+      "蜂蜜",
+      "早餐",
+      "甜美"
+    ]
+  },
+  {
+    "id": "cur_086",
+    "name": "香甜肉桂卷面包",
+    "src": "/assets/stickers/curated/vs_food_026.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "肉桂卷",
+      "烘焙",
+      "面包",
+      "暖香"
+    ]
+  },
+  {
+    "id": "cur_087",
+    "name": "粉嫩多汁水蜜桃",
+    "src": "/assets/stickers/curated/vs_food_027.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "水蜜桃",
+      "水果",
+      "清甜",
+      "夏日"
+    ]
+  },
+  {
+    "id": "cur_088",
+    "name": "格子金黄华夫饼",
+    "src": "/assets/stickers/curated/vs_food_028.webp",
+    "category": "food",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "华夫饼",
+      "早餐",
+      "甜点",
+      "香脆"
+    ]
+  },
+  {
+    "id": "cur_089",
+    "name": "冒热气清茶杯",
+    "src": "/assets/stickers/curated/cf_food_001.webp",
+    "category": "food",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "热茶",
+      "茶杯",
+      "温暖",
+      "惬意"
+    ]
+  },
+  {
+    "id": "cur_090",
+    "name": "香甜软糯香蕉",
+    "src": "/assets/stickers/curated/cf_food_002.webp",
+    "category": "food",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "香蕉",
+      "水果",
+      "健康",
+      "元气"
+    ]
+  },
+  {
+    "id": "cur_091",
+    "name": "圆润红彤苹果",
+    "src": "/assets/stickers/curated/cf_food_003.webp",
+    "category": "food",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "苹果",
+      "水果",
+      "平安",
+      "健康"
+    ]
+  },
+  {
+    "id": "cur_092",
+    "name": "微笑姜饼小人",
+    "src": "/assets/stickers/curated/cf_food_004.webp",
+    "category": "food",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "姜饼人",
+      "饼干",
+      "可爱",
+      "甜点"
+    ]
+  },
+  {
+    "id": "cur_093",
+    "name": "松软香甜玛芬",
+    "src": "/assets/stickers/curated/cf_food_005.webp",
+    "category": "food",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "玛芬",
+      "蛋糕",
+      "烘焙",
+      "甜点"
+    ]
+  },
+  {
+    "id": "cur_094",
+    "name": "热带香甜芒果",
+    "src": "/assets/stickers/curated/cf_food_006.webp",
+    "category": "food",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "芒果",
+      "水果",
+      "香甜",
+      "夏日"
+    ]
+  },
+  {
+    "id": "cur_095",
+    "name": "萌趣纸杯热饮",
+    "src": "/assets/stickers/curated/cf_food_007.webp",
+    "category": "food",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "热饮",
+      "咖啡杯",
+      "可爱",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_096",
+    "name": "巧克力生日蛋糕",
+    "src": "/assets/stickers/curated/cf_food_008.webp",
+    "category": "food",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "生日蛋糕",
+      "巧克力",
+      "庆祝",
+      "甜蜜"
+    ]
+  },
+  {
+    "id": "cur_097",
+    "name": "紫晶饱满葡萄",
+    "src": "/assets/stickers/curated/cf_food_009.webp",
+    "category": "food",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "葡萄",
+      "水果",
+      "清甜",
+      "多汁"
+    ]
+  },
+  {
+    "id": "cur_098",
+    "name": "清爽红瓤西瓜",
+    "src": "/assets/stickers/curated/cf_food_010.webp",
+    "category": "food",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "西瓜",
+      "水果",
+      "夏日",
+      "解暑"
+    ]
+  },
+  {
+    "id": "cur_099",
+    "name": "双颗红润樱桃",
+    "src": "/assets/stickers/curated/cf_food_011.webp",
+    "category": "food",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "樱桃",
+      "水果",
+      "甜美",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_100",
+    "name": "脆筒巧克力雪糕",
+    "src": "/assets/stickers/curated/cf_food_012.webp",
+    "category": "food",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "甜筒",
+      "雪糕",
+      "巧克力",
+      "夏日"
+    ]
+  },
+  {
+    "id": "cur_101",
+    "name": "鲜嫩多汁甜橙",
+    "src": "/assets/stickers/curated/pp_food_001.webp",
+    "category": "food",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "甜橙",
+      "水果",
+      "清新",
+      "健康"
+    ]
+  },
+  {
+    "id": "cur_102",
+    "name": "鲜香暖汤拉面",
+    "src": "/assets/stickers/curated/pp_food_002.webp",
+    "category": "food",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "汤面",
+      "面条",
+      "暖胃",
+      "家常"
+    ]
+  },
+  {
+    "id": "cur_103",
+    "name": "金黄松软松饼",
+    "src": "/assets/stickers/curated/pp_food_003.webp",
+    "category": "food",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "松饼",
+      "早餐",
+      "甜点",
+      "蜂蜜"
+    ]
+  },
+  {
+    "id": "cur_104",
+    "name": "缤纷鲜果拼盘",
+    "src": "/assets/stickers/curated/pp_food_004.webp",
+    "category": "food",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "果盘",
+      "水果",
+      "丰富",
+      "健康"
+    ]
+  },
+  {
+    "id": "cur_105",
+    "name": "彩虹旋涡棒棒糖",
+    "src": "/assets/stickers/curated/pp_food_005.webp",
+    "category": "food",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "棒棒糖",
+      "糖果",
+      "童年",
+      "甜蜜"
+    ]
+  },
+  {
+    "id": "cur_106",
+    "name": "布朗尼纸杯蛋糕",
+    "src": "/assets/stickers/curated/pp_food_006.webp",
+    "category": "food",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "纸杯蛋糕",
+      "布朗尼",
+      "甜点",
+      "烘焙"
+    ]
+  },
+  {
+    "id": "cur_107",
+    "name": "心形坚果小蛋糕",
+    "src": "/assets/stickers/curated/pp_food_007.webp",
+    "category": "food",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "坚果蛋糕",
+      "心形",
+      "烘焙",
+      "暖心"
+    ]
+  },
+  {
+    "id": "cur_108",
+    "name": "醇厚黑巧蛋糕",
+    "src": "/assets/stickers/curated/pp_food_008.webp",
+    "category": "food",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "巧克力",
+      "蛋糕",
+      "甜品",
+      "满足"
+    ]
+  },
+  {
+    "id": "cur_109",
+    "name": "庆祝巧克力蛋糕",
+    "src": "/assets/stickers/curated/pp_food_009.webp",
+    "category": "food",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "生日蛋糕",
+      "庆祝",
+      "甜蜜",
+      "仪式感"
+    ]
+  },
+  {
+    "id": "cur_110",
+    "name": "花朵巧克力玛芬",
+    "src": "/assets/stickers/curated/pp_food_010.webp",
+    "category": "food",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "花朵蛋糕",
+      "甜点",
+      "精致",
+      "下午茶"
+    ]
+  },
+  {
+    "id": "cur_111",
+    "name": "莓果糖浆华夫饼",
+    "src": "/assets/stickers/curated/sp_food_001.webp",
+    "category": "food",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "华夫饼",
+      "莓果",
+      "甜点",
+      "早午餐"
+    ]
+  },
+  {
+    "id": "cur_112",
+    "name": "双份比利时华夫",
+    "src": "/assets/stickers/curated/sp_food_002.webp",
+    "category": "food",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "华夫饼",
+      "烘焙",
+      "香甜",
+      "下午茶"
+    ]
+  },
+  {
+    "id": "cur_113",
+    "name": "木盘精致下午茶",
+    "src": "/assets/stickers/curated/sp_food_003.webp",
+    "category": "food",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "下午茶",
+      "甜点",
+      "悠闲",
+      "仪式感"
+    ]
+  },
+  {
+    "id": "cur_114",
+    "name": "纸杯蛋糕茶点盘",
+    "src": "/assets/stickers/curated/sp_food_004.webp",
+    "category": "food",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "下午茶",
+      "三明治",
+      "蛋糕",
+      "聚会"
+    ]
+  },
+  {
+    "id": "cur_115",
+    "name": "茶壶英式茶点",
+    "src": "/assets/stickers/curated/sp_food_005.webp",
+    "category": "food",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "英式茶",
+      "茶壶",
+      "下午茶",
+      "优雅"
+    ]
+  },
+  {
+    "id": "cur_116",
+    "name": "粉色双层甜品架",
+    "src": "/assets/stickers/curated/sp_food_006.webp",
+    "category": "food",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "甜品架",
+      "下午茶",
+      "粉色",
+      "浪漫"
+    ]
+  },
+  {
+    "id": "cur_117",
+    "name": "三层精致下午茶",
+    "src": "/assets/stickers/curated/sp_food_007.webp",
+    "category": "food",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "三层架",
+      "下午茶",
+      "蛋糕",
+      "聚会"
+    ]
+  },
+  {
+    "id": "cur_118",
+    "name": "原味烘焙贝果",
+    "src": "/assets/stickers/curated/sp_food_008.webp",
+    "category": "food",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "贝果",
+      "面包",
+      "早餐",
+      "烘焙"
+    ]
+  },
+  {
+    "id": "cur_119",
+    "name": "香烤芝麻贝果",
+    "src": "/assets/stickers/curated/sp_food_009.webp",
+    "category": "food",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "芝麻贝果",
+      "面包",
+      "早餐",
+      "麦香"
+    ]
+  },
+  {
+    "id": "cur_120",
+    "name": "缤纷球形冰淇淋",
+    "src": "/assets/stickers/curated/sp_food_010.webp",
+    "category": "food",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "冰淇淋",
+      "甜品",
+      "清凉",
+      "夏日"
+    ]
+  },
+  {
+    "id": "cur_121",
+    "name": "团成一团小兔",
+    "src": "/assets/stickers/curated/vs_animal_001.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "兔子",
+      "萌宠",
+      "软萌",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_122",
+    "name": "相伴双兔小伙",
+    "src": "/assets/stickers/curated/vs_animal_002.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "双兔",
+      "陪伴",
+      "兔子",
+      "温馨"
+    ]
+  },
+  {
+    "id": "cur_123",
+    "name": "悠闲散步狐狸",
+    "src": "/assets/stickers/curated/vs_animal_003.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "狐狸",
+      "散步",
+      "森林",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_124",
+    "name": "蓬松狐狸面包",
+    "src": "/assets/stickers/curated/vs_animal_004.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "狐狸",
+      "面包",
+      "软萌",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_125",
+    "name": "侧影毛绒幼兔",
+    "src": "/assets/stickers/curated/vs_animal_005.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "幼兔",
+      "兔子",
+      "可爱",
+      "萌宠"
+    ]
+  },
+  {
+    "id": "cur_126",
+    "name": "玛格丽特站立兔",
+    "src": "/assets/stickers/curated/vs_animal_006.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "兔子",
+      "小花",
+      "春日",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_127",
+    "name": "午睡小兔宝贝",
+    "src": "/assets/stickers/curated/vs_animal_007.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "午睡",
+      "兔子",
+      "安心",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_128",
+    "name": "花间温柔小兔",
+    "src": "/assets/stickers/curated/vs_animal_008.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "兔子",
+      "花朵",
+      "田园",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_129",
+    "name": "圆滚滚猕猴桃鸟",
+    "src": "/assets/stickers/curated/vs_animal_009.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "几维鸟",
+      "小鸟",
+      "圆润",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_130",
+    "name": "欢舞波士顿梗",
+    "src": "/assets/stickers/curated/vs_animal_010.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "狗狗",
+      "跳舞",
+      "活力",
+      "开心"
+    ]
+  },
+  {
+    "id": "cur_131",
+    "name": "蜷缩乖巧狐狸",
+    "src": "/assets/stickers/curated/vs_animal_011.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "狐狸",
+      "乖巧",
+      "动物",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_132",
+    "name": "盖尾巴安睡狐狸",
+    "src": "/assets/stickers/curated/vs_animal_012.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "狐狸",
+      "睡觉",
+      "尾巴",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_133",
+    "name": "打招呼小猫咪",
+    "src": "/assets/stickers/curated/vs_animal_013.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "猫咪",
+      "问好",
+      "可爱",
+      "萌宠"
+    ]
+  },
+  {
+    "id": "cur_134",
+    "name": "三只海岛小狗",
+    "src": "/assets/stickers/curated/vs_animal_014.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "小狗",
+      "结伴",
+      "萌宠",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_135",
+    "name": "巡逻散步猫咪",
+    "src": "/assets/stickers/curated/vs_animal_015.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "猫咪",
+      "散步",
+      "日常",
+      "萌宠"
+    ]
+  },
+  {
+    "id": "cur_136",
+    "name": "亲密好友狗狗",
+    "src": "/assets/stickers/curated/vs_animal_016.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "狗狗",
+      "友谊",
+      "陪伴",
+      "暖心"
+    ]
+  },
+  {
+    "id": "cur_137",
+    "name": "乖巧侧坐猫咪",
+    "src": "/assets/stickers/curated/vs_animal_017.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "猫咪",
+      "安静",
+      "优雅",
+      "萌宠"
+    ]
+  },
+  {
+    "id": "cur_138",
+    "name": "困倦打盹幼犬",
+    "src": "/assets/stickers/curated/vs_animal_018.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "幼犬",
+      "打盹",
+      "可爱",
+      "软萌"
+    ]
+  },
+  {
+    "id": "cur_139",
+    "name": "探险好奇幼犬",
+    "src": "/assets/stickers/curated/vs_animal_019.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "幼犬",
+      "探险",
+      "活泼",
+      "狗狗"
+    ]
+  },
+  {
+    "id": "cur_140",
+    "name": "游动好运锦鲤",
+    "src": "/assets/stickers/curated/vs_animal_020.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "锦鲤",
+      "好运",
+      "池塘",
+      "国风"
+    ]
+  },
+  {
+    "id": "cur_141",
+    "name": "机灵杰克罗素犬",
+    "src": "/assets/stickers/curated/vs_animal_021.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "小狗",
+      "机灵",
+      "宠物",
+      "活力"
+    ]
+  },
+  {
+    "id": "cur_142",
+    "name": "嬉戏美短猫咪",
+    "src": "/assets/stickers/curated/vs_animal_022.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "美短",
+      "猫咪",
+      "玩耍",
+      "活泼"
+    ]
+  },
+  {
+    "id": "cur_143",
+    "name": "软萌美短虎斑",
+    "src": "/assets/stickers/curated/vs_animal_023.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "虎斑猫",
+      "猫咪",
+      "可爱",
+      "萌宠"
+    ]
+  },
+  {
+    "id": "cur_144",
+    "name": "伸懒腰小猫咪",
+    "src": "/assets/stickers/curated/vs_animal_024.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "伸懒腰",
+      "猫咪",
+      "舒展",
+      "惬意"
+    ]
+  },
+  {
+    "id": "cur_145",
+    "name": "蓬松小贵宾犬",
+    "src": "/assets/stickers/curated/vs_animal_025.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "贵宾犬",
+      "泰迪",
+      "萌宠",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_146",
+    "name": "温顺比格犬",
+    "src": "/assets/stickers/curated/vs_animal_026.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "比格犬",
+      "狗狗",
+      "乖巧",
+      "宠物"
+    ]
+  },
+  {
+    "id": "cur_147",
+    "name": "捧核桃小松鼠",
+    "src": "/assets/stickers/curated/vs_animal_027.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "松鼠",
+      "核桃",
+      "秋日",
+      "森林"
+    ]
+  },
+  {
+    "id": "cur_148",
+    "name": "温馨小猪母子",
+    "src": "/assets/stickers/curated/vs_animal_028.webp",
+    "category": "animal",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "小猪",
+      "母子",
+      "温馨",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_149",
+    "name": "天蓝乖巧小猫",
+    "src": "/assets/stickers/curated/cf_animal_001.webp",
+    "category": "animal",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "蓝猫",
+      "猫咪",
+      "可爱",
+      "剪贴画"
+    ]
+  },
+  {
+    "id": "cur_150",
+    "name": "翩翩蓝翅蝴蝶",
+    "src": "/assets/stickers/curated/cf_animal_002.webp",
+    "category": "animal",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "蝴蝶",
+      "蓝色",
+      "轻盈",
+      "自然"
+    ]
+  },
+  {
+    "id": "cur_151",
+    "name": "红壳七星瓢虫",
+    "src": "/assets/stickers/curated/cf_animal_003.webp",
+    "category": "animal",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "瓢虫",
+      "昆虫",
+      "幸运",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_152",
+    "name": "卡通长颈鹿",
+    "src": "/assets/stickers/curated/cf_animal_004.webp",
+    "category": "animal",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "长颈鹿",
+      "卡通",
+      "可爱",
+      "动物"
+    ]
+  },
+  {
+    "id": "cur_153",
+    "name": "呆萌圆眼猫头鹰",
+    "src": "/assets/stickers/curated/cf_animal_005.webp",
+    "category": "animal",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "猫头鹰",
+      "萌宠",
+      "森林",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_154",
+    "name": "微笑卡通小狗",
+    "src": "/assets/stickers/curated/cf_animal_006.webp",
+    "category": "animal",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "小狗",
+      "卡通",
+      "微笑",
+      "萌宠"
+    ]
+  },
+  {
+    "id": "cur_155",
+    "name": "红彤萌趣螃蟹",
+    "src": "/assets/stickers/curated/cf_animal_007.webp",
+    "category": "animal",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "螃蟹",
+      "海洋",
+      "卡通",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_156",
+    "name": "竖耳灵动小兔",
+    "src": "/assets/stickers/curated/cf_animal_008.webp",
+    "category": "animal",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "兔子",
+      "灵动",
+      "萌宠",
+      "动物"
+    ]
+  },
+  {
+    "id": "cur_157",
+    "name": "憨态大熊猫",
+    "src": "/assets/stickers/curated/cf_animal_009.webp",
+    "category": "animal",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "熊猫",
+      "国宝",
+      "憨厚",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_158",
+    "name": "勤劳彩绘蜜蜂",
+    "src": "/assets/stickers/curated/cf_animal_010.webp",
+    "category": "animal",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "蜜蜂",
+      "勤劳",
+      "春天",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_159",
+    "name": "软萌小狮子",
+    "src": "/assets/stickers/curated/cf_animal_011.webp",
+    "category": "animal",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "狮子",
+      "卡通",
+      "勇敢",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_160",
+    "name": "橘色手绘小狐狸",
+    "src": "/assets/stickers/curated/cf_animal_012.webp",
+    "category": "animal",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "狐狸",
+      "橘色",
+      "森林",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_161",
+    "name": "乖巧斑点小狗",
+    "src": "/assets/stickers/curated/pp_animal_001.webp",
+    "category": "animal",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "斑点狗",
+      "狗狗",
+      "乖巧",
+      "宠物"
+    ]
+  },
+  {
+    "id": "cur_162",
+    "name": "抱树软萌考拉",
+    "src": "/assets/stickers/curated/pp_animal_002.webp",
+    "category": "animal",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "考拉",
+      "树袋熊",
+      "慵懒",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_163",
+    "name": "静栖圆羽猫头鹰",
+    "src": "/assets/stickers/curated/pp_animal_003.webp",
+    "category": "animal",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "猫头鹰",
+      "鸟类",
+      "安静",
+      "森林"
+    ]
+  },
+  {
+    "id": "cur_164",
+    "name": "灵动蓬尾松鼠",
+    "src": "/assets/stickers/curated/pp_animal_004.webp",
+    "category": "animal",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "松鼠",
+      "尾巴",
+      "森林",
+      "机灵"
+    ]
+  },
+  {
+    "id": "cur_165",
+    "name": "漫步小象宝宝",
+    "src": "/assets/stickers/curated/pp_animal_005.webp",
+    "category": "animal",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "小象",
+      "宝宝",
+      "温顺",
+      "动物"
+    ]
+  },
+  {
+    "id": "cur_166",
+    "name": "双飞彩斑蝴蝶",
+    "src": "/assets/stickers/curated/pp_animal_006.webp",
+    "category": "animal",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "蝴蝶",
+      "飞舞",
+      "灵动",
+      "花园"
+    ]
+  },
+  {
+    "id": "cur_167",
+    "name": "优雅凝望猫咪",
+    "src": "/assets/stickers/curated/pp_animal_007.webp",
+    "category": "animal",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "猫咪",
+      "优雅",
+      "萌宠",
+      "安静"
+    ]
+  },
+  {
+    "id": "cur_168",
+    "name": "展翅七彩鹦鹉",
+    "src": "/assets/stickers/curated/pp_animal_008.webp",
+    "category": "animal",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "鹦鹉",
+      "彩色",
+      "飞翔",
+      "活力"
+    ]
+  },
+  {
+    "id": "cur_169",
+    "name": "相依雪白双兔",
+    "src": "/assets/stickers/curated/pp_animal_009.webp",
+    "category": "animal",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "白兔",
+      "兔子",
+      "相伴",
+      "温柔"
+    ]
+  },
+  {
+    "id": "cur_170",
+    "name": "梦幻白色独角兽",
+    "src": "/assets/stickers/curated/pp_animal_010.webp",
+    "category": "animal",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "独角兽",
+      "梦幻",
+      "童话",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_171",
+    "name": "卡通短尾小猫",
+    "src": "/assets/stickers/curated/sp_animal_001.webp",
+    "category": "animal",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "短尾猫",
+      "卡通",
+      "猫咪",
+      "萌宠"
+    ]
+  },
+  {
+    "id": "cur_172",
+    "name": "卡通卷耳小猫",
+    "src": "/assets/stickers/curated/sp_animal_002.webp",
+    "category": "animal",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "卷耳猫",
+      "卡通",
+      "猫咪",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_173",
+    "name": "卡通美短小猫",
+    "src": "/assets/stickers/curated/sp_animal_003.webp",
+    "category": "animal",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "美短猫",
+      "卡通",
+      "猫咪",
+      "萌宠"
+    ]
+  },
+  {
+    "id": "cur_174",
+    "name": "卡通伯曼仙女猫",
+    "src": "/assets/stickers/curated/sp_animal_004.webp",
+    "category": "animal",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "伯曼猫",
+      "卡通",
+      "温柔",
+      "猫咪"
+    ]
+  },
+  {
+    "id": "cur_175",
+    "name": "欢快起舞棕熊",
+    "src": "/assets/stickers/curated/sp_animal_005.webp",
+    "category": "animal",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "小熊",
+      "跳舞",
+      "欢乐",
+      "动物"
+    ]
+  },
+  {
+    "id": "cur_176",
+    "name": "嬉戏北极熊宝宝",
+    "src": "/assets/stickers/curated/sp_animal_006.webp",
+    "category": "animal",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "北极熊",
+      "宝宝",
+      "玩耍",
+      "软萌"
+    ]
+  },
+  {
+    "id": "cur_177",
+    "name": "温馨北极熊母子",
+    "src": "/assets/stickers/curated/sp_animal_007.webp",
+    "category": "animal",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "北极熊",
+      "母子",
+      "依偎",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_178",
+    "name": "软萌棕色小兔",
+    "src": "/assets/stickers/curated/sp_animal_008.webp",
+    "category": "animal",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "棕兔",
+      "兔子",
+      "软萌",
+      "动物"
+    ]
+  },
+  {
+    "id": "cur_179",
+    "name": "乖巧竖耳白兔",
+    "src": "/assets/stickers/curated/sp_animal_009.webp",
+    "category": "animal",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "白兔",
+      "兔子",
+      "乖巧",
+      "萌宠"
+    ]
+  },
+  {
+    "id": "cur_180",
+    "name": "橘毛甜萌小兔",
+    "src": "/assets/stickers/curated/sp_animal_010.webp",
+    "category": "animal",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "橘兔",
+      "兔子",
+      "温暖",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_181",
+    "name": "报春粉嫩郁金香",
+    "src": "/assets/stickers/curated/vs_nature_001.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "郁金香",
+      "春日",
+      "花朵",
+      "温柔"
+    ]
+  },
+  {
+    "id": "cur_182",
+    "name": "秋日森林松果",
+    "src": "/assets/stickers/curated/vs_nature_002.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "松果",
+      "森林",
+      "秋意",
+      "自然"
+    ]
+  },
+  {
+    "id": "cur_183",
+    "name": "冬日红润浆果",
+    "src": "/assets/stickers/curated/vs_nature_003.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "红果",
+      "冬日",
+      "植物",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_184",
+    "name": "飘落金秋枫叶",
+    "src": "/assets/stickers/curated/vs_nature_004.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "落叶",
+      "秋日",
+      "自然",
+      "诗意"
+    ]
+  },
+  {
+    "id": "cur_185",
+    "name": "向日葵飞燕草束",
+    "src": "/assets/stickers/curated/vs_nature_005.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "向日葵",
+      "花束",
+      "阳光",
+      "明媚"
+    ]
+  },
+  {
+    "id": "cur_186",
+    "name": "清雅夏日白花",
+    "src": "/assets/stickers/curated/vs_nature_006.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "白花",
+      "夏日",
+      "清新",
+      "温柔"
+    ]
+  },
+  {
+    "id": "cur_187",
+    "name": "明媚太阳扶郎花",
+    "src": "/assets/stickers/curated/vs_nature_007.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "扶郎花",
+      "太阳花",
+      "明媚",
+      "祝福"
+    ]
+  },
+  {
+    "id": "cur_188",
+    "name": "迷你陶盆仙人掌",
+    "src": "/assets/stickers/curated/vs_nature_008.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "仙人掌",
+      "盆栽",
+      "绿植",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_189",
+    "name": "秋风摇曳芒草",
+    "src": "/assets/stickers/curated/vs_nature_009.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "芒草",
+      "秋风",
+      "田野",
+      "诗意"
+    ]
+  },
+  {
+    "id": "cur_190",
+    "name": "清香瑞香花枝",
+    "src": "/assets/stickers/curated/vs_nature_010.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "瑞香",
+      "花枝",
+      "芬芳",
+      "春意"
+    ]
+  },
+  {
+    "id": "cur_191",
+    "name": "热带龟背竹叶",
+    "src": "/assets/stickers/curated/vs_nature_011.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "龟背竹",
+      "绿植",
+      "清新",
+      "北欧"
+    ]
+  },
+  {
+    "id": "cur_192",
+    "name": "清新虎皮兰盆栽",
+    "src": "/assets/stickers/curated/vs_nature_012.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "虎皮兰",
+      "盆栽",
+      "绿植",
+      "居家"
+    ]
+  },
+  {
+    "id": "cur_193",
+    "name": "繁茂绿萝吊盆",
+    "src": "/assets/stickers/curated/vs_nature_013.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "绿萝",
+      "绿植",
+      "生机",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_194",
+    "name": "雅致红梅盆景",
+    "src": "/assets/stickers/curated/vs_nature_014.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "梅花",
+      "盆景",
+      "雅致",
+      "春信"
+    ]
+  },
+  {
+    "id": "cur_195",
+    "name": "粉樱烂漫花枝",
+    "src": "/assets/stickers/curated/vs_nature_015.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "樱花",
+      "花枝",
+      "春日",
+      "浪漫"
+    ]
+  },
+  {
+    "id": "cur_196",
+    "name": "轻盈盛开樱花",
+    "src": "/assets/stickers/curated/vs_nature_016.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "樱花",
+      "花瓣",
+      "温柔",
+      "春意"
+    ]
+  },
+  {
+    "id": "cur_197",
+    "name": "繁花满树春樱",
+    "src": "/assets/stickers/curated/vs_nature_017.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "樱花树",
+      "春日",
+      "风景",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_198",
+    "name": "紫雾芬芳薰衣草",
+    "src": "/assets/stickers/curated/vs_nature_018.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "薰衣草",
+      "紫色",
+      "助眠",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_199",
+    "name": "莲座多肉植物",
+    "src": "/assets/stickers/curated/vs_nature_019.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "多肉",
+      "绿植",
+      "圆润",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_200",
+    "name": "陶瓷小盆多肉",
+    "src": "/assets/stickers/curated/vs_nature_020.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "多肉",
+      "盆栽",
+      "桌面",
+      "小确幸"
+    ]
+  },
+  {
+    "id": "cur_201",
+    "name": "雍容粉白芍药",
+    "src": "/assets/stickers/curated/vs_nature_021.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "芍药",
+      "花朵",
+      "优雅",
+      "浪漫"
+    ]
+  },
+  {
+    "id": "cur_202",
+    "name": "淡雅枝头梅花",
+    "src": "/assets/stickers/curated/vs_nature_022.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "梅花",
+      "傲雪",
+      "雅致",
+      "清香"
+    ]
+  },
+  {
+    "id": "cur_203",
+    "name": "红梅枝头绣眼鸟",
+    "src": "/assets/stickers/curated/vs_nature_023.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "梅花",
+      "绣眼鸟",
+      "春意",
+      "生机"
+    ]
+  },
+  {
+    "id": "cur_204",
+    "name": "翠绿和平橄榄枝",
+    "src": "/assets/stickers/curated/vs_nature_024.webp",
+    "category": "nature",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "橄榄枝",
+      "和平",
+      "绿叶",
+      "清新"
+    ]
+  },
+  {
+    "id": "cur_205",
+    "name": "粉白春日苹果花",
+    "src": "/assets/stickers/curated/cf_nature_001.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "苹果花",
+      "春花",
+      "温柔",
+      "清新"
+    ]
+  },
+  {
+    "id": "cur_206",
+    "name": "彩绘静谧莲花",
+    "src": "/assets/stickers/curated/cf_nature_002.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "莲花",
+      "静谧",
+      "花朵",
+      "禅意"
+    ]
+  },
+  {
+    "id": "cur_207",
+    "name": "随风金色蒲公英",
+    "src": "/assets/stickers/curated/cf_nature_003.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "蒲公英",
+      "微风",
+      "自由",
+      "田野"
+    ]
+  },
+  {
+    "id": "cur_208",
+    "name": "繁花编织心形",
+    "src": "/assets/stickers/curated/cf_nature_004.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "花环",
+      "心形",
+      "浪漫",
+      "自然"
+    ]
+  },
+  {
+    "id": "cur_209",
+    "name": "八瓣清新雏菊",
+    "src": "/assets/stickers/curated/cf_nature_005.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "雏菊",
+      "小花",
+      "纯真",
+      "清新"
+    ]
+  },
+  {
+    "id": "cur_210",
+    "name": "娇艳经典玫瑰",
+    "src": "/assets/stickers/curated/cf_nature_006.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "玫瑰",
+      "鲜花",
+      "浪漫",
+      "爱意"
+    ]
+  },
+  {
+    "id": "cur_211",
+    "name": "亭亭红黄郁金香",
+    "src": "/assets/stickers/curated/cf_nature_007.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "郁金香",
+      "花朵",
+      "春意",
+      "明快"
+    ]
+  },
+  {
+    "id": "cur_212",
+    "name": "幽蓝灵动野花",
+    "src": "/assets/stickers/curated/cf_nature_008.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "蓝花",
+      "野花",
+      "清新",
+      "自然"
+    ]
+  },
+  {
+    "id": "cur_213",
+    "name": "缤纷手捧花束",
+    "src": "/assets/stickers/curated/cf_nature_009.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "花束",
+      "祝福",
+      "礼物",
+      "芬芳"
+    ]
+  },
+  {
+    "id": "cur_214",
+    "name": "粉色花瓶插花",
+    "src": "/assets/stickers/curated/cf_nature_010.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "花瓶",
+      "插花",
+      "居家",
+      "温柔"
+    ]
+  },
+  {
+    "id": "cur_215",
+    "name": "洁白亭亭百合",
+    "src": "/assets/stickers/curated/cf_nature_011.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "百合",
+      "纯洁",
+      "鲜花",
+      "祝福"
+    ]
+  },
+  {
+    "id": "cur_216",
+    "name": "盛放粉嫩牡丹",
+    "src": "/assets/stickers/curated/cf_nature_012.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "牡丹",
+      "花朵",
+      "芳华",
+      "温柔"
+    ]
+  },
+  {
+    "id": "cur_217",
+    "name": "淡粉温柔玫瑰",
+    "src": "/assets/stickers/curated/cf_nature_013.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "粉玫瑰",
+      "温柔",
+      "花朵",
+      "浪漫"
+    ]
+  },
+  {
+    "id": "cur_218",
+    "name": "简约彩绘郁金香",
+    "src": "/assets/stickers/curated/cf_nature_014.webp",
+    "category": "nature",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "郁金香",
+      "简约",
+      "花朵",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_219",
+    "name": "窗边清新室内盆栽",
+    "src": "/assets/stickers/curated/pp_nature_001.webp",
+    "category": "nature",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "盆栽",
+      "室内",
+      "绿植",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_220",
+    "name": "浪漫红玫瑰花束",
+    "src": "/assets/stickers/curated/pp_nature_002.webp",
+    "category": "nature",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "玫瑰",
+      "花束",
+      "浪漫",
+      "鲜花"
+    ]
+  },
+  {
+    "id": "cur_221",
+    "name": "缤纷田园鲜花束",
+    "src": "/assets/stickers/curated/pp_nature_003.webp",
+    "category": "nature",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "鲜花",
+      "花束",
+      "田园",
+      "明媚"
+    ]
+  },
+  {
+    "id": "cur_222",
+    "name": "优雅淡紫蝴蝶兰",
+    "src": "/assets/stickers/curated/pp_nature_004.webp",
+    "category": "nature",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "蝴蝶兰",
+      "兰花",
+      "高雅",
+      "鲜花"
+    ]
+  },
+  {
+    "id": "cur_223",
+    "name": "破土嫩绿新芽",
+    "src": "/assets/stickers/curated/pp_nature_005.webp",
+    "category": "nature",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "新芽",
+      "绿叶",
+      "希望",
+      "生机"
+    ]
+  },
+  {
+    "id": "cur_224",
+    "name": "纯白清雅兰花",
+    "src": "/assets/stickers/curated/pp_nature_006.webp",
+    "category": "nature",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "白兰花",
+      "清雅",
+      "花朵",
+      "安静"
+    ]
+  },
+  {
+    "id": "cur_225",
+    "name": "温暖祝福花束",
+    "src": "/assets/stickers/curated/pp_nature_007.webp",
+    "category": "nature",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "花束",
+      "祝福",
+      "鲜花",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_226",
+    "name": "法式绑带鲜花束",
+    "src": "/assets/stickers/curated/pp_nature_008.webp",
+    "category": "nature",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "鲜花",
+      "法式",
+      "花束",
+      "仪式感"
+    ]
+  },
+  {
+    "id": "cur_227",
+    "name": "苍翠生机大树",
+    "src": "/assets/stickers/curated/pp_nature_009.webp",
+    "category": "nature",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "大树",
+      "绿树",
+      "生机",
+      "自然"
+    ]
+  },
+  {
+    "id": "cur_228",
+    "name": "轻柔飘落花瓣",
+    "src": "/assets/stickers/curated/pp_nature_010.webp",
+    "category": "nature",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "花瓣",
+      "温柔",
+      "浪漫",
+      "春风"
+    ]
+  },
+  {
+    "id": "cur_229",
+    "name": "含露娇艳鲜玫瑰",
+    "src": "/assets/stickers/curated/pp_nature_011.webp",
+    "category": "nature",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "玫瑰",
+      "露珠",
+      "鲜花",
+      "浪漫"
+    ]
+  },
+  {
+    "id": "cur_230",
+    "name": "重瓣明丽大丽花",
+    "src": "/assets/stickers/curated/pp_nature_012.webp",
+    "category": "nature",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "大丽花",
+      "花朵",
+      "盛放",
+      "绚丽"
+    ]
+  },
+  {
+    "id": "cur_231",
+    "name": "嫩绿清新三叶草",
+    "src": "/assets/stickers/curated/sp_nature_001.webp",
+    "category": "nature",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "三叶草",
+      "嫩绿",
+      "幸运",
+      "草地"
+    ]
+  },
+  {
+    "id": "cur_232",
+    "name": "幸运四叶三叶草",
+    "src": "/assets/stickers/curated/sp_nature_002.webp",
+    "category": "nature",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "四叶草",
+      "幸运",
+      "祝福",
+      "绿叶"
+    ]
+  },
+  {
+    "id": "cur_233",
+    "name": "手绘禅意绿盆景",
+    "src": "/assets/stickers/curated/sp_nature_003.webp",
+    "category": "nature",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "盆景",
+      "禅意",
+      "绿植",
+      "静心"
+    ]
+  },
+  {
+    "id": "cur_234",
+    "name": "红枫雅致盆景",
+    "src": "/assets/stickers/curated/sp_nature_004.webp",
+    "category": "nature",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "红枫",
+      "盆景",
+      "秋意",
+      "雅致"
+    ]
+  },
+  {
+    "id": "cur_235",
+    "name": "石盘微缩松柏",
+    "src": "/assets/stickers/curated/sp_nature_005.webp",
+    "category": "nature",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "盆景",
+      "松柏",
+      "石盘",
+      "雅致"
+    ]
+  },
+  {
+    "id": "cur_236",
+    "name": "翠绿清雅竹丛",
+    "src": "/assets/stickers/curated/sp_nature_006.webp",
+    "category": "nature",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "竹子",
+      "翠绿",
+      "清雅",
+      "自然"
+    ]
+  },
+  {
+    "id": "cur_237",
+    "name": "手绘乖巧仙人掌",
+    "src": "/assets/stickers/curated/sp_nature_007.webp",
+    "category": "nature",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "仙人掌",
+      "绿植",
+      "坚强",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_238",
+    "name": "圆滚滚仙人球",
+    "src": "/assets/stickers/curated/sp_nature_008.webp",
+    "category": "nature",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "仙人球",
+      "多肉",
+      "绿植",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_239",
+    "name": "软绵绵七彩云朵",
+    "src": "/assets/stickers/curated/sp_nature_009.webp",
+    "category": "nature",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "云朵",
+      "彩色",
+      "梦幻",
+      "天空"
+    ]
+  },
+  {
+    "id": "cur_240",
+    "name": "晴空湛蓝白云",
+    "src": "/assets/stickers/curated/sp_nature_010.webp",
+    "category": "nature",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "白云",
+      "天空",
+      "晴朗",
+      "舒心"
+    ]
+  },
+  {
+    "id": "cur_241",
+    "name": "透亮玻璃小瓶",
+    "src": "/assets/stickers/curated/vs_daily_001.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "玻璃瓶",
+      "小物",
+      "日常",
+      "清新"
+    ]
+  },
+  {
+    "id": "cur_242",
+    "name": "书本与香薰蜡烛",
+    "src": "/assets/stickers/curated/vs_daily_002.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "书本",
+      "蜡烛",
+      "阅读",
+      "惬意"
+    ]
+  },
+  {
+    "id": "cur_243",
+    "name": "摊开治愈小书",
+    "src": "/assets/stickers/curated/vs_daily_003.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "书本",
+      "阅读",
+      "安静",
+      "日常"
+    ]
+  },
+  {
+    "id": "cur_244",
+    "name": "润手保湿护手霜",
+    "src": "/assets/stickers/curated/vs_daily_004.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "护手霜",
+      "护肤",
+      "温暖",
+      "日常"
+    ]
+  },
+  {
+    "id": "cur_245",
+    "name": "木框梳妆小镜",
+    "src": "/assets/stickers/curated/vs_daily_005.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "镜子",
+      "木框",
+      "居家",
+      "日常"
+    ]
+  },
+  {
+    "id": "cur_246",
+    "name": "温馨留影相框",
+    "src": "/assets/stickers/curated/vs_daily_006.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "相框",
+      "回忆",
+      "居家",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_247",
+    "name": "简约文艺腕表",
+    "src": "/assets/stickers/curated/vs_daily_007.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "手表",
+      "时间",
+      "文艺",
+      "配饰"
+    ]
+  },
+  {
+    "id": "cur_248",
+    "name": "床头数字小闹钟",
+    "src": "/assets/stickers/curated/vs_daily_008.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "闹钟",
+      "早安",
+      "床头",
+      "日常"
+    ]
+  },
+  {
+    "id": "cur_249",
+    "name": "装饰画框摆件",
+    "src": "/assets/stickers/curated/vs_daily_009.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "挂画",
+      "装饰",
+      "居家",
+      "美学"
+    ]
+  },
+  {
+    "id": "cur_250",
+    "name": "复古文艺打字机",
+    "src": "/assets/stickers/curated/vs_daily_010.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "打字机",
+      "复古",
+      "写作",
+      "文艺"
+    ]
+  },
+  {
+    "id": "cur_251",
+    "name": "精致手拿小镜子",
+    "src": "/assets/stickers/curated/vs_daily_011.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "手镜",
+      "小物",
+      "精致",
+      "日常"
+    ]
+  },
+  {
+    "id": "cur_252",
+    "name": "暖光复古小台灯",
+    "src": "/assets/stickers/curated/vs_daily_012.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "台灯",
+      "暖光",
+      "夜晚",
+      "阅读"
+    ]
+  },
+  {
+    "id": "cur_253",
+    "name": "复古出游旅行箱",
+    "src": "/assets/stickers/curated/vs_daily_013.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "旅行箱",
+      "旅行",
+      "出发",
+      "向往"
+    ]
+  },
+  {
+    "id": "cur_254",
+    "name": "居家保温茶水壶",
+    "src": "/assets/stickers/curated/vs_daily_014.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "水壶",
+      "热水",
+      "居家",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_255",
+    "name": "书桌电脑与书本",
+    "src": "/assets/stickers/curated/vs_daily_015.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "学习",
+      "书桌",
+      "专注",
+      "日常"
+    ]
+  },
+  {
+    "id": "cur_256",
+    "name": "轻便帆布运动鞋",
+    "src": "/assets/stickers/curated/vs_daily_016.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "运动鞋",
+      "散步",
+      "轻快",
+      "出行"
+    ]
+  },
+  {
+    "id": "cur_257",
+    "name": "柔美系结丝带",
+    "src": "/assets/stickers/curated/vs_daily_017.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "丝带",
+      "蝴蝶结",
+      "礼物",
+      "装饰"
+    ]
+  },
+  {
+    "id": "cur_258",
+    "name": "海边拾趣小贝壳",
+    "src": "/assets/stickers/curated/vs_daily_018.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "贝壳",
+      "海边",
+      "夏日",
+      "回忆"
+    ]
+  },
+  {
+    "id": "cur_259",
+    "name": "街头手绘咖啡牌",
+    "src": "/assets/stickers/curated/vs_daily_019.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "咖啡店",
+      "看板",
+      "街角",
+      "慢生活"
+    ]
+  },
+  {
+    "id": "cur_260",
+    "name": "飘浮庆典小气球",
+    "src": "/assets/stickers/curated/vs_daily_020.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "气球",
+      "庆祝",
+      "轻盈",
+      "快乐"
+    ]
+  },
+  {
+    "id": "cur_261",
+    "name": "温馨阳光小客厅",
+    "src": "/assets/stickers/curated/vs_daily_021.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "客厅",
+      "居家",
+      "舒适",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_262",
+    "name": "节日手写祝福卡",
+    "src": "/assets/stickers/curated/vs_daily_022.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "贺卡",
+      "祝福",
+      "手写",
+      "暖心"
+    ]
+  },
+  {
+    "id": "cur_263",
+    "name": "柔软居家抱枕",
+    "src": "/assets/stickers/curated/vs_daily_023.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "抱枕",
+      "沙发",
+      "舒适",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_264",
+    "name": "派对彩旗小挂饰",
+    "src": "/assets/stickers/curated/vs_daily_024.webp",
+    "category": "daily",
+    "sourceSite": "vectorshelf.com",
+    "sourceLabel": "VectorShelf 手绘",
+    "tags": [
+      "彩旗",
+      "派对",
+      "装饰",
+      "欢喜"
+    ]
+  },
+  {
+    "id": "cur_265",
+    "name": "铃铛丝带小挂饰",
+    "src": "/assets/stickers/curated/cf_daily_001.webp",
+    "category": "daily",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "铃铛",
+      "蝴蝶结",
+      "清脆",
+      "节日"
+    ]
+  },
+  {
+    "id": "cur_266",
+    "name": "晶莹剔透小雪花",
+    "src": "/assets/stickers/curated/cf_daily_002.webp",
+    "category": "daily",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "雪花",
+      "冬日",
+      "纯净",
+      "季节"
+    ]
+  },
+  {
+    "id": "cur_267",
+    "name": "烛光生日小蛋糕",
+    "src": "/assets/stickers/curated/cf_daily_003.webp",
+    "category": "daily",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "生日",
+      "蛋糕",
+      "许愿",
+      "庆祝"
+    ]
+  },
+  {
+    "id": "cur_268",
+    "name": "围巾微笑小雪人",
+    "src": "/assets/stickers/curated/cf_daily_004.webp",
+    "category": "daily",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "雪人",
+      "冬日",
+      "可爱",
+      "温暖"
+    ]
+  },
+  {
+    "id": "cur_269",
+    "name": "暖心节日小蜡烛",
+    "src": "/assets/stickers/curated/cf_daily_005.webp",
+    "category": "daily",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "蜡烛",
+      "暖光",
+      "祈愿",
+      "温馨"
+    ]
+  },
+  {
+    "id": "cur_270",
+    "name": "缤纷升空气球束",
+    "src": "/assets/stickers/curated/cf_daily_006.webp",
+    "category": "daily",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "气球",
+      "缤纷",
+      "欢庆",
+      "快乐"
+    ]
+  },
+  {
+    "id": "cur_271",
+    "name": "甜美粉色蝴蝶结",
+    "src": "/assets/stickers/curated/cf_daily_007.webp",
+    "category": "daily",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "蝴蝶结",
+      "粉色",
+      "甜美",
+      "少女心"
+    ]
+  },
+  {
+    "id": "cur_272",
+    "name": "热情红丝带礼盒",
+    "src": "/assets/stickers/curated/cf_daily_008.webp",
+    "category": "daily",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "礼盒",
+      "礼物",
+      "惊喜",
+      "红丝带"
+    ]
+  },
+  {
+    "id": "cur_273",
+    "name": "常青松枝小花环",
+    "src": "/assets/stickers/curated/cf_daily_009.webp",
+    "category": "daily",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "花环",
+      "冬日",
+      "门饰",
+      "温馨"
+    ]
+  },
+  {
+    "id": "cur_274",
+    "name": "暖意包装礼物盒",
+    "src": "/assets/stickers/curated/cf_daily_010.webp",
+    "category": "daily",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "礼物盒",
+      "心意",
+      "包装",
+      "祝福"
+    ]
+  },
+  {
+    "id": "cur_275",
+    "name": "捧礼小熊暖心偶",
+    "src": "/assets/stickers/curated/cf_daily_011.webp",
+    "category": "daily",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "小熊",
+      "礼物",
+      "陪伴",
+      "暖心"
+    ]
+  },
+  {
+    "id": "cur_276",
+    "name": "流光金色缎带结",
+    "src": "/assets/stickers/curated/cf_daily_012.webp",
+    "category": "daily",
+    "sourceSite": "clipart.free",
+    "sourceLabel": "ClipartFree 剪贴画",
+    "tags": [
+      "金丝带",
+      "优雅",
+      "装饰",
+      "礼赠"
+    ]
+  },
+  {
+    "id": "cur_277",
+    "name": "简约灰罩小吊灯",
+    "src": "/assets/stickers/curated/pp_daily_001.webp",
+    "category": "daily",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "吊灯",
+      "简约",
+      "居家",
+      "灯光"
+    ]
+  },
+  {
+    "id": "cur_278",
+    "name": "设计感暖光吊灯",
+    "src": "/assets/stickers/curated/pp_daily_002.webp",
+    "category": "daily",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "吊灯",
+      "温暖",
+      "客厅",
+      "居家"
+    ]
+  },
+  {
+    "id": "cur_279",
+    "name": "通透玻璃小吊灯",
+    "src": "/assets/stickers/curated/pp_daily_003.webp",
+    "category": "daily",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "玻璃灯",
+      "通透",
+      "居家",
+      "暖光"
+    ]
+  },
+  {
+    "id": "cur_280",
+    "name": "复古室内壁灯",
+    "src": "/assets/stickers/curated/pp_daily_004.webp",
+    "category": "daily",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "室内灯",
+      "复古",
+      "居家",
+      "温馨"
+    ]
+  },
+  {
+    "id": "cur_281",
+    "name": "鎏金雅致室内灯",
+    "src": "/assets/stickers/curated/pp_daily_005.webp",
+    "category": "daily",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "金灯",
+      "雅致",
+      "氛围",
+      "居家"
+    ]
+  },
+  {
+    "id": "cur_282",
+    "name": "停驻小鸟的雪人",
+    "src": "/assets/stickers/curated/pp_daily_006.webp",
+    "category": "daily",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "雪人",
+      "小鸟",
+      "冬日",
+      "治愈"
+    ]
+  },
+  {
+    "id": "cur_283",
+    "name": "漂流瓶帆船摆件",
+    "src": "/assets/stickers/curated/pp_daily_007.webp",
+    "category": "daily",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "帆船瓶",
+      "摆件",
+      "海洋",
+      "梦想"
+    ]
+  },
+  {
+    "id": "cur_284",
+    "name": "咖啡馆木框黑板",
+    "src": "/assets/stickers/curated/pp_daily_008.webp",
+    "category": "daily",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "小黑板",
+      "咖啡馆",
+      "文艺",
+      "日常"
+    ]
+  },
+  {
+    "id": "cur_285",
+    "name": "金色生日飘散彩纸",
+    "src": "/assets/stickers/curated/pp_daily_009.webp",
+    "category": "daily",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "彩纸",
+      "金色",
+      "生日",
+      "欢庆"
+    ]
+  },
+  {
+    "id": "cur_286",
+    "name": "缤纷庆祝彩带雨",
+    "src": "/assets/stickers/curated/pp_daily_010.webp",
+    "category": "daily",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "彩带",
+      "庆祝",
+      "热闹",
+      "快乐"
+    ]
+  },
+  {
+    "id": "cur_287",
+    "name": "扁平派对彩纸片",
+    "src": "/assets/stickers/curated/pp_daily_011.webp",
+    "category": "daily",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "派对",
+      "彩纸",
+      "欢快",
+      "节日"
+    ]
+  },
+  {
+    "id": "cur_288",
+    "name": "探索世界小地球仪",
+    "src": "/assets/stickers/curated/pp_daily_012.webp",
+    "category": "daily",
+    "sourceSite": "purepng.com",
+    "sourceLabel": "PurePNG 透明素材",
+    "tags": [
+      "地球仪",
+      "旅行",
+      "探索",
+      "书桌"
+    ]
+  },
+  {
+    "id": "cur_289",
+    "name": "手绘爱心陶瓷杯",
+    "src": "/assets/stickers/curated/sp_daily_001.webp",
+    "category": "daily",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "马克杯",
+      "爱心",
+      "手绘",
+      "日常"
+    ]
+  },
+  {
+    "id": "cur_290",
+    "name": "暖红居家马克杯",
+    "src": "/assets/stickers/curated/sp_daily_002.webp",
+    "category": "daily",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "马克杯",
+      "红色",
+      "热饮",
+      "日常"
+    ]
+  },
+  {
+    "id": "cur_291",
+    "name": "明黄午后茶杯",
+    "src": "/assets/stickers/curated/sp_daily_003.webp",
+    "category": "daily",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "茶杯",
+      "明黄",
+      "下午茶",
+      "元气"
+    ]
+  },
+  {
+    "id": "cur_292",
+    "name": "复古雕花陶瓷茶壶",
+    "src": "/assets/stickers/curated/sp_daily_004.webp",
+    "category": "daily",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "茶壶",
+      "复古",
+      "茶歇",
+      "优雅"
+    ]
+  },
+  {
+    "id": "cur_293",
+    "name": "素雅青瓷烧水壶",
+    "src": "/assets/stickers/curated/sp_daily_005.webp",
+    "category": "daily",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "瓷壶",
+      "素雅",
+      "喝茶",
+      "居家"
+    ]
+  },
+  {
+    "id": "cur_294",
+    "name": "柔粉舒适单人沙发",
+    "src": "/assets/stickers/curated/sp_daily_006.webp",
+    "category": "daily",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "沙发",
+      "粉色",
+      "舒适",
+      "休憩"
+    ]
+  },
+  {
+    "id": "cur_295",
+    "name": "浅米布艺休闲椅",
+    "src": "/assets/stickers/curated/sp_daily_007.webp",
+    "category": "daily",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "休闲椅",
+      "布艺",
+      "舒适",
+      "阅读"
+    ]
+  },
+  {
+    "id": "cur_296",
+    "name": "小兔复活节花篮",
+    "src": "/assets/stickers/curated/sp_daily_008.webp",
+    "category": "daily",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "花篮",
+      "小兔",
+      "春日",
+      "可爱"
+    ]
+  },
+  {
+    "id": "cur_297",
+    "name": "粉带春意彩蛋篮",
+    "src": "/assets/stickers/curated/sp_daily_009.webp",
+    "category": "daily",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "彩蛋篮",
+      "丝带",
+      "春意",
+      "甜美"
+    ]
+  },
+  {
+    "id": "cur_298",
+    "name": "春日鲜花编织篮",
+    "src": "/assets/stickers/curated/sp_daily_010.webp",
+    "category": "daily",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "花篮",
+      "鲜花",
+      "田园",
+      "温馨"
+    ]
+  },
+  {
+    "id": "cur_299",
+    "name": "淡蓝星点蝴蝶结礼盒",
+    "src": "/assets/stickers/curated/sp_daily_011.webp",
+    "category": "daily",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "礼盒",
+      "淡蓝",
+      "星星",
+      "精致"
+    ]
+  },
+  {
+    "id": "cur_300",
+    "name": "森绿格子丝带礼盒",
+    "src": "/assets/stickers/curated/sp_daily_012.webp",
+    "category": "daily",
+    "sourceSite": "stickpng.com",
+    "sourceLabel": "StickPNG 贴纸",
+    "tags": [
+      "礼盒",
+      "森绿",
+      "格纹",
+      "仪式感"
+    ]
+  }
+]

@@ -1,0 +1,6617 @@
+:root {
+  /* 济生会川口综合医院 REA 实测核心视觉 Token */
+  --sk-blue: #0278c7;
+  --sk-blue-hover: #038dd8;
+  --sk-blue-deep: #004098;
+  --sk-teal: #3eadc4;
+  --sk-teal-deep: #0a94b0;
+  --sk-sand: #f6f2ea;
+  --sk-sand-soft: #f5f0e9;
+  --sk-paper: #fdfbf7;
+  --sk-white: #ffffff;
+  --sk-border: #dfdbd5;
+  --sk-tan: #c8ac95;
+  --sk-ink: #222222;
+  --sk-muted: #676767;
+  --sk-red: #de4e31;
+  --sk-red-bg: #fff2ee;
+  --sk-amber: #f8a207;
+  --sk-amber-bg: #fff8e6;
+  --sk-green: #1e876c;
+  --sk-green-bg: #ecf8f3;
+  --sk-fam: #d2702c;
+
+  /* Emil Design Engineering 动效曲线 */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --radius-pill: 100vmax;
+  --radius-ctrl: 8px;
+  --radius-card: 12px;
+  --radius-panel: 18px;
+  --radius-band: 56px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+html.elder-mode {
+  font-size: 18.5px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  color: var(--sk-ink);
+  background: var(--sk-white);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+::selection {
+  background: rgba(2, 120, 199, 0.16);
+  color: var(--sk-blue-deep);
+}
+
+.num-tabular {
+  font-family: 'Gantari', 'Noto Sans SC', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2.5px solid var(--sk-blue);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   1. 济生会风格双行极净白色粘性顶栏
+============================================================================ */
+.sk-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #ffffff;
+  border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-header-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sk-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.sk-crest {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f4f9fd 0%, #e7f2fb 100%);
+  border: 1px solid rgba(2, 120, 199, 0.16);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 3px 10px rgba(2, 120, 199, 0.08);
+  display: grid;
+  place-items: center;
+  color: var(--sk-blue);
+  flex-shrink: 0;
+}
+
+.sk-brand-sub {
+  font-size: 11.5px;
+  color: var(--sk-muted);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.sk-brand-title {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--sk-ink);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.sk-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sk-utility-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.sk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sk-pill-teal {
+  background: var(--sk-teal);
+  color: #ffffff;
+}
+
+.sk-pill-sand {
+  background: var(--sk-sand);
+  color: var(--sk-ink);
+}
+
+.sk-pill-sand.active {
+  background: #e6f3fc;
+  color: var(--sk-blue);
+}
+
+.sk-pill-alert {
+  background: transparent;
+  color: var(--sk-muted);
+  font-weight: 600;
+  padding-inline: 10px;
+}
+
+.sk-pill-alert.urgent {
+  background: var(--sk-red);
+  color: #ffffff;
+  padding-inline: 14px;
+}
+
+.sk-pill-outline {
+  background: var(--sk-sand);
+  color: var(--sk-ink);
+}
+
+.sk-menu-fab {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: var(--sk-blue);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sk-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+
+.sk-nav-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 6px 11px 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--sk-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.sk-nav-tab.active {
+  color: var(--sk-blue);
+}
+
+.sk-nav-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 2.5px;
+  background: var(--sk-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sk-pill-teal:hover {
+    background: var(--sk-teal-deep);
+  }
+  .sk-pill-sand:hover,
+  .sk-pill-outline:hover {
+    background: #eae3d6;
+  }
+  .sk-pill-alert:not(.urgent):hover {
+    color: var(--sk-blue);
+  }
+  .sk-menu-fab:hover {
+    background: var(--sk-blue-hover);
+  }
+  .sk-nav-tab:hover {
+    color: var(--sk-blue);
+  }
+}
+
+/* ============================================================================
+   2. 1:1 复刻济生会官网 .lcl-hero 多图淡入淡出首屏 + 随帧变色手写诗句 + 底部控制器
+============================================================================ */
+.sk-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(490px, 62vh, 580px);
+  background: #dce8f2;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sk-hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.sk-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1000ms ease;
+  pointer-events: none;
+}
+
+.sk-hero-slide.is-active {
+  opacity: 1;
+}
+
+.sk-hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.035);
+  transition: transform 6500ms ease-out;
+}
+
+.sk-hero-slide.is-active img {
+  transform: scale(1);
+}
+
+/* 极轻空气感过渡，不糊白照片：亮底图轻白空气雾，蓝天/深色图轻深蓝空气雾 */
+.sk-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: background 1000ms ease;
+  background: linear-gradient(
+    98deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.44) 34%,
+    rgba(255, 255, 255, 0.08) 60%,
+    rgba(255, 255, 255, 0.0) 100%
+  );
+}
+
+.sk-hero--white .sk-hero-veil {
+  background: linear-gradient(
+    100deg,
+    rgba(10, 32, 62, 0.44) 0%,
+    rgba(12, 38, 72, 0.24) 38%,
+    rgba(12, 38, 72, 0.05) 66%,
+    rgba(10, 32, 62, 0.0) 100%
+  );
+}
+
+.sk-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 44px 168px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.sk-hero-tagline {
+  max-width: 720px;
+}
+
+.sk-hero-motto {
+  margin: 0;
+  font-family: "Hannotate SC", "Klee", "HanziPen SC", "Kaiti SC", "STKaiti", serif;
+  font-size: clamp(42px, 4.7vw, 60px);
+  font-weight: 800;
+  line-height: 1.48;
+  letter-spacing: 0.08em;
+  color: #1b6491;
+  -webkit-text-stroke: 1.25px currentColor;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.78);
+  transition: color 1000ms ease, text-shadow 1000ms ease;
+}
+
+.sk-hero-motto.is-white {
+  color: rgba(244, 250, 255, 0.98);
+  text-shadow: 0 2px 18px rgba(8, 30, 60, 0.34);
+}
+
+.sk-hero-motto > span:nth-child(2) {
+  padding-left: 1.15em;
+}
+
+.sk-hero-motto > span:nth-child(3) {
+  padding-left: 2.3em;
+}
+
+.sk-hero-desc {
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: #364759;
+  max-width: 440px;
+  line-height: 1.7;
+  transition: color 1000ms ease, text-shadow 1000ms ease;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.72);
+}
+
+.sk-hero-desc.is-white {
+  color: rgba(242, 249, 255, 0.92);
+  text-shadow: 0 1px 10px rgba(8, 28, 56, 0.42);
+}
+
+/* 1:1 复刻济生会官网 .lcl-hero-bg__controller 底部居中圆点 + 暂停/播放按钮 */
+.sk-hero-controller {
+  position: absolute;
+  bottom: 102px;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.sk-hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sk-hero-dots li {
+  display: inline-flex;
+  line-height: 1;
+}
+
+.sk-hero-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 4px rgba(0, 30, 70, 0.28);
+  cursor: pointer;
+  transition: background-color 280ms ease, transform 220ms ease;
+}
+
+.sk-hero-dot:hover {
+  background: #3eadc4;
+  transform: scale(1.15);
+}
+
+.sk-hero-dot.is-active {
+  background: #0278c7;
+  transform: scale(1.1);
+}
+
+.sk-hero-toggle {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #0278c7;
+  background: rgba(255, 255, 255, 0.96);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 40, 96, 0.16);
+  transition: background-color 260ms ease, border-color 260ms ease;
+}
+
+.sk-hero-toggle:hover {
+  background: #0278c7;
+}
+
+.sk-hero-toggle-pause {
+  width: 7px;
+  height: 9px;
+  border-left: 2.2px solid #0278c7;
+  border-right: 2.2px solid #0278c7;
+  transition: border-color 260ms ease;
+}
+
+.sk-hero-toggle:hover .sk-hero-toggle-pause {
+  border-color: #ffffff;
+}
+
+.sk-hero-toggle-play {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 9px;
+  border-color: transparent transparent transparent #0278c7;
+  transform: translateX(1px);
+  transition: border-color 260ms ease;
+}
+
+.sk-hero-toggle:hover .sk-hero-toggle-play {
+  border-color: transparent transparent transparent #ffffff;
+}
+
+.sk-hero-patient-bar {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 10px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid transparent;
+  box-shadow: 0 2px 6px rgba(18, 42, 66, 0.05), 0 10px 24px rgba(18, 42, 66, 0.06);
+}
+
+.sk-hero-patient-bar img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+/* Spline / Thrine 风格 3D 磨砂玻璃呼吸徽章 + 济生会同款外圈旋转文字光环 */
+.sk-orb3d-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  padding: 6px;
+  margin-top: 26px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 280ms ease;
+}
+
+.sk-orb3d-wrap {
+  position: relative;
+  width: 184px;
+  height: 184px;
+  display: grid;
+  place-items: center;
+}
+
+@keyframes skOrbRingSpin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.sk-orb3d-ring {
+  position: absolute;
+  inset: 0;
+  width: 184px;
+  height: 184px;
+  pointer-events: none;
+  animation: skOrbRingSpin 24s linear infinite;
+}
+
+.sk-orb3d-ring-text {
+  font-size: 10.2px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: rgba(27, 100, 145, 0.9);
+  transition: fill 1000ms ease;
+}
+
+.sk-hero--white .sk-orb3d-ring-text {
+  fill: rgba(255, 255, 255, 0.9);
+}
+
+.sk-orb3d-stage {
+  position: relative;
+  z-index: 1;
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(235, 244, 252, 0.68) 60%, rgba(244, 168, 37, 0.14) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 28px rgba(0, 64, 152, 0.16), inset 0 1px 4px rgba(255, 255, 255, 0.9);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 240ms var(--ease-out), box-shadow 240ms ease;
+}
+
+.sk-orb3d-fallback {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3eadc4 0%, #0278c7 100%);
+  border: 3px solid #f4a825;
+}
+
+.sk-orb3d-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(223, 219, 213, 0.9);
+  box-shadow: 0 4px 14px rgba(18, 42, 66, 0.08);
+  text-align: center;
+}
+
+.sk-orb3d-label span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #b5650c;
+  letter-spacing: 0.06em;
+}
+
+.sk-orb3d-label strong {
+  font-size: 12.5px;
+  color: #004098;
+  line-height: 1.3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sk-orb3d-btn:hover .sk-orb3d-stage {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 16px 34px rgba(0, 64, 152, 0.2), inset 0 1px 4px rgba(255, 255, 255, 0.95);
+  }
+}
+
+/* React Bits 列表入场动画 */
+@keyframes rbListIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 复刻济生会右侧暖琥珀圆形印章入口 */
+.sk-amber-stamp {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.72);
+  outline: 6px solid #f5a014;
+  background: #f5a014;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  box-shadow: 0 10px 26px rgba(217, 139, 32, 0.28);
+  flex-shrink: 0;
+}
+
+.sk-amber-stamp span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  opacity: 0.92;
+}
+
+.sk-amber-stamp strong {
+  font-size: 14.5px;
+  line-height: 1.35;
+  margin-top: 4px;
+}
+
+/* 跨界浮起四方端口卡（对齐济生会白底大圆角纯简入口卡） */
+.sk-portal-dock-band {
+  position: relative;
+  background: var(--sk-sand);
+  border-radius: 0 0 var(--radius-band) var(--radius-band);
+  padding: 0 24px 42px;
+}
+
+.sk-portal-dock {
+  position: relative;
+  z-index: 6;
+  max-width: 1120px;
+  margin: -78px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sk-portal-card {
+  position: relative;
+  background: var(--sk-white);
+  border: 1.5px solid transparent;
+  border-radius: 18px;
+  padding: 22px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(24, 42, 66, 0.04), 0 10px 24px rgba(24, 42, 66, 0.06);
+}
+
+.sk-portal-card.active {
+  border-color: var(--sk-blue);
+  background: #ffffff;
+}
+
+.sk-portal-icon-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--sk-sand-soft);
+  display: grid;
+  place-items: center;
+  color: var(--sk-blue);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.sk-portal-card.active .sk-portal-icon-ring {
+  background: var(--sk-blue);
+  color: #ffffff;
+}
+
+.sk-portal-card-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--sk-ink);
+  margin: 2px 0 0;
+}
+
+.sk-portal-card.active .sk-portal-card-title {
+  color: var(--sk-blue);
+}
+
+.sk-portal-card-desc {
+  font-size: 12.5px;
+  color: var(--sk-muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sk-amber-stamp:hover {
+    transform: translateY(-2px);
+    background: #ea9408;
+    outline-color: #ea9408;
+  }
+  .sk-portal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(2, 120, 199, 0.08), 0 14px 28px rgba(2, 120, 199, 0.1);
+  }
+  .sk-portal-card:hover .sk-portal-card-title {
+    color: var(--sk-blue);
+  }
+}
+
+/* ============================================================================
+   3. 济生会交替色带与通用排版容器
+============================================================================ */
+.sk-band-white {
+  background: var(--sk-white);
+  padding: 56px 24px;
+}
+
+.sk-band-sand {
+  position: relative;
+  background: var(--sk-sand);
+  border-radius: var(--radius-band);
+  margin: 12px auto;
+  max-width: 1420px;
+  padding: 56px 28px;
+}
+
+.sk-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.sk-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.sk-section-title {
+  margin: 0;
+  font-size: clamp(22px, 2.1vw, 27px);
+  font-weight: 700;
+  color: var(--sk-blue);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.sk-section-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--sk-muted);
+  max-width: 66ch;
+}
+
+/* 通用洁净容器：白底配细框，沙底配白面轻影（单层声明层级，绝不叠框） */
+.sk-card {
+  background: var(--sk-white);
+  border: 1px solid var(--sk-border);
+  border-radius: var(--radius-card);
+  padding: 24px 26px;
+}
+
+.sk-card-elevated {
+  background: var(--sk-white);
+  border: 1px solid transparent;
+  border-radius: var(--radius-panel);
+  padding: 24px 28px;
+  box-shadow: 0 1px 2px rgba(24, 42, 66, 0.04), 0 10px 26px rgba(24, 42, 66, 0.06);
+}
+
+/* 济生会扁平矩形状态徽标（克制、非膨胀气泡；颜色+图标+文字三合一） */
+.urg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.urg-badge.red {
+  background: var(--sk-red);
+  color: #ffffff;
+}
+
+.urg-badge.yellow {
+  background: #fdf3dc;
+  color: #8f5004;
+}
+
+.urg-badge.green {
+  background: #e6f4ee;
+  color: #166a54;
+}
+
+.src-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.src-badge.clinician {
+  background: #edf5fc;
+  color: #0263a6;
+}
+
+.src-badge.patient {
+  background: #eaf5f0;
+  color: #176c54;
+}
+
+.src-badge.family {
+  background: #fbf0e6;
+  color: #a94f17;
+}
+
+/* 表单控件 */
+.sk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sk-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #364554;
+}
+
+.sk-input,
+.sk-select,
+.sk-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid #d5cfc5;
+  background: #ffffff;
+  font-size: 14px;
+  color: var(--sk-ink);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.sk-input:focus,
+.sk-select:focus,
+.sk-textarea:focus {
+  border-color: var(--sk-blue);
+  box-shadow: 0 0 0 3px rgba(2, 120, 199, 0.12);
+  outline: none;
+}
+
+/* 工作台操作按钮（Operate 模式：利落 8px 圆角，彻底告别巨型胶囊香肠） */
+.sk-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid transparent;
+  background: var(--sk-blue);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sk-btn-teal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid transparent;
+  background: var(--sk-teal);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sk-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid transparent;
+  background: var(--sk-red);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sk-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid var(--sk-border);
+  background: #ffffff;
+  color: var(--sk-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.sk-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: #465768;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sk-btn-primary:hover {
+    background: var(--sk-blue-hover);
+  }
+  .sk-btn-teal:hover {
+    background: var(--sk-teal-deep);
+  }
+  .sk-btn-ghost:hover {
+    border-color: var(--sk-blue);
+    color: var(--sk-blue);
+    background: #f6fbff;
+  }
+  .sk-link-btn:hover {
+    color: var(--sk-blue);
+    background: var(--sk-sand-soft);
+  }
+}
+
+/* ============================================================================
+   真·济生会 お知らせ (lcl-news) 每日简报列表：底线文件夹页签 + 虚线分割行
+============================================================================ */
+.sk-folder-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  border-bottom: 1px solid var(--sk-border);
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.sk-folder-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 10px 18px 11px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sk-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 6px 6px 0 0;
+}
+
+.sk-folder-tab.active {
+  color: var(--sk-blue);
+}
+
+.sk-folder-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background: var(--sk-blue);
+}
+
+.sk-folder-tab-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: inherit;
+  opacity: 0.78;
+}
+
+.sk-news-row {
+  display: grid;
+  grid-template-columns: 88px 76px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 18px 14px;
+  border-bottom: 1px dashed var(--sk-border);
+  transition: background-color 180ms ease;
+}
+
+.sk-news-row:last-child {
+  border-bottom: none;
+}
+
+.sk-date-tile {
+  padding: 5px 8px;
+  border-radius: 6px;
+  text-align: left;
+  color: var(--sk-muted);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.sk-date-tile strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sk-ink);
+  line-height: 1.25;
+}
+
+.sk-date-tile span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--sk-muted);
+  margin-top: 2px;
+}
+
+.sk-row-headline {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--sk-ink);
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sk-row-meta {
+  font-size: 12.5px;
+  color: var(--sk-muted);
+  margin-top: 3px;
+}
+
+.sk-row-chevron {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sk-muted);
+  white-space: nowrap;
+  transition: color 180ms ease, transform 180ms var(--ease-out);
+}
+
+.sk-brief-quote-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+
+.sk-brief-quote-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--sk-ink);
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--sk-border);
+}
+
+.sk-brief-quote-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sk-brief-source-tag {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sk-brief-source-tag.patient {
+  color: #166a54;
+}
+
+.sk-brief-source-tag.family {
+  color: #a94f17;
+}
+
+.sk-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 15px 10px;
+  border-bottom: 1px dashed var(--sk-border);
+  transition: background-color 180ms ease;
+}
+
+.sk-list-row:last-child {
+  border-bottom: none;
+}
+
+.sk-drawer-section {
+  padding: 18px 0;
+  border-bottom: 1px dashed var(--sk-border);
+}
+
+.sk-drawer-section:last-child {
+  border-bottom: none;
+}
+
+.sk-drawer-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sk-muted);
+  margin-bottom: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sk-folder-tab:hover:not(.active) {
+    color: var(--sk-ink);
+    background: var(--sk-sand-soft);
+  }
+  .sk-news-row:hover,
+  .sk-list-row:hover {
+    background: rgba(246, 242, 234, 0.6);
+  }
+  .sk-news-row:hover .sk-date-tile {
+    background: var(--sk-blue);
+    color: #ffffff;
+  }
+  .sk-news-row:hover .sk-date-tile strong,
+  .sk-news-row:hover .sk-date-tile span {
+    color: #ffffff;
+  }
+  .sk-news-row:hover .sk-row-headline,
+  .sk-list-row:hover .sk-row-headline {
+    color: var(--sk-blue);
+  }
+  .sk-news-row:hover .sk-row-chevron,
+  .sk-list-row:hover .sk-row-chevron {
+    color: var(--sk-blue);
+    transform: translateX(2px);
+  }
+}
+
+/* ============================================================================
+   Iwatsuki Town 风格患者旅程地图浮岛（低密度 / 破框水彩站点 / L1 双栏阅读器）
+============================================================================ */
+.jm-mist-band {
+  background: #f2f5f8;
+  padding: 64px 24px 80px;
+}
+
+.jm-island {
+  position: relative;
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 48px 44px 44px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.jm-island-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 32px;
+  border-bottom: 1px dashed #dce3ec;
+  margin-bottom: 40px;
+}
+
+.jm-patient-pad {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px 12px 14px;
+  background: #f5f8fa;
+  border-radius: 20px;
+  border: 1px solid #e6ecf3;
+}
+
+.jm-patient-pad img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+  flex-shrink: 0;
+}
+
+.jm-stage-block {
+  position: relative;
+  padding: 12px 0 36px;
+}
+
+.jm-stage-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.jm-stage-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: #1e68c9;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.jm-stage-num {
+  font-family: 'Gantari', 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b84a6;
+  letter-spacing: 0.08em;
+}
+
+.jm-town-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 36px 28px;
+  align-items: end;
+}
+
+.jm-town-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.jm-station {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 220ms ease;
+}
+
+.jm-station.dimmed {
+  opacity: 0.28;
+}
+
+.jm-station-pad {
+  position: relative;
+  width: 100%;
+  min-height: 158px;
+  padding: 18px 16px 22px;
+  border-radius: 24px;
+  background: #f6f9fc;
+  border: 1px solid #eaf0f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 240ms var(--ease-out),
+    border-color 240ms var(--ease-out);
+}
+
+.jm-station.diff-highlight .jm-station-pad {
+  background: #fffaf0;
+  border-color: #f0cb82;
+}
+
+.jm-station.alert-pulse .jm-station-pad {
+  background: #fff5f3;
+  border-color: #e89c8c;
+}
+
+.jm-station.anchor-flash .jm-station-pad {
+  border-color: #1e68c9;
+  background: #eff6ff;
+}
+
+.jm-station-art {
+  width: 100%;
+  max-width: 176px;
+  height: 124px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 0 #d7dde6);
+  transition:
+    transform 280ms cubic-bezier(0.4, 0.4, 0, 1),
+    filter 280ms cubic-bezier(0.4, 0.4, 0, 1);
+}
+
+/* Iwatsuki 招牌白底浮岛牌匾 + 蓝色圆箭头 */
+.jm-plaque {
+  position: relative;
+  z-index: 3;
+  margin-top: -16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 96%;
+  padding: 7px 10px 7px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #dce3ec;
+  box-shadow: 0 3px 0 #d7dde6;
+  color: #2c3a4b;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition:
+    transform 240ms cubic-bezier(0.4, 0.4, 0, 1),
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 240ms ease;
+}
+
+.jm-plaque-arrow {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1e68c9;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 200ms ease, transform 220ms var(--ease-out);
+}
+
+.jm-plaque-arrow.coral {
+  background: #de4e31;
+}
+
+.jm-plaque-arrow.teal {
+  background: #1e876c;
+}
+
+.jm-station-sub {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #708094;
+}
+
+.jm-path-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 0 28px;
+  color: #b4c2d4;
+}
+
+.jm-path-dash {
+  flex: 1;
+  max-width: 240px;
+  height: 0;
+  border-top: 2px dashed #d7dde6;
+}
+
+/* 中央 ICU 地标岛 */
+.jm-icu-landmark {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px;
+  align-items: center;
+  background: #f5f8fa;
+  border: 1px solid #e6ecf3;
+  border-radius: 26px;
+  padding: 26px 30px;
+  margin-bottom: 36px;
+}
+
+/* 底部三联轻盈导航牌匾 */
+.jm-bottom-dock {
+  margin-top: 28px;
+  padding-top: 32px;
+  border-top: 1px dashed #dce3ec;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.jm-shortcut-island {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #f5f8fa;
+  border: 1px solid #e6ecf3;
+  color: #222222;
+  transition:
+    transform 240ms cubic-bezier(0.4, 0.4, 0, 1),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+/* L1 双栏阅读器弹窗（对标 Iwatsuki /cases 详情页） */
+.jm-reader-box {
+  width: min(940px, 94vw);
+  max-height: 90vh;
+  overflow: hidden;
+  background: #f2f5f8;
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  box-shadow: 0 24px 64px rgba(18, 36, 58, 0.22);
+  animation: modalPopIn 220ms var(--ease-out);
+}
+
+.jm-reader-stage {
+  background: #f2f5f8;
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.jm-reader-body {
+  background: #ffffff;
+  padding: 30px 34px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.jm-quote-bubble {
+  background: #ffffff;
+  border-radius: 22px 22px 22px 4px;
+  padding: 14px 18px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #1f3348;
+  box-shadow: 0 4px 0 #dfe6ef;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jm-station:hover .jm-station-art {
+    transform: translateY(-6px);
+    filter: drop-shadow(0 11px 0 #cfd8e4);
+  }
+  .jm-station:hover .jm-station-pad {
+    background: #eef4fa;
+    border-color: #cfe0f2;
+  }
+  .jm-station:hover .jm-plaque {
+    border-color: #1e68c9;
+    color: #1e68c9;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #cfd8e4;
+  }
+  .jm-station:hover .jm-plaque-arrow {
+    transform: translateX(2px);
+  }
+  .jm-shortcut-island:hover {
+    transform: translateY(-2px);
+    background: #ffffff;
+    border-color: #1e68c9;
+  }
+}
+
+@media (max-width: 1080px) {
+  .jm-town-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jm-icu-landmark,
+  .jm-bottom-dock,
+  .jm-reader-box {
+    grid-template-columns: 1fr;
+  }
+  .jm-reader-box {
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .jm-island {
+    padding: 28px 18px 28px;
+    border-radius: 22px;
+  }
+  .jm-town-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 抽屉与弹窗（Emil 曲线，严禁 scale(0)） */
+.sk-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 34, 48, 0.42);
+  z-index: 60;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sk-drawer-panel {
+  width: min(500px, 94vw);
+  height: 100%;
+  background: #ffffff;
+  box-shadow: -12px 0 36px rgba(18, 32, 52, 0.16);
+  display: flex;
+  flex-direction: column;
+  overscroll-behavior: contain;
+  animation: drawerSlideIn 260ms var(--ease-drawer);
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(36px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.sk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 34, 48, 0.5);
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.sk-modal-box {
+  width: min(680px, 95vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 26px 28px;
+  box-shadow: 0 24px 60px rgba(18, 32, 52, 0.22);
+  animation: modalPopIn 220ms var(--ease-out);
+}
+
+@keyframes modalPopIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 缩唇呼吸动态节拍圆环 */
+.breath-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e2f6f0 0%, #9ad9ca 100%);
+  border: 3px solid var(--sk-teal);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #135d4c;
+  transition: transform 2s ease-in-out;
+}
+
+.breath-ring.inhale {
+  transform: scale(1.16);
+}
+
+.breath-ring.exhale {
+  transform: scale(0.9);
+  transition-duration: 4s;
+}
+
+/* 响应式断点（对齐济生会 767px 与平板断点） */
+@media (max-width: 1080px) {
+  .sk-portal-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .sk-header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 14px 4px;
+  }
+  .sk-header-right {
+    align-items: stretch;
+  }
+  .sk-hero {
+    min-height: 460px;
+  }
+  .sk-hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 18px 136px;
+  }
+  .sk-hero-controller {
+    bottom: 84px;
+    left: 20px;
+    right: auto;
+    margin: 0;
+    gap: 14px;
+  }
+  .sk-hero-dots {
+    gap: 14px;
+  }
+  .sk-hero-motto > span:nth-child(2) {
+    padding-left: 0.65em;
+  }
+  .sk-hero-motto > span:nth-child(3) {
+    padding-left: 1.3em;
+  }
+  .sk-portal-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: -64px;
+  }
+  .sk-band-sand {
+    border-radius: 28px;
+    padding: 28px 16px;
+  }
+  .sk-news-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .sk-brief-quote-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .sk-news-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* B6 嵌入舞台内星露谷 & 模拟人生 HUD 覆盖层 */
+.stardew-hud-top,
+.sims-hud-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 10;
+  gap: 8px;
+}
+
+.stardew-clock-box {
+  pointer-events: auto;
+  background: #f8ecd0;
+  border: 3px solid #4e2b15;
+  box-shadow: inset 0 0 0 2px #e7be7b, 0 5px 14px rgba(0, 0, 0, 0.35);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #40210e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stardew-clock-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1.5px solid #d5b47c;
+  padding-bottom: 3px;
+  margin-bottom: 3px;
+}
+
+.stardew-stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stardew-hint-pill {
+  pointer-events: auto;
+  max-width: min(480px, 60%);
+  background: rgba(54, 30, 14, 0.86);
+  color: #fdf0d2;
+  border: 2px solid #d7a65c;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.stardew-dialogue-wrap {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 12;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.stardew-dialogue-box {
+  pointer-events: auto;
+  width: min(680px, 100%);
+  min-height: 92px;
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  background: #f9efd4;
+  border: 4px solid #4e2b15;
+  box-shadow: inset 0 0 0 2px #e3b771, 0 8px 20px rgba(0, 0, 0, 0.42);
+  border-radius: 8px;
+  padding: 9px 14px;
+  color: #3d210f;
+}
+
+.stardew-portrait-frame {
+  width: 72px;
+  height: 72px;
+  border: 3px solid #6b3b1c;
+  background: #f5eedb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stardew-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.stardew-speaker-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.stardew-speaker-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #6b3211;
+}
+
+.stardew-dialogue-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+.stardew-thought-line {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #5b4a2f;
+  background: rgba(232, 211, 162, 0.45);
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+
+.stardew-msg-toggle,
+.stardew-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1.5px solid #9c5620;
+  background: #fff6df;
+  color: #6b3211;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.stardew-msg-toggle:hover,
+.stardew-msg-toggle.is-open {
+  background: #9c5620;
+  color: #fff8e6;
+}
+
+.stardew-next-btn {
+  border-color: #c79a58;
+  background: #f3e0b5;
+}
+
+.stardew-next-btn:hover {
+  background: #e7cb8f;
+}
+
+.stardew-msg-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #e14b5a;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.stardew-msg-panel {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1.5px dashed #d5b47c;
+}
+
+.stardew-msg-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6b3211;
+  margin-bottom: 5px;
+}
+
+.stardew-msg-close {
+  border: none;
+  background: transparent;
+  color: #7b4a21;
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+}
+
+.stardew-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.stardew-quick-chip {
+  border: 1px solid #d4aa6a;
+  background: #fff9ea;
+  color: #5a3417;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stardew-quick-chip:hover {
+  background: #f5dfb0;
+  border-color: #9c5620;
+}
+
+.stardew-msg-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stardew-msg-target-tag {
+  flex-shrink: 0;
+  background: #e9d1a0;
+  color: #5b2e10;
+  border: 1px solid #c79a58;
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.b6-wall-recipient-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #edf6fd;
+  border: 1px solid #c5dff3;
+  color: #0263a8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stardew-msg-input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid #b58042;
+  background: #fffdf7;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12px;
+  color: #3d210f;
+  outline: none;
+}
+
+.stardew-msg-input:focus {
+  border-color: #9c5620;
+  box-shadow: 0 0 0 2px rgba(156, 86, 32, 0.16);
+}
+
+.stardew-msg-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 11px;
+  background: #9c5620;
+  color: #fff8e6;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stardew-msg-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.stardew-msg-history {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 86px;
+  overflow-y: auto;
+}
+
+.stardew-msg-record {
+  background: rgba(255, 250, 236, 0.85);
+  border: 1px solid #e2c58d;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #4b2d15;
+}
+
+.stardew-msg-reply {
+  color: #1c6b54;
+  margin-top: 2px;
+}
+
+.sims-glass-pill {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(213, 225, 236, 0.9);
+  border-radius: 14px;
+  padding: 6px 12px;
+  color: #1f334a;
+  font-size: 12px;
+  box-shadow: 0 4px 14px rgba(30, 52, 78, 0.08);
+}
+
+.sims-camera-group {
+  pointer-events: auto;
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(203, 217, 232, 0.95);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+  box-shadow: 0 4px 14px rgba(30, 52, 78, 0.08);
+}
+
+.sims-cam-btn {
+  border: none;
+  background: transparent;
+  color: #4b6178;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.sims-cam-btn:hover {
+  background: rgba(2, 120, 199, 0.08);
+  color: #0278c7;
+}
+
+.sims-cam-btn.is-active {
+  background: #1e876c;
+  color: #ffffff;
+}
+
+.sims-mini-hero {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(213, 225, 236, 0.9);
+  border-radius: 999px;
+  padding: 5px 14px 5px 6px;
+  box-shadow: 0 6px 18px rgba(24, 42, 66, 0.14);
+}
+
+.sims-mini-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid #22c55e;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sims-mini-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sims-control-hint {
+  pointer-events: auto;
+  background: rgba(27, 48, 71, 0.76);
+  backdrop-filter: blur(8px);
+  color: #f4f8fc;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(24, 42, 66, 0.18);
+}
+
+.sims-talk-trigger {
+  border: none;
+  background: transparent;
+  color: #a7f3d0;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sims-npc-dialog-overlay {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 28px));
+  z-index: 20;
+  pointer-events: none;
+  animation: simsDialogPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes simsDialogPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.sims-npc-dialog-box {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(196, 216, 232, 0.95);
+  border-radius: 18px;
+  padding: 13px 16px;
+  box-shadow: 0 16px 36px rgba(22, 42, 66, 0.22);
+}
+
+.sims-npc-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sims-topic-pill {
+  border: 1px solid #cfe0ee;
+  background: #f4f9fd;
+  color: #3a5c7a;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.sims-topic-pill.is-active {
+  background: #0278c7;
+  border-color: #0278c7;
+  color: #ffffff;
+}
+
+.sims-dialog-close {
+  border: none;
+  background: #edf3f8;
+  color: #49627a;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sims-dialog-close:hover {
+  background: #dce7f0;
+  color: #1b3047;
+}
+
+.sims-npc-dialog-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: #1b3047;
+}
+
+.sims-npc-dialog-thought {
+  margin-top: 7px;
+  font-size: 12px;
+  color: #4f667c;
+  background: #f3f7fb;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.sims-npc-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.sims-npc-choice-btn {
+  flex: 1 1 200px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  padding: 7px 11px;
+  border-radius: 11px;
+  border: 1px solid #cfe3dc;
+  background: #f6fcf9;
+  color: #195645;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sims-npc-choice-btn:hover {
+  background: #e5f6ef;
+  border-color: #1e876c;
+}
+
+.sims-npc-choice-btn.is-picked {
+  background: #1e876c;
+  border-color: #1e876c;
+  color: #ffffff;
+}
+
+.sims-msg-box {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #e2edf5;
+}
+
+.sims-msg-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sims-msg-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #1b3047;
+}
+
+.sims-msg-badge {
+  background: #e7f6f0;
+  color: #186e58;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.sims-quick-toggle {
+  border: none;
+  background: transparent;
+  color: #0278c7;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.sims-quick-toggle:hover {
+  text-decoration: underline;
+}
+
+.sims-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+
+.sims-quick-chip {
+  border: 1px solid #cde2ed;
+  background: #f4fafe;
+  color: #264d6d;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sims-quick-chip:hover {
+  background: #e2f2fc;
+  border-color: #0278c7;
+}
+
+.sims-msg-form {
+  display: flex;
+  gap: 6px;
+}
+
+.sims-msg-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #c6dae9;
+  background: #f9fcff;
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-size: 12.5px;
+  color: #1b3047;
+  outline: none;
+}
+
+.sims-msg-input:focus {
+  border-color: #1e876c;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(30, 135, 108, 0.14);
+}
+
+.sims-msg-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  border-radius: 10px;
+  padding: 7px 13px;
+  background: #1e876c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sims-msg-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sims-msg-history {
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 92px;
+  overflow-y: auto;
+}
+
+.sims-msg-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #f5f9fc;
+  border: 1px solid #e1ecf4;
+  border-radius: 9px;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.sims-msg-mine {
+  color: #243b53;
+  font-weight: 700;
+}
+
+.sims-msg-reply {
+  color: #18725b;
+}
+
+.b6-msgbook-drawer {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  width: min(370px, calc(100% - 28px));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid #cfe0ee;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 18px 40px rgba(22, 42, 66, 0.22);
+}
+
+.b6-msgbook-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e3edf5;
+  margin-bottom: 10px;
+}
+
+.b6-msgbook-empty {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #5b6f84;
+  background: #f5f9fc;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.b6-msgbook-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.b6-msgbook-card {
+  background: #f8fbfe;
+  border: 1px solid #dce8f2;
+  border-radius: 12px;
+  padding: 10px 11px;
+}
+
+.b6-msgbook-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.b6-msgbook-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #d0e1ee;
+}
+
+.b6-msgbook-del {
+  border: none;
+  background: transparent;
+  color: #8b9eb0;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.b6-msgbook-del:hover {
+  background: #feecef;
+  color: #d64550;
+}
+
+.b6-msgbook-mine {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1b3047;
+  line-height: 1.45;
+  margin-bottom: 4px;
+}
+
+.b6-msgbook-reply {
+  font-size: 12px;
+  color: #18725b;
+  background: #edf9f4;
+  border-radius: 8px;
+  padding: 5px 8px;
+  line-height: 1.45;
+}
+
+.sims-bottom-hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.sims-avatar-card {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 16px;
+  padding: 8px 12px;
+  box-shadow: 0 8px 22px rgba(24, 42, 66, 0.2);
+}
+
+.sims-plumbob-badge {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.sims-plumbob-badge img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.sims-mood-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.sims-speech-card {
+  pointer-events: auto;
+  flex: 1;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 16px;
+  padding: 9px 13px;
+  box-shadow: 0 8px 22px rgba(24, 42, 66, 0.18);
+}
+
+.sims-speech-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0278c7;
+  margin-bottom: 3px;
+}
+
+.sims-speech-body {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f3246;
+}
+
+.sims-speech-thought {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #54697e;
+}
+
+.cat-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.cat-badge.physical {
+  background: #e6f0f8;
+  color: #0263a6;
+}
+
+.cat-badge.psychological {
+  background: #e4f6ef;
+  color: #166a54;
+}
+
+.cat-badge.family {
+  background: #fdf0e4;
+  color: #b5571b;
+}
+
+/* ============================================================================
+   四端工作台三证锁定 REA 规范（方案 D）
+   - 板块骨架/双色标题/高危红框/双段卡/dl.table02：济生会医院内页 (ev_288b19ad / ev_7214527e / ev_0f0e45cb)
+   - 柔和凹槽输入/虚线上传/圆点必填：Iwatsuki 事务所 (ev_9d903f40 / ev_d192afa2)
+   - 无发光聚焦收敛/20px 弹簧复选门控：81-web 世田谷纪念病院 (ev_2693ef62)
+   全量零 box-shadow、零冷灰 1px 嵌套方框
+============================================================================ */
+.rea-wb-section {
+  background: #ffffff;
+  padding: 40px 0 56px;
+}
+
+.rea-wb-section--sand-edge {
+  border-top: 1px solid #ece7df;
+}
+
+/* 济生会 .title01 一级板块标题 + 3px 双色韵律底线 */
+.rea-wb-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  position: relative;
+}
+
+.rea-wb-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    #038dd8 0,
+    #038dd8 16px,
+    #3eadc4 16px,
+    #3eadc4 28px,
+    #038dd8 28px
+  );
+}
+
+.rea-wb-title {
+  margin: 0;
+  font-size: clamp(23px, 2.2vw, 28px);
+  font-weight: 700;
+  color: #038dd8;
+  letter-spacing: 0.01em;
+  line-height: 1.32;
+}
+
+.rea-wb-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #55616b;
+  line-height: 1.65;
+  max-width: 66ch;
+}
+
+/* 济生会 .title02 二级子区标题 + 上蓝下青圆头竖胶囊 */
+.rea-wb-h3 {
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dfdbd5;
+  font-size: 18px;
+  font-weight: 700;
+  color: #222222;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rea-wb-h3-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rea-wb-h3-main::before {
+  content: '';
+  width: 7px;
+  height: 22px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: linear-gradient(to bottom, #038dd8 50%, #3eadc4 50%);
+}
+
+.rea-wb-h3--danger .rea-wb-h3-main::before {
+  background: linear-gradient(to bottom, #de4e31 50%, #a5000d 50%);
+}
+
+/* 济生会 .lcl-box 高危/过敏提示框：纯白底 + 2px #DE4E31 实红框 + 11px 圆角 */
+.rea-wb-danger-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 24px;
+  margin-bottom: 30px;
+  background: #ffffff;
+  border: 2px solid #de4e31;
+  border-radius: 11px;
+  text-align: left;
+  box-shadow: none;
+  transition: background-color 160ms ease;
+}
+
+.rea-wb-danger-box:hover {
+  background: #fdfaf6;
+}
+
+.rea-wb-danger-lead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.rea-wb-danger-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #de4e31;
+  flex-shrink: 0;
+}
+
+.rea-wb-danger-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #de4e31;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rea-wb-danger-text {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #222222;
+  line-height: 1.55;
+}
+
+.rea-wb-danger-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #de4e31;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 双栏主从骨架（济生会清晰主/侧比例 + 充足通道留白） */
+.rea-wb-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.88fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.rea-wb-grid--even {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+}
+
+.rea-wb-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  min-width: 0;
+}
+
+.rea-wb-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+/* Iwatsuki + 济生会横线表格式主表单区（无外层灰框，字段行用极轻底线分隔） */
+.rea-wb-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.rea-wb-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12.5px;
+  color: #55616b;
+  margin-bottom: 6px;
+}
+
+.rea-wb-dot-req,
+.rea-wb-dot-opt {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.rea-wb-dot-req {
+  background: #1e68c9;
+}
+
+.rea-wb-dot-opt {
+  background: #cbcbcb;
+}
+
+.rea-wb-row {
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(65, 65, 65, 0.1);
+}
+
+.rea-wb-row:first-of-type {
+  padding-top: 6px;
+}
+
+.rea-wb-row:last-of-type {
+  border-bottom: none;
+}
+
+.rea-wb-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 9px;
+}
+
+.rea-wb-label-hint {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #67727c;
+}
+
+/* Iwatsuki 柔和凹槽输入 (#F2F5F8) + 世田谷无发光稳重聚焦收敛 */
+.rea-wb-input,
+.rea-wb-select,
+.rea-wb-textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 16px;
+  border-radius: 6px;
+  border: 1px solid #eaecef;
+  background: #f2f5f8;
+  color: #222222;
+  font-size: 14.5px;
+  line-height: 1.6;
+  box-shadow: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.rea-wb-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.rea-wb-input::placeholder,
+.rea-wb-textarea::placeholder {
+  color: rgba(65, 65, 65, 0.48);
+}
+
+.rea-wb-input:focus,
+.rea-wb-select:focus,
+.rea-wb-textarea:focus {
+  background: #ffffff;
+  border-color: #435259;
+  box-shadow: none;
+  outline: none;
+}
+
+/* 暖纸双段卡内部控件：纯白浮起面 + 济生会 #DFDBD5 暖沙灰描边 */
+.rea-wb-dual-body .rea-wb-input,
+.rea-wb-dual-body .rea-wb-select,
+.rea-wb-dual-body .rea-wb-textarea {
+  background: #ffffff;
+  border: 1px solid #dfdbd5;
+}
+
+.rea-wb-dual-body .rea-wb-input:focus,
+.rea-wb-dual-body .rea-wb-select:focus,
+.rea-wb-dual-body .rea-wb-textarea:focus {
+  border-color: #0278c7;
+}
+
+/* Iwatsuki /service 品牌蓝虚线上传槽 + #EAEDF2 缩略图托盘 */
+.rea-wb-upload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px dashed #1e68c9;
+  background: #f2f5f8;
+  color: #1e68c9;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.rea-wb-upload:hover {
+  background: #e8f1fb;
+}
+
+.rea-wb-thumb-tray {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 12px;
+  background: #eaedf2;
+}
+
+.rea-wb-thumb-tray img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+/* 济生会 .cnt02 / .lcl-check 实色顶栏 + #F6F2EA 暖纸体双段卡（强板块区隔） */
+.rea-wb-dual-panel {
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: none;
+  background: #f6f2ea;
+}
+
+.rea-wb-dual-head {
+  background: #038dd8;
+  color: #ffffff;
+  padding: 13px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rea-wb-dual-head--teal {
+  background: #3eadc4;
+}
+
+.rea-wb-dual-head--danger {
+  background: #de4e31;
+}
+
+.rea-wb-dual-head-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rea-wb-dual-head-meta {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+.rea-wb-dual-body {
+  padding: 20px 22px 22px;
+  background: #f6f2ea;
+}
+
+.rea-wb-dual-desc {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: #46535e;
+  line-height: 1.65;
+}
+
+/* 济生会 .cnt01 柔化暖纸说明块（无边框，#F6F2EA + 11px 圆角） */
+.rea-wb-note-band {
+  background: #f6f2ea;
+  border-radius: 11px;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  color: #364554;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+/* 世田谷纪念病院 20×20px 弹簧复选门控（不可逆/终审/移交防误操作） */
+.rea-wb-gate {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 14px;
+  margin: 14px 0 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #dfdbd5;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rea-wb-gate-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.rea-wb-gate-box {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 3px;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  background: #ffffff;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 180ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.rea-wb-gate-input:checked + .rea-wb-gate-box {
+  background: #435259;
+  border-color: #435259;
+}
+
+.rea-wb-gate-input:checked + .rea-wb-gate-box::after {
+  content: '';
+  width: 5px;
+  height: 10px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.rea-wb-gate-input:focus-visible + .rea-wb-gate-box {
+  outline: 1px dashed #435259;
+  outline-offset: 3px;
+}
+
+.rea-wb-gate-text {
+  font-size: 13px;
+  color: #364554;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+/* 济生会胶囊按钮族（主按钮 #0278C7 → hover #3EADC4；柔底 #F6F2EA → hover 蓝底白字；世田谷门控禁用态 rgba(0,0,0,0.25)） */
+.rea-wb-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.rea-wb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 1px solid #0278c7;
+  background: #0278c7;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  box-shadow: none;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 120ms ease;
+}
+
+.rea-wb-btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.rea-wb-btn-primary:disabled {
+  background: rgba(0, 0, 0, 0.25);
+  border-color: transparent;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.rea-wb-btn-sand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: #f6f2ea;
+  color: #0278c7;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: none;
+  transition: background-color 180ms ease, color 180ms ease, transform 120ms ease;
+}
+
+.rea-wb-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid #0278c7;
+  background: #ffffff;
+  color: #0278c7;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: none;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.rea-wb-btn-outline--danger {
+  border-color: #de4e31;
+  color: #de4e31;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rea-wb-btn-primary:hover:not(:disabled) {
+    background: #3eadc4;
+    border-color: #3eadc4;
+  }
+  .rea-wb-btn-sand:hover:not(:disabled) {
+    background: #0278c7;
+    color: #ffffff;
+  }
+  .rea-wb-btn-outline:hover:not(:disabled) {
+    background: #0278c7;
+    color: #ffffff;
+  }
+  .rea-wb-btn-outline--danger:hover:not(:disabled) {
+    background: #de4e31;
+    color: #ffffff;
+  }
+}
+
+/* 济生会 dl.table02 键值定义表（左列 #F6F2EA 暖纸蓝字 + 右列纯白 + 顶底 #DFDBD5 细线） */
+.rea-wb-kv-list {
+  border-top: 1px solid #dfdbd5;
+  background: #ffffff;
+}
+
+.rea-wb-kv-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr) auto;
+  align-items: stretch;
+  border: none;
+  border-bottom: 1px solid #dfdbd5;
+  background: #ffffff;
+  padding: 0;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+
+.rea-wb-kv-row--static {
+  cursor: default;
+}
+
+.rea-wb-kv-key {
+  background: #f6f2ea;
+  color: #0278c7;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.rea-wb-kv-val {
+  padding: 13px 16px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rea-wb-kv-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #222222;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rea-wb-kv-meta {
+  font-size: 12.5px;
+  color: #67727c;
+  margin-top: 3px;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rea-wb-kv-tail {
+  padding: 13px 14px 13px 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0278c7;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.rea-wb-kv-row:hover {
+    background: #faf8f4;
+  }
+  button.rea-wb-kv-row:hover .rea-wb-kv-title {
+    color: #0278c7;
+  }
+}
+
+/* 患者端适老 5 档心情块（零阴影、清晰暖纸/蓝框反差） */
+.rea-wb-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rea-wb-mood-tile {
+  min-height: 76px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid #dfdbd5;
+  background: #f6f2ea;
+  color: #222222;
+  font-weight: 700;
+  font-size: 14.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.rea-wb-mood-tile.is-active {
+  background: #ffffff;
+  border: 2px solid #0278c7;
+  color: #0278c7;
+}
+
+/* 多维细腻情绪多选与自定义补充面板（打破单一 1-5 分下拉局限） */
+.rea-wb-nuance-box {
+  margin-top: 14px;
+  background: #faf8f4;
+  border: 1px solid #e3ded6;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.rea-wb-nuance-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  color: #2b3844;
+}
+
+.rea-wb-nuance-picked {
+  font-size: 12.5px;
+  color: #0278c7;
+  font-weight: 700;
+}
+
+.rea-wb-score-pills {
+  display: inline-flex;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid #dfdbd5;
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.rea-wb-score-pill {
+  border: none;
+  background: transparent;
+  color: #5b6873;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.rea-wb-score-pill.is-active {
+  background: #0278c7;
+  color: #ffffff;
+}
+
+.rea-wb-nuance-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rea-wb-nuance-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.rea-wb-nuance-cat {
+  flex-shrink: 0;
+  min-width: 62px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 7px;
+  border-radius: 6px;
+  margin-top: 1px;
+}
+
+.rea-wb-nuance-cat.is-warm {
+  background: #e6f6ef;
+  color: #166a54;
+}
+
+.rea-wb-nuance-cat.is-calm {
+  background: #eaf4fc;
+  color: #0263a8;
+}
+
+.rea-wb-nuance-cat.is-longing {
+  background: #fdf2e6;
+  color: #a85418;
+}
+
+.rea-wb-nuance-cat.is-distress {
+  background: #fdeeee;
+  color: #b43e25;
+}
+
+.rea-wb-nuance-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rea-wb-nuance-chip {
+  border: 1px solid #dad5cd;
+  background: #ffffff;
+  color: #35424e;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.rea-wb-nuance-chip:hover {
+  border-color: #0278c7;
+  color: #0278c7;
+}
+
+.rea-wb-nuance-chip.is-warm.is-active {
+  background: #1e876c;
+  border-color: #1e876c;
+  color: #ffffff;
+}
+
+.rea-wb-nuance-chip.is-calm.is-active {
+  background: #0278c7;
+  border-color: #0278c7;
+  color: #ffffff;
+}
+
+.rea-wb-nuance-chip.is-longing.is-active {
+  background: #d2702c;
+  border-color: #d2702c;
+  color: #ffffff;
+}
+
+.rea-wb-nuance-chip.is-distress.is-active {
+  background: #d64e35;
+  border-color: #d64e35;
+  color: #ffffff;
+}
+
+.rea-wb-nuance-custom {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.rea-wb-nuance-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed #ded9d0;
+  font-size: 12px;
+  color: #5b6873;
+}
+
+.rea-wb-nuance-selected-pill {
+  border: 1px solid #b9d7ee;
+  background: #eef7fd;
+  color: #0263a8;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rea-wb-nuance-selected-pill:hover {
+  background: #dceefa;
+}
+
+/* 图文混排贴纸文本框 + 右侧紧邻发送键 */
+.rea-wb-composer-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.rea-wb-composer-box {
+  flex: 1;
+  min-width: 0;
+  background: #f5f7f9;
+  border: 1.5px solid #dce2e8;
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rea-wb-composer-box:focus-within {
+  background: #ffffff;
+  border-color: #0278c7;
+  box-shadow: 0 0 0 3px rgba(2, 120, 199, 0.1);
+}
+
+.rea-wb-composer-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #d8e0e8;
+}
+
+.rea-wb-composer-sticker-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  border: 1px solid #cfe0ee;
+  border-radius: 8px;
+  padding: 3px 7px 3px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f334a;
+}
+
+.rea-wb-composer-sticker-chip img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.rea-wb-composer-sticker-chip button {
+  border: none;
+  background: #eef3f7;
+  color: #5b6d7e;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.rea-wb-composer-sticker-chip button:hover {
+  background: #fee6e8;
+  color: #d64550;
+}
+
+.rea-wb-composer-textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  resize: vertical;
+  min-height: 52px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #222222;
+  outline: none;
+  font-family: inherit;
+  padding: 0;
+}
+
+.rea-wb-composer-send {
+  flex-shrink: 0;
+  min-width: 108px;
+  border: none;
+  border-radius: 10px;
+  background: #0278c7;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 10px 18px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.rea-wb-composer-send:hover:not(:disabled) {
+  background: #0263a8;
+}
+
+.rea-wb-composer-send:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.rea-wb-composer-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rea-wb-wall-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.rea-wb-wall-stickers img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: #faf8f4;
+  border: 1px solid #e5e0d8;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+@media (max-width: 640px) {
+  .rea-wb-composer-row {
+    flex-direction: column;
+  }
+  .rea-wb-composer-send {
+    flex-direction: row;
+    min-height: 44px;
+  }
+}
+
+/* 家属端祝福墙暖纸白卡内嵌（济生会 .lcl-whitebox 5.5px 圆角） */
+.rea-wb-blessing-list {
+  background: #ffffff;
+  border-radius: 6px;
+  border: 1px solid #dfdbd5;
+  padding: 4px 16px;
+}
+
+.rea-wb-blessing-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px dashed #dfdbd5;
+}
+
+.rea-wb-blessing-item:last-child {
+  border-bottom: none;
+}
+
+/* 抽取分流成功回执（济生会 .cnt01 暖纸条 + 虚线展开） */
+.rea-wb-extract-bar {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #f6f2ea;
+  font-size: 13.5px;
+}
+
+/* ============================================================================
+   济生会双栏粘性目录骨架 (.sbs + .side) + 方法 2 模块交替划分
+   严格对齐 saiseikai.gr.jp/outpatient & /hospitalization 实测证据
+   (ev_7214527e / ev_0f0e45cb)：左侧 268px 粘性目录 + 右侧大跨度多形态模块
+============================================================================ */
+.rea-sbs-layout {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 52px;
+  align-items: start;
+}
+
+.rea-sbs-side {
+  position: sticky;
+  top: 108px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rea-side-heading {
+  margin: 0;
+  padding: 4px 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0278c7;
+  border-bottom: 1px solid #767676;
+  line-height: 1.4;
+}
+
+.rea-side-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rea-side-nav li {
+  border-bottom: 1px dashed #dfdbd5;
+}
+
+.rea-side-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: #222222;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.rea-side-link-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rea-side-link-inner::before {
+  content: '';
+  width: 14px;
+  height: 2px;
+  background: #3eadc4;
+  flex-shrink: 0;
+  transition: background-color 160ms ease;
+}
+
+.rea-side-link.is-danger .rea-side-link-inner::before {
+  background: #de4e31;
+}
+
+.rea-side-link.is-current {
+  background: #f6f2ea;
+  color: #0278c7;
+  font-weight: 700;
+}
+
+.rea-side-link.is-current.is-danger {
+  color: #de4e31;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rea-side-link:hover:not(.is-current) {
+    background: #faf8f4;
+    color: #0278c7;
+  }
+}
+
+.rea-side-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0278c7;
+  border: 1px solid #dfdbd5;
+  flex-shrink: 0;
+}
+
+.rea-side-badge--red {
+  background: #de4e31;
+  color: #ffffff;
+  border-color: #de4e31;
+}
+
+/* 左侧目录下方：济生会「診療受付時間」同款蓝色顶线状态卡 */
+.rea-side-box {
+  border: 1px solid #dfdbd5;
+  border-top: 3px solid #038dd8;
+  background: #ffffff;
+}
+
+.rea-side-box-head {
+  padding: 10px 16px;
+  background: #edf6fc;
+  color: #0278c7;
+  font-size: 13.5px;
+  font-weight: 700;
+  border-bottom: 1px solid #dfdbd5;
+}
+
+.rea-side-box-body {
+  padding: 14px 16px 16px;
+  font-size: 13px;
+  color: #364554;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 右侧主区：每次仅显示当前选中的单个模块页，切换轻量淡入 */
+.rea-sbs-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rea-wb-block {
+  animation: reaPageFadeIn 180ms ease-out;
+}
+
+@keyframes reaPageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 独立高危注意单页：纯白底 + 2px #DE4E31 实红框完整条目列表（济生会 .lcl-box 实测） */
+.rea-wb-danger-card {
+  background: #ffffff;
+  border: 2px solid #de4e31;
+  border-radius: 11px;
+  padding: 22px 26px;
+}
+
+.rea-wb-danger-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed #f0c2b8;
+}
+
+.rea-wb-danger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rea-wb-danger-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #222222;
+  line-height: 1.65;
+}
+
+.rea-wb-danger-list li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #de4e31;
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+/* 右主区每个独立模块顶部：济生会一级 .title01 大字 + 3px 双色韵律底线 */
+.rea-wb-block-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  position: relative;
+}
+
+.rea-wb-block-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    #038dd8 0,
+    #038dd8 16px,
+    #3eadc4 16px,
+    #3eadc4 28px,
+    #038dd8 28px
+  );
+}
+
+.rea-wb-block-head--danger::after {
+  background: linear-gradient(
+    to right,
+    #de4e31 0,
+    #de4e31 16px,
+    #a5000d 16px,
+    #a5000d 28px,
+    #de4e31 28px
+  );
+}
+
+.rea-wb-block-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #038dd8;
+  line-height: 1.35;
+}
+
+.rea-wb-block-head--danger .rea-wb-block-title {
+  color: #de4e31;
+}
+
+.rea-wb-block-desc {
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  color: #55616b;
+  line-height: 1.6;
+}
+
+/* 济生会 .cnt01 暖纸整块带（与纯白模块交替，彻底不粘连） */
+.rea-wb-sand-band {
+  background: #f6f2ea;
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.rea-wb-sand-band .rea-wb-kv-list {
+  border: 1px solid #dfdbd5;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* 济生会「診療時間」实拍同款：左 #038DD8 实色蓝侧柱 + 右纯白内容框 */
+.rea-wb-pillar-box {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  border: 1px solid #dfdbd5;
+  background: #ffffff;
+}
+
+.rea-wb-pillar-left {
+  background: #038dd8;
+  color: #ffffff;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.rea-wb-pillar-left--danger {
+  background: #de4e31;
+}
+
+.rea-wb-pillar-left strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.rea-wb-pillar-left span {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.55;
+}
+
+.rea-wb-pillar-right {
+  padding: 18px 22px;
+  min-width: 0;
+  background: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .rea-sbs-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .rea-sbs-side {
+    position: static;
+  }
+  .rea-wb-pillar-box {
+    grid-template-columns: 1fr;
+  }
+  .rea-wb-grid,
+  .rea-wb-grid--even {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rea-wb-danger-box {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+  }
+  .rea-wb-kv-row {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+  }
+  .rea-wb-mood-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 亲属端：真语音录制与上传控制区（济生会暖纸容器 + 清晰录音状态） */
+.rea-wb-audio-box {
+  background: #f6f2ea;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rea-wb-audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rea-wb-rec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid #0278c7;
+  background: #0278c7;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.rea-wb-rec-btn:hover {
+  background: #3eadc4;
+  border-color: #3eadc4;
+}
+
+.rea-wb-rec-btn.is-recording {
+  background: #de4e31;
+  border-color: #de4e31;
+}
+
+.rea-wb-rec-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: reaRecPulse 1s ease-in-out infinite;
+}
+
+@keyframes reaRecPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+.rea-wb-audio-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border: 1px solid #dfdbd5;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.rea-wb-audio-preview audio {
+  flex: 1;
+  min-width: 220px;
+  height: 36px;
+}
+
+/* 亲属端：免费开源贴纸库选择器 */
+.rea-wb-sticker-panel {
+  margin-top: 12px;
+  background: #f6f2ea;
+  border-radius: 10px;
+  padding: 14px 16px 16px;
+}
+
+.rea-wb-sticker-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #dfdbd5;
+}
+
+.rea-wb-sticker-tab {
+  border: 1px solid transparent;
+  background: #ffffff;
+  color: #435259;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.rea-wb-sticker-tab.is-active {
+  background: #0278c7;
+  color: #ffffff;
+}
+
+.rea-wb-sticker-search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rea-wb-sticker-search input {
+  flex: 1;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #dfdbd5;
+  background: #ffffff;
+  font-size: 13.5px;
+  color: #222222;
+}
+
+.rea-wb-sticker-search input:focus {
+  outline: none;
+  border-color: #0278c7;
+}
+
+.rea-wb-sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  max-height: 296px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.rea-wb-sticker-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 5px;
+  border-radius: 8px;
+  border: 1px solid #dfdbd5;
+  background: #ffffff;
+  transition: border-color 140ms ease, transform 120ms ease;
+}
+
+.rea-wb-sticker-cell:hover {
+  border-color: #038dd8;
+}
+
+.rea-wb-sticker-cell.is-selected {
+  border: 2px solid #0278c7;
+  background: #eef7fd;
+}
+
+.rea-wb-sticker-cell img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
+
+.rea-wb-sticker-pager {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #55616b;
+}
+
+.rea-wb-sticker-cell span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #364554;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rea-wb-sticker-picked {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #dfdbd5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #46535e;
+}
+
+/* ============================================================================
+   真·适老大字与高对比度无障碍模式（html.elder-mode）
+   全站正文、按钮、标签、弹窗与卡片全面拉齐至「标题级特大字（22px 起步）」，
+   各级标题顺势升至 28–38px，兼顾高对比度、自动换行防裁切，不破坏 SVG/Canvas 坐标
+============================================================================ */
+html.elder-mode body {
+  font-size: 22px;
+  line-height: 1.75;
+  color: #111827;
+}
+
+/* 开启状态下的「已开大字」按钮高亮明确可辨 */
+html.elder-mode .sk-pill-sand.active {
+  background: #0278c7;
+  color: #ffffff;
+  border-color: #0278c7;
+}
+
+/* 1. 顶栏、导航与红底预警条（字大且支持优雅自适应不溢出） */
+html.elder-mode .sk-brand-sub {
+  font-size: 16px;
+  color: #364554;
+}
+
+html.elder-mode .sk-brand-title {
+  font-size: 24px;
+}
+
+html.elder-mode .sk-pill {
+  min-height: 48px;
+  padding: 8px 18px;
+  font-size: 19px !important;
+}
+
+html.elder-mode .sk-nav-row {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+html.elder-mode .sk-nav-link,
+html.elder-mode .sk-nav-tab {
+  font-size: 21px !important;
+  padding: 8px 14px 12px;
+}
+
+html.elder-mode .sk-top-alert-bar,
+html.elder-mode .sk-top-alert-msg,
+html.elder-mode .sk-top-alert-cta {
+  font-size: 20px !important;
+}
+
+/* 2. Hero、患者身份胶囊与入口坞 */
+html.elder-mode .sk-hero-sub {
+  font-size: 23px !important;
+  line-height: 1.75;
+  color: #111827;
+}
+
+html.elder-mode .sk-hero-patient-btn,
+html.elder-mode .sk-hero-patient-btn div,
+html.elder-mode .sk-hero-patient-btn span,
+html.elder-mode .sk-hero-patient-cta {
+  font-size: 20px !important;
+  line-height: 1.5;
+}
+
+html.elder-mode .sk-portal-card {
+  padding: 20px 18px;
+}
+
+html.elder-mode .sk-portal-title {
+  font-size: 23px !important;
+}
+
+html.elder-mode .sk-portal-desc {
+  font-size: 19px !important;
+  color: #1f2937;
+}
+
+/* 3. 登录门户全量特大字适配 */
+html.elder-mode .sk-auth-shell p,
+html.elder-mode .sk-auth-shell li,
+html.elder-mode .sk-auth-shell label,
+html.elder-mode .sk-auth-shell span,
+html.elder-mode .sk-auth-shell button,
+html.elder-mode .sk-auth-shell input {
+  font-size: 21px !important;
+  line-height: 1.65;
+}
+
+html.elder-mode .sk-auth-shell h1 {
+  font-size: 36px !important;
+}
+
+html.elder-mode .sk-auth-shell h2,
+html.elder-mode .sk-auth-shell h3 {
+  font-size: 27px !important;
+}
+
+/* 4. 四端工作台与左侧济生会目录（全量拉齐标题级 22px+） */
+html.elder-mode .rea-sbs-layout {
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 40px;
+}
+
+html.elder-mode .rea-side-heading {
+  font-size: 26px !important;
+}
+
+html.elder-mode .rea-side-link {
+  font-size: 22px !important;
+  padding: 16px 16px;
+}
+
+html.elder-mode .rea-side-badge {
+  font-size: 18px !important;
+  padding: 2px 10px;
+}
+
+html.elder-mode .rea-side-box-head {
+  font-size: 21px !important;
+  padding: 14px 16px;
+}
+
+html.elder-mode .rea-side-box-body,
+html.elder-mode .rea-side-box-body div,
+html.elder-mode .rea-side-box-body span,
+html.elder-mode .rea-side-box-body strong {
+  font-size: 20px !important;
+  line-height: 1.65;
+  color: #111827;
+}
+
+html.elder-mode .rea-wb-block-title {
+  font-size: 34px !important;
+}
+
+html.elder-mode .rea-wb-block-desc,
+html.elder-mode .sk-section-sub {
+  font-size: 22px !important;
+  color: #1f2937;
+  line-height: 1.65;
+}
+
+html.elder-mode .sk-section-title {
+  font-size: clamp(32px, 3vw, 40px) !important;
+}
+
+html.elder-mode .rea-wb-legend {
+  font-size: 20px !important;
+  color: #1f2937;
+}
+
+html.elder-mode .rea-wb-label {
+  font-size: 23px !important;
+}
+
+html.elder-mode .rea-wb-label-hint {
+  font-size: 19px !important;
+  color: #374151;
+}
+
+html.elder-mode .rea-wb-input,
+html.elder-mode .rea-wb-select,
+html.elder-mode .rea-wb-textarea,
+html.elder-mode .sk-input,
+html.elder-mode .sk-select,
+html.elder-mode .sk-textarea {
+  font-size: 22px !important;
+  min-height: 60px;
+  padding: 14px 18px;
+  line-height: 1.7;
+  color: #111827;
+}
+
+html.elder-mode .rea-wb-upload {
+  min-height: 60px;
+  font-size: 21px !important;
+}
+
+html.elder-mode .rea-wb-btn-primary,
+html.elder-mode .rea-wb-btn-sand,
+html.elder-mode .rea-wb-btn-outline,
+html.elder-mode .rea-wb-rec-btn,
+html.elder-mode .sk-btn-primary,
+html.elder-mode .sk-btn-ghost,
+html.elder-mode .sk-btn-teal {
+  min-height: 58px;
+  font-size: 21px !important;
+  padding: 12px 24px;
+}
+
+html.elder-mode .rea-wb-danger-pill {
+  font-size: 20px !important;
+  padding: 6px 16px;
+}
+
+html.elder-mode .rea-wb-danger-card strong,
+html.elder-mode .rea-wb-danger-text,
+html.elder-mode .rea-wb-danger-list li {
+  font-size: 22px !important;
+  line-height: 1.75;
+}
+
+html.elder-mode .rea-wb-dual-head-title {
+  font-size: 24px !important;
+}
+
+html.elder-mode .rea-wb-dual-head-meta,
+html.elder-mode .rea-wb-dual-desc,
+html.elder-mode .rea-wb-note-band,
+html.elder-mode .rea-wb-sand-band,
+html.elder-mode .rea-wb-extract-bar,
+html.elder-mode .rea-wb-extract-bar div,
+html.elder-mode .rea-wb-extract-bar span,
+html.elder-mode .rea-wb-extract-bar strong {
+  font-size: 21px !important;
+  line-height: 1.7;
+  color: #111827;
+}
+
+html.elder-mode .rea-wb-dual-head-meta {
+  color: #ffffff !important;
+}
+
+html.elder-mode .rea-wb-gate-box {
+  width: 28px;
+  height: 28px;
+}
+
+html.elder-mode .rea-wb-gate-text {
+  font-size: 21px !important;
+  color: #111827;
+  line-height: 1.65;
+}
+
+html.elder-mode .rea-wb-kv-row {
+  grid-template-columns: 180px minmax(0, 1fr) auto;
+}
+
+html.elder-mode .rea-wb-kv-key {
+  font-size: 20px !important;
+}
+
+html.elder-mode .rea-wb-kv-title {
+  font-size: 22px !important;
+}
+
+html.elder-mode .rea-wb-kv-meta,
+html.elder-mode .rea-wb-kv-tail {
+  font-size: 19px !important;
+}
+
+html.elder-mode .rea-wb-pillar-left strong {
+  font-size: 23px !important;
+}
+
+html.elder-mode .rea-wb-pillar-left span {
+  font-size: 19px !important;
+}
+
+/* 患者端 1–5 分大卡 + 多维心情标签 + 祝福墙 + 逐日审核卡 */
+html.elder-mode .rea-wb-mood-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+html.elder-mode .rea-wb-mood-tile {
+  min-height: 112px;
+  font-size: 23px !important;
+  padding: 14px 10px;
+}
+
+html.elder-mode .rea-wb-mood-tile .num-tabular {
+  font-size: 30px !important;
+}
+
+html.elder-mode .rea-wb-mood-tag,
+html.elder-mode .rea-wb-score-pill,
+html.elder-mode .rea-wb-mood-group-title,
+html.elder-mode .rea-wb-blessing-tabs button,
+html.elder-mode .rea-wb-nuance-head,
+html.elder-mode .rea-wb-nuance-picked,
+html.elder-mode .rea-wb-nuance-cat,
+html.elder-mode .rea-wb-nuance-chip,
+html.elder-mode .rea-wb-nuance-summary,
+html.elder-mode .rea-wb-nuance-selected-pill {
+  font-size: 21px !important;
+  line-height: 1.5;
+}
+
+html.elder-mode .rea-wb-nuance-chip,
+html.elder-mode .rea-wb-nuance-selected-pill {
+  padding: 10px 16px;
+  min-height: 48px;
+}
+
+html.elder-mode .rea-wb-nuance-cat {
+  font-size: 21px !important;
+  padding: 6px 14px;
+}
+
+html.elder-mode .rea-wb-nuance-groups {
+  gap: 14px;
+}
+
+html.elder-mode .rea-wb-nuance-chips {
+  gap: 10px;
+}
+
+html.elder-mode .rea-wb-sticker-tab,
+html.elder-mode .rea-wb-sticker-pager,
+html.elder-mode .rea-wb-sticker-picked {
+  font-size: 19px !important;
+}
+
+html.elder-mode .rea-wb-sticker-search input {
+  font-size: 21px !important;
+  min-height: 54px;
+}
+
+html.elder-mode .rea-wb-sticker-cell span {
+  font-size: 17px !important;
+}
+
+html.elder-mode .rea-wb-blessing-item,
+html.elder-mode .rea-wb-blessing-item div,
+html.elder-mode .rea-wb-blessing-item span,
+html.elder-mode .rea-wb-blessing-item strong {
+  font-size: 21px !important;
+  line-height: 1.7;
+}
+
+html.elder-mode .rea-unit-review-card h3 {
+  font-size: 24px !important;
+}
+
+html.elder-mode .rea-unit-review-card p,
+html.elder-mode .rea-unit-review-card div,
+html.elder-mode .rea-unit-review-card span,
+html.elder-mode .rea-unit-date-tag {
+  font-size: 20px !important;
+  line-height: 1.7;
+}
+
+/* 5. 每日简报、抽屉、急救卡、个人档案弹窗与 AI 助手全量拉大 */
+html.elder-mode .sk-folder-tab {
+  font-size: 21px !important;
+  padding: 14px 22px;
+}
+
+html.elder-mode .sk-row-headline {
+  font-size: 22px !important;
+}
+
+html.elder-mode .sk-row-meta,
+html.elder-mode .sk-row-chevron,
+html.elder-mode .sk-link-btn {
+  font-size: 20px !important;
+}
+
+html.elder-mode .urg-badge,
+html.elder-mode .src-badge {
+  font-size: 18px !important;
+  padding: 5px 13px;
+}
+
+html.elder-mode .sk-drawer-panel {
+  width: min(680px, 96vw);
+}
+
+html.elder-mode .sk-drawer-panel p,
+html.elder-mode .sk-drawer-panel li,
+html.elder-mode .sk-drawer-panel div,
+html.elder-mode .sk-drawer-panel span,
+html.elder-mode .sk-drawer-panel button,
+html.elder-mode .sk-drawer-panel strong,
+html.elder-mode .sk-modal-box p,
+html.elder-mode .sk-modal-box li,
+html.elder-mode .sk-modal-box div,
+html.elder-mode .sk-modal-box span,
+html.elder-mode .rea-profile-modal p,
+html.elder-mode .rea-profile-modal li,
+html.elder-mode .rea-profile-modal dt,
+html.elder-mode .rea-profile-modal dd,
+html.elder-mode .rea-profile-modal div,
+html.elder-mode .jm-reader-box p,
+html.elder-mode .jm-reader-box li,
+html.elder-mode .jm-reader-box div,
+html.elder-mode .jm-reader-box span {
+  font-size: 21px !important;
+  line-height: 1.75;
+}
+
+html.elder-mode .sk-drawer-panel h3,
+html.elder-mode .sk-modal-box h3,
+html.elder-mode .sk-modal-box strong,
+html.elder-mode .jm-reader-box h3 {
+  font-size: 26px !important;
+}
+
+/* 保护 SVG 家谱树内部矢量文本不被 21px 规则撑爆 */
+html.elder-mode svg text {
+  font-size: revert !important;
+}
+
+/* 6. 旅程地图、泳道矩阵表、A3 预览弹窗 */
+html.elder-mode .jm-stage-title {
+  font-size: 30px !important;
+}
+
+html.elder-mode .jm-stage-num {
+  font-size: 24px !important;
+}
+
+html.elder-mode .jm-plaque {
+  font-size: 21px !important;
+  padding: 11px 14px 11px 18px;
+}
+
+html.elder-mode .jm-station-sub {
+  font-size: 19px !important;
+  color: #1f2937;
+}
+
+html.elder-mode .jm-icu-landmark div,
+html.elder-mode .jm-icu-landmark p,
+html.elder-mode .jm-shortcut-island div,
+html.elder-mode .jm-patient-pad div,
+html.elder-mode .jm-patient-pad span {
+  font-size: 20px !important;
+  line-height: 1.65;
+}
+
+html.elder-mode .a3-preview-title {
+  font-size: 25px !important;
+}
+
+html.elder-mode .a3-preview-sub,
+html.elder-mode .a3-preview-foot,
+html.elder-mode .a3-scope-switch button,
+html.elder-mode .a3-tool-btn,
+html.elder-mode .a3-qa-item div {
+  font-size: 19px !important;
+}
+
+html.elder-mode table th,
+html.elder-mode table td {
+  font-size: 20px !important;
+  line-height: 1.7;
+}
+
+/* Hero 患者胶囊按钮交互态 & 患者个人档案弹窗（济生会实测规范） */
+.sk-hero-patient-btn {
+  border: 1px solid rgba(2, 120, 199, 0.14);
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 160ms var(--ease-out), box-shadow 180ms ease;
+}
+
+.sk-hero-patient-btn:hover {
+  border-color: #0278c7;
+  box-shadow: 0 10px 26px rgba(2, 120, 199, 0.14);
+}
+
+.sk-hero-patient-cta {
+  margin-left: 6px;
+  padding: 5px 10px 5px 12px;
+  border-radius: 999px;
+  background: #edf6fc;
+  color: #0278c7;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.sk-hero-patient-btn:hover .sk-hero-patient-cta {
+  background: #0278c7;
+  color: #ffffff;
+}
+
+.rea-profile-modal {
+  width: min(820px, 95vw);
+  max-height: 88vh;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(18, 34, 54, 0.28);
+}
+
+.rea-profile-head {
+  background: #038dd8;
+  color: #ffffff;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rea-profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.rea-profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.rea-profile-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rea-profile-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.rea-profile-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.5;
+}
+
+.rea-profile-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.rea-profile-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.rea-profile-body {
+  padding: 22px 26px 26px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.rea-profile-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: #f6f2ea;
+}
+
+.rea-profile-dl {
+  margin: 0;
+  border-top: 1px solid #dfdbd5;
+}
+
+.rea-profile-dl-row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  border-bottom: 1px solid #dfdbd5;
+}
+
+.rea-profile-dl-row dt {
+  background: #f6f2ea;
+  color: #0278c7;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 12px 14px;
+}
+
+.rea-profile-dl-row dd {
+  margin: 0;
+  background: #ffffff;
+  color: #222222;
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 12px 16px;
+}
+
+html.elder-mode .rea-profile-name {
+  font-size: 24px;
+}
+
+html.elder-mode .rea-profile-sub,
+html.elder-mode .rea-profile-dl-row dt,
+html.elder-mode .rea-profile-dl-row dd {
+  font-size: 16.5px;
+}
+
+html.elder-mode .rea-profile-dl-row {
+  grid-template-columns: 156px minmax(0, 1fr);
+}
+
+@media (max-width: 640px) {
+  .rea-profile-dl-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 标准临床医学四代近亲家谱树形图（Genogram SVG） */
+.rea-geno-wrap {
+  margin-top: 10px;
+  background: #ffffff;
+  border: 1px solid #dfdbd5;
+  border-radius: 12px;
+  padding: 16px 14px 12px;
+}
+
+.rea-geno-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rea-geno-legend {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #dfdbd5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #55616b;
+}
+
+.rea-geno-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rea-geno-sym {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+}
+
+.rea-geno-sym--sq {
+  border: 1.8px solid #768492;
+  background: #f4f6f9;
+  border-radius: 2px;
+}
+
+.rea-geno-sym--circ {
+  border: 1.8px solid #768492;
+  background: #faf6f2;
+  border-radius: 50%;
+}
+
+.rea-geno-sym--patient {
+  border: 2px solid #1e5ca8;
+  background: #e4eff8;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1.5px #ffffff, inset 0 0 0 2.5px #1e5ca8;
+}
+
+.rea-geno-sym--home {
+  border: 1.8px dashed #6ea896;
+  background: #f3fbf7;
+  border-radius: 4px;
+}
+
+.rea-geno-sym--care {
+  border: 1.8px solid #d06830;
+  background: #fcece4;
+  border-radius: 50%;
+}
+
+.rea-geno-sym--dec {
+  border: 1.5px solid #a4aeb8;
+  background: linear-gradient(45deg, transparent 44%, #a4aeb8 45%, #a4aeb8 55%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #a4aeb8 45%, #a4aeb8 55%, transparent 56%),
+    #f6f8fa;
+  border-radius: 2px;
+}
+
+/* 菜单栏正下方：全宽可关闭红底/琥珀底实时预警横幅 */
+.sk-top-alert-bar {
+  width: 100%;
+  color: #ffffff;
+  position: relative;
+  z-index: 38;
+}
+
+.sk-top-alert-bar--red {
+  background: #de4e31;
+}
+
+.sk-top-alert-bar--amber {
+  background: #c47808;
+}
+
+.sk-top-alert-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.sk-top-alert-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ffffff;
+  min-width: 0;
+}
+
+.sk-top-alert-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.sk-top-alert-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.sk-top-alert-cta:hover {
+  background: #ffffff;
+  color: #b83217;
+}
+
+.sk-top-alert-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sk-top-alert-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+html.elder-mode .sk-top-alert-msg {
+  font-size: 16.5px;
+}
+
+html.elder-mode .sk-top-alert-cta {
+  font-size: 15px;
+  padding: 6px 16px;
+}
+
+@media (max-width: 767px) {
+  .sk-nav-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ============================================================================
+   登录门户与科室账号管理中心（REA 方案 D：MyChart 双栏 + melmo 暖纸大触控 + 北医双 Tab + 济生会零阴影）
+============================================================================ */
+.sk-pill-identity {
+  background: #edf6fc;
+  color: #004098;
+  border: 1px solid #c8e2f4;
+}
+
+.sk-pill-logout {
+  background: #ffffff;
+  color: #55616b;
+  border: 1px solid #dfdbd5;
+}
+
+.sk-pill-logout:hover {
+  border-color: #de4e31;
+  color: #de4e31;
+}
+
+.sk-portal-card--locked {
+  opacity: 0.78;
+}
+
+.sk-portal-card--locked:hover {
+  opacity: 1;
+}
+
+.sk-auth-page {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.sk-auth-header {
+  background: #ffffff;
+  border-bottom: 1px solid #dfdbd5;
+}
+
+.sk-auth-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sk-auth-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sk-auth-main {
+  flex: 1;
+  background: #ffffff;
+  padding: 32px 24px 56px;
+}
+
+.sk-auth-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.18fr 0.96fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.sk-auth-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-right: 12px;
+  border-right: 1px solid #ebe6de;
+}
+
+.sk-auth-hero-banner {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 230px;
+  border: 1px solid #dfdbd5;
+  background: #f6f2ea;
+  display: flex;
+  align-items: flex-end;
+}
+
+.sk-auth-hero-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.sk-auth-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 40, 68, 0.24) 0%, rgba(12, 34, 58, 0.82) 100%);
+}
+
+.sk-auth-hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 24px 26px;
+  color: #ffffff;
+}
+
+.sk-auth-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(62, 173, 196, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  margin-bottom: 10px;
+}
+
+.sk-auth-hero-copy h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.sk-auth-hero-copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.sk-auth-rhythm-head {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0278c7;
+  padding: 6px 0 10px;
+  background-image: linear-gradient(to right, #0278c7 18px, #3eadc4 18px, #3eadc4 30px, #0278c7 30px);
+  background-size: 100% 3px;
+  background-position: bottom;
+  background-repeat: no-repeat;
+}
+
+.sk-auth-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.sk-auth-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sk-auth-feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #f6f2ea;
+  color: #0278c7;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sk-auth-feature-icon--red {
+  background: #fff2ee;
+  color: #de4e31;
+}
+
+.sk-auth-feature-item h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.sk-auth-feature-item p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #55616b;
+}
+
+.sk-auth-ethics-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #f6f2ea;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #455565;
+}
+
+.sk-auth-form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sk-auth-channel-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sk-auth-channel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  border-radius: 10px;
+  border: 1.5px solid #dfdbd5;
+  background: #ffffff;
+  color: #46535e;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.sk-auth-channel-btn.active {
+  background: #0278c7;
+  border-color: #0278c7;
+  color: #ffffff;
+}
+
+.sk-auth-paper-panel {
+  background: #f6f2ea;
+  border: 1px solid #dfdbd5;
+  border-radius: 14px;
+  padding: 24px 24px 26px;
+  box-shadow: none;
+}
+
+.sk-auth-subtabs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #dfdbd5;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.sk-auth-subtab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 6px 2px 11px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #676767;
+  box-shadow: none;
+}
+
+.sk-auth-subtab.active {
+  color: #0278c7;
+  font-weight: 700;
+}
+
+.sk-auth-subtab.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background: #0278c7;
+}
+
+.sk-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sk-auth-elder-tip {
+  background: #ffffff;
+  border: 1px solid #dfdbd5;
+  border-left: 3px solid #3eadc4;
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #334155;
+}
+
+.sk-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sk-auth-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.sk-auth-req-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0278c7;
+  display: inline-block;
+}
+
+.sk-auth-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #dfdbd5;
+  background: #ffffff;
+  color: #222222;
+  font-size: 16px;
+  line-height: 1.4;
+  box-shadow: none;
+}
+
+.sk-auth-input:focus {
+  border-color: #0278c7;
+  outline: none;
+}
+
+.sk-auth-input--code {
+  min-height: 60px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+.sk-auth-pwd-wrap {
+  position: relative;
+}
+
+.sk-auth-pwd-wrap .sk-auth-input {
+  padding-right: 46px;
+}
+
+.sk-auth-eye-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #676767;
+  display: grid;
+  place-items: center;
+}
+
+.sk-auth-otp-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.sk-auth-otp-btn {
+  min-height: 50px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1.5px solid #0278c7;
+  background: #ffffff;
+  color: #0278c7;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sk-auth-otp-btn:hover:not(:disabled) {
+  background: #0278c7;
+  color: #ffffff;
+}
+
+.sk-auth-otp-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sk-auth-demo-otp-note {
+  background: #edf6fc;
+  border: 1px solid #b7daf2;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #004098;
+}
+
+.sk-auth-mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sk-auth-mode-toggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid #dfdbd5;
+  background: #ffffff;
+  color: #55616b;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.sk-auth-mode-toggle button.active {
+  border-color: #0278c7;
+  background: #edf6fc;
+  color: #0278c7;
+  font-weight: 700;
+}
+
+.sk-auth-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sk-auth-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sk-auth-check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #334155;
+  cursor: pointer;
+}
+
+.sk-auth-check-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: #0278c7;
+}
+
+.sk-auth-submit {
+  width: 100%;
+  min-height: 54px;
+  border-radius: 999px;
+  border: none;
+  background: #0278c7;
+  color: #ffffff;
+  font-size: 16.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: none;
+}
+
+.sk-auth-submit:hover:not(:disabled) {
+  background: #3eadc4;
+}
+
+.sk-auth-submit:disabled {
+  background: #b9c3cc;
+  cursor: not-allowed;
+}
+
+.sk-auth-helper-row {
+  font-size: 13px;
+  color: #676767;
+  line-height: 1.6;
+}
+
+.sk-auth-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.sk-auth-alert--error {
+  background: #ffffff;
+  border: 2px solid #de4e31;
+  color: #a62b17;
+  font-weight: 600;
+}
+
+.sk-auth-alert--info {
+  background: #edf6fc;
+  border: 1px solid #b5dbf3;
+  color: #004098;
+}
+
+.sk-auth-demo-box {
+  border: 1px solid #dfdbd5;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.sk-auth-demo-toggle {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: #ffffff;
+  color: #222222;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sk-auth-demo-toggle:hover {
+  background: #f6f2ea;
+}
+
+.sk-auth-demo-list {
+  border-top: 1px solid #dfdbd5;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sk-auth-demo-caption {
+  font-size: 12.5px;
+  color: #5b6c7d;
+  line-height: 1.55;
+  padding-bottom: 4px;
+}
+
+.sk-auth-demo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f6f2ea;
+}
+
+.sk-auth-demo-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  color: #222222;
+}
+
+.sk-auth-demo-sub {
+  font-size: 12px;
+  color: #5b6c7d;
+  margin-top: 2px;
+}
+
+.sk-auth-demo-cred {
+  font-size: 11.5px;
+  color: #676767;
+  margin-top: 2px;
+}
+
+.sk-auth-demo-btns {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sk-auth-role-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.sk-auth-role-tag--department {
+  background: #e6f2fb;
+  color: #004098;
+}
+
+.sk-auth-role-tag--nurse {
+  background: #e5f6f8;
+  color: #0a748a;
+}
+
+.sk-auth-role-tag--patient {
+  background: #ecf8f3;
+  color: #1e876c;
+}
+
+.sk-auth-role-tag--family {
+  background: #fdf1e6;
+  color: #b85a1c;
+}
+
+.sk-auth-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #dfdbd5;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sk-auth-mini-btn:hover {
+  border-color: #0278c7;
+  color: #0278c7;
+}
+
+.sk-auth-mini-btn--primary {
+  background: #0278c7;
+  border-color: #0278c7;
+  color: #ffffff;
+}
+
+.sk-auth-mini-btn--primary:hover {
+  background: #3eadc4;
+  border-color: #3eadc4;
+  color: #ffffff;
+}
+
+.sk-auth-mini-btn--danger {
+  border-color: #de4e31;
+  color: #de4e31;
+}
+
+.sk-auth-mini-btn--danger:hover {
+  background: #de4e31;
+  color: #ffffff;
+}
+
+/* 科室账号与权限审计中心 */
+.sk-admin-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  background-image: linear-gradient(to right, #0278c7 20px, #3eadc4 20px, #3eadc4 34px, #0278c7 34px);
+  background-size: 100% 3px;
+  background-position: bottom;
+  background-repeat: no-repeat;
+  flex-wrap: wrap;
+}
+
+.sk-admin-title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  color: #0278c7;
+  font-weight: 700;
+}
+
+.sk-admin-desc {
+  margin: 0;
+  font-size: 14px;
+  color: #55616b;
+}
+
+.sk-admin-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #dfdbd5;
+  padding-bottom: 12px;
+}
+
+.sk-admin-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid #dfdbd5;
+  background: #ffffff;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sk-admin-tabs button.active {
+  background: #0278c7;
+  border-color: #0278c7;
+  color: #ffffff;
+}
+
+.sk-admin-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 0.95fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.sk-admin-filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.sk-admin-filter-pill {
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #dfdbd5;
+  background: #f6f2ea;
+  color: #46535e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sk-admin-filter-pill.active {
+  background: #0278c7;
+  border-color: #0278c7;
+  color: #ffffff;
+}
+
+.sk-admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #dfdbd5;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.sk-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.sk-admin-table th {
+  text-align: left;
+  background: #f6f2ea;
+  color: #0278c7;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid #dfdbd5;
+  white-space: nowrap;
+}
+
+.sk-admin-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #ebe6de;
+  vertical-align: top;
+}
+
+.sk-admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sk-admin-status {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.sk-admin-status.active {
+  background: #ecf8f3;
+  color: #1e876c;
+}
+
+.sk-admin-status.disabled {
+  background: #fff2ee;
+  color: #de4e31;
+}
+
+.sk-admin-inline-input {
+  width: 132px;
+  height: 32px;
+  padding: 4px 8px;
+  border: 1px solid #0278c7;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.sk-admin-side-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #dfdbd5;
+  background: #f6f2ea;
+}
+
+.sk-admin-side-head {
+  background: #038dd8;
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 700;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sk-admin-side-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.sk-admin-quick-panel {
+  background: #f6f2ea;
+  border: 1px solid #dfdbd5;
+  border-radius: 12px;
+  padding: 24px 26px;
+}
+
+.sk-admin-qc-result {
+  margin-top: 18px;
+  background: #ffffff;
+  border: 1.5px solid #0278c7;
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.sk-admin-qc-digits {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: #0278c7;
+}
+
+.sk-admin-audit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #004098;
+  background: #edf6fc;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sk-admin-audit-tag.warn {
+  color: #b83217;
+  background: #fff2ee;
+}
+
+.sk-empty-assigned-box {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  background: #f6f2ea;
+  border: 1px solid #dfdbd5;
+  border-radius: 16px;
+  padding: 38px 28px;
+}
+
+.sk-empty-assigned-box h2 {
+  margin: 12px 0 8px;
+  font-size: 20px;
+  color: #222222;
+}
+
+.sk-empty-assigned-box p {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #55616b;
+}
+
+/* 适老大字模式下的登录页增强（遵循 NHS 56px+ 触控与大字实测） */
+html.elder-mode .sk-auth-input {
+  min-height: 58px;
+  font-size: 18px;
+}
+
+html.elder-mode .sk-auth-input--code {
+  min-height: 68px;
+  font-size: 28px;
+}
+
+html.elder-mode .sk-auth-submit {
+  min-height: 60px;
+  font-size: 19px;
+}
+
+html.elder-mode .sk-auth-channel-btn {
+  min-height: 56px;
+  font-size: 17px;
+}
+
+html.elder-mode .sk-auth-subtab {
+  font-size: 17px;
+}
+
+html.elder-mode .sk-auth-label {
+  font-size: 16px;
+}
+
+@media (max-width: 980px) {
+  .sk-auth-shell,
+  .sk-admin-grid {
+    grid-template-columns: 1fr;
+  }
+  .sk-auth-info-col {
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1px solid #ebe6de;
+    padding-bottom: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sk-auth-feature-grid,
+  .sk-auth-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rea-wb-quick-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #e5dfd5;
+  background: #f6f2ea;
+  color: #0278c7;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.rea-wb-quick-chip:hover {
+  background: #edf5fc;
+  border-color: #0278c7;
+}
+
+html.elder-mode .rea-wb-quick-chip {
+  min-height: 38px;
+  padding: 5px 14px;
+  font-size: 16px !important;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   标准 A3 大图预览与打印弹窗 + 逐日单元独立审核队列（零阴影济生会医疗风格）
+========================================================================== */
+.a3-preview-modal {
+  width: min(1320px, 96vw);
+  height: min(90vh, 920px);
+  background: #ffffff;
+  border: 1px solid #d5dde6;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.a3-preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  background: #0278C7;
+  color: #ffffff;
+}
+
+.a3-preview-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.a3-preview-spec {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.a3-preview-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.a3-preview-close {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.a3-preview-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.a3-preview-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 22px;
+  background: #f6f2ea;
+  border-bottom: 1px solid #e2ddd4;
+}
+
+.a3-scope-switch {
+  display: inline-flex;
+  background: #ffffff;
+  border: 1px solid #d5dde6;
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.a3-scope-switch button {
+  border: none;
+  background: transparent;
+  color: #46535e;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.a3-scope-switch button.active {
+  background: #0278C7;
+  color: #ffffff;
+}
+
+.a3-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.a3-tool-btn {
+  border: 1px solid #d5dde6;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.a3-tool-btn:hover {
+  border-color: #0278C7;
+  color: #0278C7;
+}
+
+.a3-tool-btn.active {
+  background: #eef5fe;
+  border-color: #0278C7;
+  color: #0278C7;
+}
+
+.a3-preview-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: #edeae3;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a3-preview-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 36px;
+  background: #ffffff;
+  border: 1px solid #d5dde6;
+  border-radius: 12px;
+}
+
+.a3-preview-canvas-wrap.is-fit {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a3-preview-canvas-wrap.is-zoomed {
+  margin: auto;
+}
+
+.a3-preview-img {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #cfd6de;
+  background: #fcf9f2;
+}
+
+.a3-preview-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 22px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  color: #556575;
+}
+
+.a3-rules-panel {
+  background: #ffffff;
+  border-bottom: 1px solid #dce3ec;
+  padding: 14px 22px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.a3-qa-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.a3-qa-item {
+  background: #f9fbfc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #1E876C;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.a3-qa-item.is-warn {
+  background: #fffaf0;
+  border-left-color: #d98218;
+}
+
+@media (max-width: 960px) {
+  .a3-qa-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.spin-icon {
+  animation: pccm-spin 1s linear infinite;
+}
+
+@keyframes pccm-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.rea-unit-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rea-unit-review-card {
+  background: #ffffff;
+  border: 1px solid #d8e0e8;
+  border-left: 4px solid #0278C7;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.rea-unit-review-card.is-draft {
+  border-left-color: #d98218;
+  background: #fffdf9;
+}
+
+.rea-unit-review-card.is-ready {
+  border-left-color: #0278C7;
+  background: #ffffff;
+}
+
+.rea-unit-review-card.is-published {
+  border-left-color: #1E876C;
+  background: #fafcfb;
+}
+
+.rea-unit-review-top {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.rea-unit-review-thumb {
+  width: 112px;
+  height: 92px;
+  object-fit: contain;
+  background: #f5f8fa;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.rea-unit-date-tag {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: #eef5fe;
+  color: #0278C7;
+}
+
+.rea-unit-review-actions {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #dce3ec;
+}
+
+/* ============================================================================
+   科室管理层专属医院改进反馈（仅患者/亲属提交与科室管理可见，责任护士全程屏蔽）
+   ============================================================================ */
+.rea-fb-privacy-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: #f0f7fc;
+  border: 1px solid #c9e1f5;
+  color: #1c4e75;
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.rea-fb-privacy-banner strong {
+  color: #004098;
+}
+
+.rea-fb-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rea-fb-cat-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #d5dfe8;
+  background: #ffffff;
+  color: #364552;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.rea-fb-cat-chip:hover {
+  border-color: #0278C7;
+  color: #0278C7;
+}
+
+.rea-fb-cat-chip.is-active {
+  background: #0278C7;
+  border-color: #0278C7;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.rea-fb-stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rea-fb-star-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid #d8e1ea;
+  background: #ffffff;
+  color: #46535e;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.rea-fb-star-btn.is-active {
+  background: #fff8ea;
+  border-color: #e3a233;
+  color: #8f5600;
+  font-weight: 600;
+}
+
+.rea-fb-anon-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: #2f4050;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #faf7f2;
+  border: 1px solid #e6dfd4;
+}
+
+.rea-fb-anon-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: #0278C7;
+}
+
+.rea-fb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rea-fb-card {
+  background: #ffffff;
+  border: 1px solid #e1e8ef;
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rea-fb-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rea-fb-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.rea-fb-cat-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eef5fe;
+  color: #0278C7;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rea-fb-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rea-fb-status-pill.is-pending {
+  background: #fff3e6;
+  color: #b45309;
+  border: 1px solid #f7d6b3;
+}
+
+.rea-fb-status-pill.is-in_progress {
+  background: #eef6ff;
+  color: #0278C7;
+  border: 1px solid #c5dff7;
+}
+
+.rea-fb-status-pill.is-resolved {
+  background: #eaf7f2;
+  color: #166a54;
+  border: 1px solid #bce4d6;
+}
+
+.rea-fb-content {
+  font-size: 14.5px;
+  color: #1f2933;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.rea-fb-expect {
+  font-size: 13.5px;
+  color: #46535e;
+  background: #faf8f4;
+  border-left: 3px solid #d5c8b4;
+  padding: 8px 12px;
+  border-radius: 0 8px 8px 0;
+  line-height: 1.6;
+}
+
+.rea-fb-reply-box {
+  background: #f1f8f5;
+  border: 1px solid #cde8dd;
+  border-radius: 9px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: #184e3f;
+  line-height: 1.65;
+}
+
+.rea-fb-dept-editor {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed #dce3ec;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 出院居家随访：未出院预览锁定态 & 医护解锁控制条 */
+.rea-followup-lock-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fdf8ee;
+  border: 1px solid #ead5a8;
+  color: #6b470c;
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.rea-followup-lock-banner strong {
+  color: #4f3103;
+}
+
+.rea-followup-unlocked-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #eef8f4;
+  border: 1px solid #bfe3d5;
+  color: #165c49;
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.rea-followup-form--locked {
+  position: relative;
+  opacity: 0.72;
+  background: #faf9f7;
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px dashed #d6cfc4;
+}
+
+.rea-followup-form--locked input,
+.rea-followup-form--locked select,
+.rea-followup-form--locked textarea {
+  cursor: not-allowed;
+  background: #f1f3f5 !important;
+  color: #6b7680 !important;
+}
+
+.rea-followup-preview-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #fff3da;
+  border: 1px solid #ebd19a;
+  color: #8a5600;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rea-side-badge--lock {
+  background: #f3ece0 !important;
+  color: #8a5a10 !important;
+}
+
+/* 科室端独立突出的「粘贴病历一键建档」主入口卡片 */
+.rea-dept-intake-cta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 15px;
+  border-radius: 14px;
+  border: 1.5px solid #0278c7;
+  background: linear-gradient(135deg, #0278c7 0%, #004098 100%);
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 64, 152, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 180ms ease, box-shadow 200ms ease, filter 180ms ease;
+}
+
+.rea-dept-intake-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 64, 152, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  filter: brightness(1.04);
+}
+
+.rea-dept-intake-cta.is-active {
+  box-shadow: 0 0 0 3px rgba(2, 120, 199, 0.26), 0 10px 24px rgba(0, 64, 152, 0.26);
+}
+
+.rea-dept-intake-cta-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.rea-dept-intake-cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rea-dept-intake-cta-text strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.rea-dept-intake-cta-text span {
+  font-size: 12px;
+  color: rgba(235, 246, 255, 0.9);
+  line-height: 1.35;
+}
+
+.rea-dept-intake-cta-arrow {
+  flex-shrink: 0;
+  opacity: 0.88;
+}
+
+/* A3 横版精准打印样式 */
+@media print {
+  @page {
+    size: A3 landscape;
+    margin: 8mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fdfbf7 !important;
+  }
+  .a3-map-shell {
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+}

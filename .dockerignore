@@ -1,0 +1,12 @@
+.git
+.DS_Store
+**/.DS_Store
+**/__pycache__
+**/*.pyc
+frontend/node_modules
+frontend/dist
+backend/pccm_journey.db
+backend/pccm_journey.db-*
+backend/mac_vision_ocr
+backend/out_a3_map.png
+*.log

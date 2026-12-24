@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: pccm-journey-platform
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: PCCM_DB_PATH
+        value: "/tmp/pccm_journey.db"
+      - key: FRONTEND_DIST_DIR
+        value: "/app/frontend/dist"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: DEMO_MODE
+        value: "1"
