@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'PccmHeroHand';
-  src: url('/fonts/hero-motto-wenkai.woff') format('woff');
+  src: url('/fonts/hero-motto-yozai.woff') format('woff');
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
@@ -7226,12 +7226,13 @@ body {
   }
 
   .sk-hero-motto {
-    font-family: "PccmHeroHand", "Hannotate SC", "Kaiti SC", "STKaiti", cursive, serif;
+    font-family: "PccmHeroHand", "Hannotate SC", "Kaiti SC", "STKaiti", cursive, sans-serif;
     font-size: clamp(28px, 7.8vw, 36px);
     font-weight: 700;
     line-height: 1.44;
     letter-spacing: 0.06em;
-    -webkit-text-stroke: 0.35px currentColor;
+    -webkit-text-stroke: 0.85px currentColor;
+    paint-order: stroke fill;
   }
 
   .sk-hero-motto > span:nth-child(2) {
