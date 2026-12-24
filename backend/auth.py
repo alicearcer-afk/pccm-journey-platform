@@ -25,9 +25,11 @@ from typing import Any, Optional
 
 from fastapi import Header, HTTPException, Request, Response
 
-DB_PATH = Path(os.environ.get("PCCM_DB_PATH", str(Path(__file__).parent / "pccm_journey.db")))
+_DEFAULT_DB = "/tmp/pccm_journey.db" if os.environ.get("VERCEL") else str(Path(__file__).parent / "pccm_journey.db")
+DB_PATH = Path(os.environ.get("PCCM_DB_PATH", _DEFAULT_DB))
 COOKIE_NAME = "pccm_session"
-COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "0").strip().lower() in ("1", "true", "yes")
+_DEFAULT_SECURE = "1" if os.environ.get("VERCEL") else "0"
+COOKIE_SECURE = os.environ.get("COOKIE_SECURE", _DEFAULT_SECURE).strip().lower() in ("1", "true", "yes")
 SESSION_SECRET = os.environ.get("SESSION_SECRET", "pccm-pku-humanities-2026-session-key")
 STATELESS_SESSION_FALLBACK = bool(os.environ.get("VERCEL")) or os.environ.get("STATELESS_SESSION", "0").strip().lower() in ("1", "true", "yes")
 PBKDF2_ITERATIONS = 120_000

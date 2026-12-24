@@ -83,7 +83,8 @@ from swimlane_rules import (
     validate_swimlane_matrix,
 )
 
-DB_PATH = Path(os.environ.get("PCCM_DB_PATH", str(Path(__file__).parent / "pccm_journey.db")))
+_DEFAULT_DB = "/tmp/pccm_journey.db" if os.environ.get("VERCEL") else str(Path(__file__).parent / "pccm_journey.db")
+DB_PATH = Path(os.environ.get("PCCM_DB_PATH", _DEFAULT_DB))
 
 app = FastAPI(title="PCCM Patient Journey Co-Creation API", version="2.1.0")
 _CORS_ORIGIN_REGEX = os.environ.get(
@@ -3646,6 +3647,10 @@ if FRONTEND_DIST_DIR.exists() and (FRONTEND_DIST_DIR / "index.html").exists():
         if full_path and target.is_file() and str(target).startswith(str(dist_root)):
             return FileResponse(str(target))
         return FileResponse(str(FRONTEND_DIST_DIR / "index.html"))
+
+
+if os.environ.get("VERCEL"):
+    init_db()
 
 
 if __name__ == "__main__":
