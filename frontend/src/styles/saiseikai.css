@@ -6842,7 +6842,61 @@ body {
   gap: 10px;
 }
 
+.swimlane-banner-head {
+  background: #275a63;
+  color: #ffffff;
+  border-radius: 16px 16px 0 0;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.swimlane-banner-head strong {
+  font-size: 18px;
+}
+
+.swimlane-mobile-mode-switch {
+  display: none;
+}
+
+.swimlane-shell {
+  background: #ffffff;
+  border: 1px solid #dfdbd5;
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  padding: 18px;
+}
+
+.swimlane-meta-card {
+  background: #f8f6f0;
+  border: 1px solid #e4ddd0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #334155;
+}
+
+.swimlane-meta-primary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.swimlane-meta-toggle {
+  display: none;
+}
+
+.swimlane-mobile-cards {
+  display: none;
+}
+
 .swimlane-scroll-wrap {
+  overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -6861,7 +6915,7 @@ body {
 
 .swimlane-sticky-sub {
   position: sticky;
-  left: 47px;
+  left: calc(var(--sl-grp-w, 42px) + 5px);
   z-index: 3;
   box-shadow: 2px 0 6px rgba(24, 42, 66, 0.06);
 }
@@ -7630,14 +7684,6 @@ body {
     margin-bottom: 8px;
   }
 
-  .swimlane-scroll-hint {
-    border-radius: 0;
-    border-top: none;
-    border-left: 1px solid #dfdbd5;
-    border-right: 1px solid #dfdbd5;
-    margin-bottom: 0;
-  }
-
   .rea-geno-svg--wide {
     min-width: 720px;
   }
@@ -7646,8 +7692,435 @@ body {
     min-width: 540px;
   }
 
+  .swimlane-banner-head {
+    padding: 12px 14px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .swimlane-banner-head strong {
+    font-size: 15.5px;
+  }
+
+  .swimlane-mobile-mode-switch {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .swimlane-mobile-mode-switch button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  .swimlane-mobile-mode-switch button.is-active {
+    background: #ffffff;
+    color: #1c4e57;
+  }
+
+  .swimlane-shell {
+    padding: 12px;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .swimlane-meta-card {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+  }
+
+  .swimlane-meta-extra {
+    display: none;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #ded6c8;
+  }
+
+  .swimlane-meta-extra.is-open {
+    display: block;
+  }
+
+  .swimlane-meta-toggle {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #0278c7;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* 手机端默认逐日卡片模式 */
+  .swimlane-shell.is-mobile-card .swimlane-mobile-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .swimlane-shell.is-mobile-card .swimlane-table-pane {
+    display: none;
+  }
+
+  /* 手机端切换完整宽表模式：取消漏字缝隙 + 收窄冻结左列为 76px */
+  .swimlane-shell.is-mobile-table .swimlane-mobile-cards {
+    display: none;
+  }
+
+  .swimlane-shell.is-mobile-table .swimlane-table-pane {
+    display: block;
+    --sl-left-w: 76px;
+    --sl-grp-w: 24px;
+    --sl-sub-w: 47px;
+  }
+
+  .swimlane-day-pills {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 0 4px;
+  }
+
+  .swimlane-day-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swimlane-day-pill {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    border: 1px solid #d7e2ea;
+    background: #f7fafc;
+    color: #243647;
+    text-align: left;
+  }
+
+  .swimlane-day-pill.is-active {
+    border-color: #0278c7;
+    background: #eaf5fd;
+    color: #004098;
+    box-shadow: inset 0 0 0 1px #0278c7;
+  }
+
+  .swimlane-day-pill-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .swimlane-day-pill-top i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .swimlane-day-pill-date {
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .swimlane-day-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .swimlane-step-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-height: 36px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid #d5dfe8;
+    background: #ffffff;
+    color: #1f3348;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .swimlane-step-btn:disabled {
+    opacity: 0.4;
+  }
+
+  .swimlane-step-index {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+  }
+
+  .swimlane-day-card {
+    border: 1px solid #dce3ec;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .swimlane-day-card-head {
+    padding: 12px 14px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .swimlane-day-card-macro {
+    font-size: 11.5px;
+    opacity: 0.92;
+  }
+
+  .swimlane-day-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .swimlane-day-card-title span {
+    font-size: 12.5px;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+
+  .swimlane-day-jump-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .swimlane-lane-block {
+    padding: 12px 14px;
+    border-top: 1px solid #edf1f5;
+  }
+
+  .swimlane-lane-block--mood {
+    background: #faf8f4;
+    border-top: none;
+  }
+
+  .swimlane-lane-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #4a5a6a;
+    margin-bottom: 7px;
+  }
+
+  .swimlane-lane-label--teal {
+    color: #1b646d;
+  }
+
+  .swimlane-lane-label--amber {
+    color: #9c5616;
+  }
+
+  .swimlane-lane-label--green {
+    color: #1e876c;
+  }
+
+  .swimlane-lane-label--slate {
+    color: #3b4a5a;
+  }
+
+  .swimlane-lane-label--blue {
+    color: #1b4d74;
+  }
+
+  .swimlane-mood-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .swimlane-lane-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .swimlane-lane-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    background: #f3faf9;
+    border: 1px solid #cde5e2;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13px;
+    color: #1f3b44;
+    line-height: 1.5;
+  }
+
+  .swimlane-lane-item.is-emphasis {
+    background: #fff2ee;
+    border-color: #e6a395;
+    color: #a62c16;
+    font-weight: 700;
+  }
+
+  .swimlane-lane-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .swimlane-sym-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .swimlane-sym-tag.is-alert {
+    background: #fbe6da;
+    border: 1px solid #ebbda5;
+    color: #8c3718;
+  }
+
+  .swimlane-sym-tag.is-warm {
+    background: #fef5db;
+    border: 1px solid #ecd89f;
+    color: #785014;
+  }
+
+  .swimlane-sym-tag.is-calm {
+    background: #e8f5f0;
+    border: 1px solid #bfe2d6;
+    color: #1b5e4c;
+  }
+
+  .swimlane-lane-list {
+    margin: 0;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: #224a3f;
+    line-height: 1.55;
+  }
+
+  .swimlane-lane-list--slate {
+    color: #364554;
+  }
+
+  .swimlane-stakeholder-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .swimlane-stakeholder-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .swimlane-sh-role {
+    flex-shrink: 0;
+    min-width: 62px;
+    text-align: center;
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .swimlane-sh-role.is-family {
+    background: #e8f3fb;
+    color: #1b5a8a;
+  }
+
+  .swimlane-sh-role.is-medical {
+    background: #e6f4f1;
+    color: #166353;
+  }
+
+  .swimlane-sh-role.is-others {
+    background: #f1eef9;
+    color: #4d3a82;
+  }
+
+  .swimlane-sh-vals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 12.5px;
+    color: #334155;
+    line-height: 1.5;
+  }
+
+  .swimlane-sh-vals span {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 2px 8px;
+  }
+
+  .swimlane-lane-empty {
+    font-size: 12.5px;
+    color: #8896a4;
+    font-style: normal;
+  }
+
+  .swimlane-scroll-hint {
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+
   .swimlane-scroll-wrap {
-    padding: 12px !important;
+    padding: 0 !important;
+    border-radius: 8px;
+  }
+
+  .swimlane-scroll-wrap .swimlane-sticky-col,
+  .swimlane-scroll-wrap .swimlane-sticky-sub {
+    font-size: 11px !important;
+    padding: 6px 4px !important;
+  }
+
+  .swimlane-scroll-wrap .swimlane-sticky-col span {
+    display: none;
+  }
+
+  .swimlane-scroll-wrap .swimlane-sticky-group {
+    font-size: 11px !important;
+    letter-spacing: 0.12em !important;
+    padding: 6px 0 !important;
   }
 
   /* 7. 弹窗、抽屉与 A3 预览（适配 dvh 与 Safe Area） */
@@ -8036,6 +8509,74 @@ body {
     width: 34px;
     height: 34px;
   }
+}
+
+/* 泳道矩阵表：多格式导出（XLSX / CSV / PNG）下拉菜单 */
+.swimlane-export-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.swimlane-export-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 42;
+  min-width: 248px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #cfd8e3;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(15, 39, 64, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.swimlane-export-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.swimlane-export-item:hover,
+.swimlane-export-item:focus-visible {
+  background: #f2f8fd;
+  outline: none;
+}
+
+.swimlane-export-item-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1f3348;
+  line-height: 1.3;
+}
+
+.swimlane-export-item-desc {
+  font-size: 11.5px;
+  color: #64748b;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+html.elder-mode .swimlane-export-menu {
+  min-width: 320px;
+}
+
+html.elder-mode .swimlane-export-item-title {
+  font-size: 20px !important;
+}
+
+html.elder-mode .swimlane-export-item-desc {
+  font-size: 16px !important;
 }
 
 /* 济生会官网（saiseikai.gr.jp）1:1 复刻右下角一键回到顶部圆形悬浮按钮 */

@@ -1,14 +1,22 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Download,
+  FileSpreadsheet,
+  FileText,
+  Image as ImageIcon,
+  LayoutList,
   Loader2,
   Lock,
   ShieldAlert,
   ShieldCheck,
+  Table2,
 } from 'lucide-react';
 import { PatientRecord, apiRequest } from '../api';
 
@@ -202,6 +210,12 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
 
   const [activePanel, setActivePanel] = useState<'none' | 'qa' | 'rules'>('none');
   const [manual, setManual] = useState<SwimlaneManualPayload | null>(null);
+  const [exportMenuOpen, setExportMenuOpen] = useState<boolean>(false);
+  const [exportingFormat, setExportingFormat] = useState<'xlsx' | 'csv' | 'png' | null>(null);
+  const exportWrapRef = useRef<HTMLDivElement | null>(null);
+  const [mobileViewMode, setMobileViewMode] = useState<'card' | 'table'>('card');
+  const [selectedColIdx, setSelectedColIdx] = useState<number>(0);
+  const [metaExpanded, setMetaExpanded] = useState<boolean>(false);
 
   // 细粒度数据签名：任何护理日志上传、节点编辑、患者/亲属提交心情或随访都会触发实时自动重算入表
   const realtimeDataSig = [
@@ -247,6 +261,19 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
     void loadMatrix();
   }, [loadMatrix]);
 
+  // 高亮锚定节点变化或切换患者时，同步定位手机逐日视图到对应列
+  useEffect(() => {
+    if (!matrix || matrix.subStages.length === 0) return;
+    if (highlightedNodeId) {
+      const matchIdx = matrix.subStages.findIndex((s) => s.linkedNodeId === highlightedNodeId);
+      if (matchIdx >= 0) {
+        setSelectedColIdx(matchIdx);
+        return;
+      }
+    }
+    setSelectedColIdx((prev) => (prev < matrix.subStages.length ? prev : 0));
+  }, [matrix, highlightedNodeId]);
+
   useEffect(() => {
     if (activePanel === 'rules' && !manual) {
       apiRequest<{ ok: boolean } & SwimlaneManualPayload>('/api/rules/swimlane-manual')
@@ -257,23 +284,110 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
     }
   }, [activePanel, manual]);
 
-  const handleExportJson = () => {
-    if (!matrix) return;
-    const blob = new Blob([JSON.stringify(matrix, null, 2)], { type: 'application/json;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${patient.name}_泳道矩阵_${granularity}_${provenance}_V2.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  useEffect(() => {
+    if (!exportMenuOpen) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (exportWrapRef.current && !exportWrapRef.current.contains(e.target as Node)) {
+        setExportMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExportMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onDocClick);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [exportMenuOpen]);
+
+  const handleExportFormat = async (fmt: 'xlsx' | 'csv' | 'png') => {
+    if (!matrix || exportingFormat) return;
+    setExportMenuOpen(false);
+    setExportingFormat(fmt);
+    setErrorMsg('');
+    try {
+      const url = `/api/patients/${encodeURIComponent(patient.id)}/swimlane-matrix/export?format=${fmt}&granularity=${granularity}&provenance=${provenance}`;
+      const res = await fetch(url, {
+        method: 'GET',
+        credentials: 'include',
+      });
+      if (!res.ok) {
+        let msg = `导出失败（HTTP ${res.status}）`;
+        try {
+          const raw = await res.text();
+          if (raw) {
+            const parsed = JSON.parse(raw) as { detail?: string };
+            if (parsed.detail) msg = parsed.detail;
+          }
+        } catch {
+          // ignore
+        }
+        throw new Error(msg);
+      }
+      const blob = await res.blob();
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = objUrl;
+      a.download = `${patient.name}_全周期旅程泳道矩阵.${fmt}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(() => URL.revokeObjectURL(objUrl), 1500);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : '导出泳道矩阵失败，请稍后重试');
+    } finally {
+      setExportingFormat(null);
+    }
   };
 
   const totalCols = matrix?.subStages.length ?? 0;
-  // 左列总宽 144px（交互事件区拆分为 42px 大格 + 5px 间距 + 97px 子格 = 144px，与全表严格像素对齐）
-  const gridColsStyle = `144px repeat(${Math.max(1, totalCols)}, minmax(110px, 1fr))`;
-  const interactionSubGridColsStyle = `97px repeat(${Math.max(1, totalCols)}, minmax(110px, 1fr))`;
+  // 左列总宽桌面 144px / 手机宽表 76px（交互事件区严格像素对齐：grp + 5px + sub = left）
+  const gridColsStyle = `var(--sl-left-w, 144px) repeat(${Math.max(1, totalCols)}, minmax(110px, 1fr))`;
+  const interactionSubGridColsStyle = `var(--sl-sub-w, 97px) repeat(${Math.max(1, totalCols)}, minmax(110px, 1fr))`;
+
+  // 手机逐日卡片视图当前选中列的全部泳道数据切片
+  const safeColIdx = Math.min(selectedColIdx, Math.max(0, totalCols - 1));
+  const activeSubStage = matrix?.subStages[safeColIdx] ?? null;
+  const activeMacroStage =
+    matrix?.macroStages.find((ms) => safeColIdx >= ms.colStart && safeColIdx <= ms.colEnd) ?? null;
+  const activeDuration =
+    matrix?.durations.find((d) => safeColIdx >= d.colStart && safeColIdx <= d.colEnd) ?? null;
+  const activeTreatments = (matrix?.treatmentGrid.cells ?? []).filter(
+    (c) => safeColIdx >= c.colStart && safeColIdx <= c.colEnd
+  );
+  const activeSymptoms = (matrix?.symptomBars.items ?? []).filter(
+    (b) => safeColIdx >= b.colStart && safeColIdx <= b.colEnd
+  );
+  const activeNeeds = (matrix?.patientNeeds ?? [])
+    .filter((blk) => safeColIdx >= blk.colStart && safeColIdx <= blk.colEnd)
+    .flatMap((blk) => blk.items);
+  const activeDifficulties = (matrix?.difficulties ?? [])
+    .filter((blk) => safeColIdx >= blk.colStart && safeColIdx <= blk.colEnd)
+    .flatMap((blk) => blk.items);
+  const activeEmotion = (() => {
+    const ems = matrix?.emotions ?? [];
+    if (ems.length === 0) return null;
+    const exact = ems.find((e) => Math.round(e.colPos) === safeColIdx);
+    if (exact) return exact;
+    return ems.reduce((best, cur) =>
+      Math.abs(cur.colPos - safeColIdx) < Math.abs(best.colPos - safeColIdx) ? cur : best
+    );
+  })();
+  const activeFamilyEvents = (matrix?.stakeholders.family ?? []).filter(
+    (b) => safeColIdx >= b.colStart && safeColIdx <= b.colEnd
+  );
+  const activeMedicalEvents = (matrix?.stakeholders.medical ?? []).filter(
+    (b) => safeColIdx >= b.colStart && safeColIdx <= b.colEnd
+  );
+  const activeOtherEvents = (matrix?.stakeholders.others ?? []).filter(
+    (b) => safeColIdx >= b.colStart && safeColIdx <= b.colEnd
+  );
+  const activeSubClickable =
+    Boolean(activeSubStage?.linkedNodeId) &&
+    !activeSubStage!.linkedNodeId.startsWith('placeholder_') &&
+    !activeSubStage!.linkedNodeId.startsWith('unrecorded_');
 
   const svgW = Math.max(880, totalCols * 124);
   const svgH = 198;
@@ -400,15 +514,63 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
               泳道规则 V2.0
             </button>
 
-            <button
-              type="button"
-              className="a3-tool-btn"
-              disabled={!matrix}
-              onClick={handleExportJson}
-            >
-              <Download size={14} />
-              导出标准 JSON
-            </button>
+            <div className="swimlane-export-wrap" ref={exportWrapRef}>
+              <button
+                type="button"
+                className={`a3-tool-btn ${exportMenuOpen ? 'active' : ''}`}
+                disabled={!matrix || Boolean(exportingFormat)}
+                aria-haspopup="menu"
+                aria-expanded={exportMenuOpen}
+                onClick={() => setExportMenuOpen((v) => !v)}
+              >
+                {exportingFormat ? <Loader2 size={14} className="spin-icon" /> : <Download size={14} />}
+                <span>{exportingFormat ? `正在导出 ${exportingFormat.toUpperCase()}...` : '导出'}</span>
+                <ChevronDown size={13} style={{ marginLeft: 1 }} />
+              </button>
+
+              {exportMenuOpen && (
+                <div className="swimlane-export-menu" role="menu" aria-label="选择泳道矩阵导出格式">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="swimlane-export-item"
+                    onClick={() => void handleExportFormat('xlsx')}
+                  >
+                    <FileSpreadsheet size={16} color="#1E876C" style={{ flexShrink: 0 }} />
+                    <div>
+                      <div className="swimlane-export-item-title">Excel 表格（.xlsx）</div>
+                      <div className="swimlane-export-item-desc">保留合并单元格、配色与分栏排版</div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="swimlane-export-item"
+                    onClick={() => void handleExportFormat('csv')}
+                  >
+                    <FileText size={16} color="#0278C7" style={{ flexShrink: 0 }} />
+                    <div>
+                      <div className="swimlane-export-item-title">数据表格（.csv）</div>
+                      <div className="swimlane-export-item-desc">UTF-8 通用格式，适配 Excel 与统计分析</div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="swimlane-export-item"
+                    onClick={() => void handleExportFormat('png')}
+                  >
+                    <ImageIcon size={16} color="#B84234" style={{ flexShrink: 0 }} />
+                    <div>
+                      <div className="swimlane-export-item-title">高清长图（.png）</div>
+                      <div className="swimlane-export-item-desc">完整列宽无裁切，适合汇报与打印</div>
+                    </div>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
@@ -489,70 +651,279 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
         ) : matrix && (
           <>
             {/* 顶部深青临床表头 */}
-            <div
-              style={{
-                background: '#275A63',
-                color: '#fff',
-                borderRadius: '16px 16px 0 0',
-                padding: '14px 20px',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: 10,
-              }}
-            >
-              <strong style={{ fontSize: 18 }}>
-                {matrix.meta.patientName} 全周期旅程泳道矩阵表
-              </strong>
-            </div>
-
-            <div className="swimlane-scroll-hint">
-              左右滑动浏览住院逐日列，左侧泳道标题自动固定
-            </div>
-
-            <div
-              className="swimlane-scroll-wrap"
-              style={{
-                background: '#ffffff',
-                border: '1px solid #dfdbd5',
-                borderTop: 'none',
-                borderRadius: '0 0 16px 16px',
-                padding: 18,
-                overflowX: 'auto',
-              }}
-            >
-              {/* 一级忠实临床档案摘录行 */}
-              <div
-                style={{
-                  background: '#f8f6f0',
-                  border: '1px solid #e4ddd0',
-                  borderRadius: 10,
-                  padding: '10px 14px',
-                  marginBottom: 16,
-                  fontSize: 12.5,
-                  lineHeight: 1.65,
-                  color: '#334155',
-                }}
-              >
-                <div>
-                  <strong>患者：</strong>
-                  {matrix.meta.patientName}（{matrix.meta.gender}，{matrix.meta.age}岁） ／ <strong>床号：</strong>
-                  {matrix.meta.bedNo} ／ <strong>主管医生：</strong>
-                  {matrix.meta.doctor} ／ <strong>责任护士：</strong>
-                  {matrix.meta.assignedNurseName} ／{' '}
-                  <strong style={{ color: '#DE4E31' }}>药物过敏史：{matrix.meta.allergies}</strong>
-                </div>
-                <div>
-                  <strong>临床诊断：</strong>
-                  {matrix.meta.diagnoses.join('；')} ／ <strong>主诉：</strong>
-                  {matrix.meta.chiefComplaint}
-                </div>
-                <div>
-                  <strong>既往史与主要检查：</strong>
-                  {matrix.meta.pastHistory}；{matrix.meta.keyExams}
-                </div>
+            <div className="swimlane-banner-head">
+              <strong>{matrix.meta.patientName} 全周期旅程泳道矩阵表</strong>
+              <div className="swimlane-mobile-mode-switch" role="tablist" aria-label="手机端泳道浏览模式">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mobileViewMode === 'card'}
+                  className={mobileViewMode === 'card' ? 'is-active' : ''}
+                  onClick={() => setMobileViewMode('card')}
+                >
+                  <LayoutList size={13} />
+                  逐日卡片
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mobileViewMode === 'table'}
+                  className={mobileViewMode === 'table' ? 'is-active' : ''}
+                  onClick={() => setMobileViewMode('table')}
+                >
+                  <Table2 size={13} />
+                  完整宽表
+                </button>
               </div>
+            </div>
+
+            {/* 外层白卡壳体：档案摘录始终全宽稳固，绝不随宽表横滑被截断 */}
+            <div className={`swimlane-shell ${mobileViewMode === 'table' ? 'is-mobile-table' : 'is-mobile-card'}`}>
+              {/* 一级忠实临床档案摘录行（独立于横滑区之外，手机端可折叠次要长文本） */}
+              <div className="swimlane-meta-card">
+                <div className="swimlane-meta-primary">
+                  <span>
+                    <strong>患者：</strong>
+                    {matrix.meta.patientName}（{matrix.meta.gender}，{matrix.meta.age}岁）
+                  </span>
+                  <span>
+                    <strong>床号：</strong>
+                    {matrix.meta.bedNo}
+                  </span>
+                  <span>
+                    <strong>医护：</strong>
+                    {matrix.meta.doctor} ／ {matrix.meta.assignedNurseName}
+                  </span>
+                  <span style={{ color: '#DE4E31', fontWeight: 700 }}>
+                    药物过敏史：{matrix.meta.allergies}
+                  </span>
+                </div>
+                <div className={`swimlane-meta-extra ${metaExpanded ? 'is-open' : ''}`}>
+                  <div>
+                    <strong>临床诊断：</strong>
+                    {matrix.meta.diagnoses.join('；')} ／ <strong>主诉：</strong>
+                    {matrix.meta.chiefComplaint}
+                  </div>
+                  <div>
+                    <strong>既往史与主要检查：</strong>
+                    {matrix.meta.pastHistory}；{matrix.meta.keyExams}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="swimlane-meta-toggle"
+                  onClick={() => setMetaExpanded((v) => !v)}
+                >
+                  {metaExpanded ? '收起诊断与既往史' : '展开临床诊断、主诉与检查摘要'}
+                </button>
+              </div>
+
+              {/* ================= 手机端默认：清爽逐日卡片视图（桌面端自动隐藏） ================= */}
+              {activeSubStage && (
+                <div className="swimlane-mobile-cards">
+                  {/* 横滑日期/子阶段选择胶囊条 */}
+                  <div className="swimlane-day-pills" role="tablist" aria-label="选择住院阶段与日期">
+                    {matrix.subStages.map((sub, idx) => {
+                      const ms = matrix.macroStages.find((m) => idx >= m.colStart && idx <= m.colEnd);
+                      const dotColor = ms ? MACRO_TONE_BG[ms.tone] : '#275A63';
+                      const isSel = idx === safeColIdx;
+                      return (
+                        <button
+                          key={sub.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isSel}
+                          className={`swimlane-day-pill ${isSel ? 'is-active' : ''}`}
+                          onClick={() => setSelectedColIdx(idx)}
+                        >
+                          <span className="swimlane-day-pill-top">
+                            <i style={{ background: dotColor }} />
+                            <span>{sub.name}</span>
+                          </span>
+                          <span className="swimlane-day-pill-date num-tabular">{sub.dateLabel}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* 上一站 / 计数 / 下一站快捷翻页条 */}
+                  <div className="swimlane-day-stepper">
+                    <button
+                      type="button"
+                      className="swimlane-step-btn"
+                      disabled={safeColIdx <= 0}
+                      onClick={() => setSelectedColIdx((i) => Math.max(0, i - 1))}
+                    >
+                      <ChevronLeft size={15} />
+                      上一站
+                    </button>
+                    <span className="num-tabular swimlane-step-index">
+                      第 {safeColIdx + 1} / {totalCols} 列
+                    </span>
+                    <button
+                      type="button"
+                      className="swimlane-step-btn"
+                      disabled={safeColIdx >= totalCols - 1}
+                      onClick={() => setSelectedColIdx((i) => Math.min(totalCols - 1, i + 1))}
+                    >
+                      下一站
+                      <ChevronRight size={15} />
+                    </button>
+                  </div>
+
+                  {/* 当日完整泳道详情卡 */}
+                  <div className="swimlane-day-card">
+                    {/* 顶部宏观阶段与子阶段头 */}
+                    <div
+                      className="swimlane-day-card-head"
+                      style={{ background: activeMacroStage ? MACRO_TONE_BG[activeMacroStage.tone] : '#275A63' }}
+                    >
+                      <div>
+                        <div className="swimlane-day-card-macro">
+                          {activeMacroStage?.title || '病程阶段'}
+                          {activeDuration ? ` ／ ${activeDuration.label}` : ''}
+                        </div>
+                        <div className="swimlane-day-card-title">
+                          {activeSubStage.name}
+                          <span className="num-tabular">{activeSubStage.dateLabel}</span>
+                        </div>
+                      </div>
+                      {activeSubClickable && (
+                        <button
+                          type="button"
+                          className="swimlane-day-jump-btn"
+                          onClick={() => onJumpMapNode(activeSubStage.linkedNodeId)}
+                        >
+                          旅程地图
+                          <ArrowUpRight size={13} />
+                        </button>
+                      )}
+                    </div>
+
+                    {/* 1. 情绪状态 */}
+                    {activeEmotion && (
+                      <div className="swimlane-lane-block swimlane-lane-block--mood">
+                        <div className="swimlane-lane-label">情绪波动（1–5分）</div>
+                        <div className="swimlane-mood-row">
+                          <svg width="36" height="36" viewBox="0 0 36 36" style={{ flexShrink: 0 }}>
+                            {renderMoodFaceSvg(18, 18, activeEmotion.mood)}
+                          </svg>
+                          <div style={{ minWidth: 0, flex: 1 }}>
+                            <div style={{ fontWeight: 700, fontSize: 14, color: MOOD_COLORS[activeEmotion.mood] }}>
+                              {activeEmotion.label}（<span className="num-tabular">{activeEmotion.score.toFixed(1)}</span> 分）
+                            </div>
+                            <div style={{ fontSize: 12.5, color: '#475569', marginTop: 2, lineHeight: 1.5 }}>
+                              {activeEmotion.quote}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* 2. 诊疗内容 */}
+                    <div className="swimlane-lane-block">
+                      <div className="swimlane-lane-label swimlane-lane-label--teal">诊疗内容</div>
+                      {activeTreatments.length === 0 ? (
+                        <div className="swimlane-lane-empty">当日无特异新增诊疗记录</div>
+                      ) : (
+                        <div className="swimlane-lane-chips">
+                          {activeTreatments.map((cell, idx) => (
+                            <div
+                              key={idx}
+                              className={`swimlane-lane-item ${cell.emphasis ? 'is-emphasis' : ''}`}
+                            >
+                              {cell.emphasis && <ShieldAlert size={13} style={{ flexShrink: 0, marginTop: 2 }} />}
+                              <span>{cell.text}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* 3. 症状管理 */}
+                    <div className="swimlane-lane-block">
+                      <div className="swimlane-lane-label swimlane-lane-label--amber">症状管理</div>
+                      {activeSymptoms.length === 0 ? (
+                        <div className="swimlane-lane-empty">当日无重点症状波动（留白边界）</div>
+                      ) : (
+                        <div className="swimlane-lane-tags">
+                          {activeSymptoms.map((bar, idx) => (
+                            <span key={idx} className={`swimlane-sym-tag is-${bar.tone}`}>
+                              {bar.label}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* 4. 患者需求 */}
+                    <div className="swimlane-lane-block">
+                      <div className="swimlane-lane-label swimlane-lane-label--green">患者需求</div>
+                      {activeNeeds.length === 0 ? (
+                        <div className="swimlane-lane-empty">本阶段暂无新增需求条目</div>
+                      ) : (
+                        <ul className="swimlane-lane-list">
+                          {activeNeeds.map((it, idx) => (
+                            <li key={idx}>{it}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+
+                    {/* 5. 困难 */}
+                    <div className="swimlane-lane-block">
+                      <div className="swimlane-lane-label swimlane-lane-label--slate">困难与痛点</div>
+                      {activeDifficulties.length === 0 ? (
+                        <div className="swimlane-lane-empty">本阶段暂无显著困难记录</div>
+                      ) : (
+                        <ul className="swimlane-lane-list swimlane-lane-list--slate">
+                          {activeDifficulties.map((df, idx) => (
+                            <li key={idx}>{df}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+
+                    {/* 6. 交互事件 */}
+                    <div className="swimlane-lane-block">
+                      <div className="swimlane-lane-label swimlane-lane-label--blue">交互事件</div>
+                      <div className="swimlane-stakeholder-rows">
+                        <div className="swimlane-stakeholder-row">
+                          <span className="swimlane-sh-role is-family">家人亲友</span>
+                          <div className="swimlane-sh-vals">
+                            {activeFamilyEvents.length > 0
+                              ? activeFamilyEvents.map((ev, i) => <span key={i}>{ev.label}</span>)
+                              : <em className="swimlane-lane-empty">无</em>}
+                          </div>
+                        </div>
+                        <div className="swimlane-stakeholder-row">
+                          <span className="swimlane-sh-role is-medical">医护人员</span>
+                          <div className="swimlane-sh-vals">
+                            {activeMedicalEvents.length > 0
+                              ? activeMedicalEvents.map((ev, i) => <span key={i}>{ev.label}</span>)
+                              : <em className="swimlane-lane-empty">无</em>}
+                          </div>
+                        </div>
+                        <div className="swimlane-stakeholder-row">
+                          <span className="swimlane-sh-role is-others">其他人员</span>
+                          <div className="swimlane-sh-vals">
+                            {activeOtherEvents.length > 0
+                              ? activeOtherEvents.map((ev, i) => <span key={i}>{ev.label}</span>)
+                              : <em className="swimlane-lane-empty">无</em>}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* ================= 桌面端默认 & 手机端可选：完整跨列宽表 ================= */}
+              <div className="swimlane-table-pane">
+                <div className="swimlane-scroll-hint">
+                  左右滑动浏览完整逐日列（可随时点右上角切回「逐日卡片」）
+                </div>
+                <div className="swimlane-scroll-wrap">
 
               {/* 严格按 V2.0 列数守恒的跨列矩阵主体 */}
               <div style={{ minWidth: Math.max(980, 112 + totalCols * 102) }}>
@@ -814,7 +1185,7 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                 </div>
 
                 {/* 6. 情绪泳道（1.0–5.0 平滑三次贝塞尔曲线 + 9 类矢量表情 + 上下交替避让短注） */}
-                <div style={{ display: 'grid', gridTemplateColumns: '144px 1fr', gap: 5, marginBottom: 6 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'var(--sl-left-w, 144px) 1fr', gap: 5, marginBottom: 6 }}>
                   <div className="swimlane-sticky-col" style={{ background: '#f6f2ea', borderRadius: 8, padding: 10, fontWeight: 700, fontSize: 13, color: '#4a5a6a', display: 'grid', placeItems: 'center', textAlign: 'center' }}>
                     情绪
                     <span style={{ fontSize: 11, fontWeight: 500 }}>（1–5分）</span>
@@ -895,7 +1266,7 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                 </div>
 
                 {/* 8. 交互事件（左侧纵向大单元格囊括 家人亲友 / 医护人员 / 其他人员 三子行） */}
-                <div style={{ display: 'grid', gridTemplateColumns: '42px 1fr', gap: 5, alignItems: 'stretch' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'var(--sl-grp-w, 42px) 1fr', gap: 5, alignItems: 'stretch' }}>
                   <div
                     className="swimlane-sticky-group"
                     style={{
@@ -977,6 +1348,8 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                     })}
                   </div>
                 </div>
+              </div>
+              </div>
               </div>
             </div>
           </>
