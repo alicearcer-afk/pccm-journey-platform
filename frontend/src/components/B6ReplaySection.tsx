@@ -25,7 +25,7 @@ interface B6ReplaySectionProps {
 }
 
 export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onStateUpdated }) => {
-  const [viewMode, setViewMode] = useState<'2d' | '3d'>('3d');
+  const [viewMode, setViewMode] = useState<'2d' | '3d'>('2d');
   const [dayIndex, setDayIndex] = useState(3);
   const [beatIndex, setBeatIndex] = useState(2);
   const [isAutoPlay, setIsAutoPlay] = useState(false);
@@ -279,25 +279,6 @@ export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onSta
             <div style={{ display: 'inline-flex', background: '#ffffff', padding: 3, borderRadius: 10, border: '1px solid #dfdbd5', gap: 3 }}>
               <button
                 type="button"
-                onClick={() => setViewMode('3d')}
-                style={{
-                  border: 'none',
-                  borderRadius: 7,
-                  padding: '7px 14px',
-                  fontSize: 13,
-                  fontWeight: 600,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  background: viewMode === '3d' ? '#1E876C' : 'transparent',
-                  color: viewMode === '3d' ? '#ffffff' : '#4a5a6a',
-                }}
-              >
-                <Box size={15} />
-                3D
-              </button>
-              <button
-                type="button"
                 onClick={() => setViewMode('2d')}
                 style={{
                   border: 'none',
@@ -314,6 +295,25 @@ export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onSta
               >
                 <Gamepad2 size={15} />
                 2D
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('3d')}
+                style={{
+                  border: 'none',
+                  borderRadius: 7,
+                  padding: '7px 14px',
+                  fontSize: 13,
+                  fontWeight: 600,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  background: viewMode === '3d' ? '#1E876C' : 'transparent',
+                  color: viewMode === '3d' ? '#ffffff' : '#4a5a6a',
+                }}
+              >
+                <Box size={15} />
+                3D
               </button>
             </div>
             {viewMode === '2d' && (
