@@ -16,6 +16,7 @@ from __future__ import annotations
 import base64
 import io
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -1178,5 +1179,15 @@ def render_patient_a3_png(
         dpi = (300, 300)
 
     buf = io.BytesIO()
-    rgb.save(buf, format="PNG", dpi=dpi)
-    return buf.getvalue(), len(nodes)
+    rgb.save(buf, format="PNG", dpi=dpi, optimize=bool(os.environ.get("VERCEL")))
+    raw = buf.getvalue()
+    # Vercel Serverless 单次响应体硬上限 4.5MB：若 300 DPI 原图超过 4.1MB，自动微调尺寸确保稳定导出
+    if os.environ.get("VERCEL") and len(raw) > 4_100_000:
+        for scale in (0.78, 0.65, 0.55):
+            nw, nh = int(rgb.width * scale), int(rgb.height * scale)
+            b2 = io.BytesIO()
+            rgb.resize((nw, nh), Image.Resampling.LANCZOS).save(b2, format="PNG", dpi=dpi, optimize=True)
+            raw = b2.getvalue()
+            if len(raw) <= 4_100_000:
+                break
+    return raw, len(nodes)

@@ -19,45 +19,50 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 BRAIN_DIR = Path("/Users/admin/.gemini/antigravity/brain/0a3edb08-8635-4d75-8a10-6513dca9ae9d")
 _BACKEND_DIR = Path(__file__).resolve().parent
+_A3_ASSETS = _BACKEND_DIR / "a3_assets"
 _PUBLIC_ASSETS = _BACKEND_DIR.parent / "frontend" / "public" / "assets"
 if not _PUBLIC_ASSETS.exists():
     _PUBLIC_ASSETS = _BACKEND_DIR.parent / "frontend" / "dist" / "assets"
-_A3_ASSETS = _BACKEND_DIR / "a3_assets"
 
 
-def _pick_asset(hd_name: str, fallback_rel: Path) -> Path:
+def _pick_asset(hd_name: str, bundled_rel: Path, public_rel: Path | None = None) -> Path:
     hd = BRAIN_DIR / hd_name
     if hd.exists():
         return hd
-    return fallback_rel
+    if bundled_rel.exists():
+        return bundled_rel
+    if public_rel is not None and public_rel.exists():
+        return public_rel
+    return bundled_rel
 
 
 HD_SCENES = {
-    "stairs":         _pick_asset("scene_stairs_hd_1797794038215.jpg", _PUBLIC_ASSETS / "scenes" / "stairs.png"),
-    "dining":         _pick_asset("scene_dining_hd_v3_1797794106916.jpg", _PUBLIC_ASSETS / "scenes" / "dining.png"),
-    "night":          _pick_asset("scene_night_dyspnea_hd_v3_1797697083525.jpg", _PUBLIC_ASSETS / "scenes" / "night.png"),
-    "ct":             _pick_asset("scene_ct_pft_hd_v2_1797794064012.jpg", _PUBLIC_ASSETS / "scenes" / "ct.png"),
-    "consult":        _pick_asset("scene_consult_hd_v2_1797794129974.jpg", _PUBLIC_ASSETS / "scenes" / "consult.png"),
-    "amb":            _pick_asset("scene_ambulance_hd_v2_1797794146140.jpg", _PUBLIC_ASSETS / "scenes" / "amb.png"),
-    "niv":            _pick_asset("scene_niv_care_hd_fix_1797794370709.jpg", _PUBLIC_ASSETS / "scenes" / "niv.png"),
-    "day3":           _pick_asset("scene_day3_consult_intubate_hd_1797830094499.jpg", _PUBLIC_ASSETS / "scenes" / "day3.png"),
-    "day4":           _pick_asset("scene_day4_whiteboard_hd_1797834175423.jpg", _PUBLIC_ASSETS / "scenes" / "day4.png"),
-    "icu":            _pick_asset("scene_icu_main_hd_v2_1797794057134.jpg", _PUBLIC_ASSETS / "icu_main.jpg"),
-    "grandson":       _pick_asset("scene_grandson_crayon_drawing_hd_v2_1797823378347.jpg", _PUBLIC_ASSETS / "grandson_kite_drawing.jpg"),
-    "day5":           _pick_asset("scene_day5_voice_improve_hd_1797831313129.jpg", _PUBLIC_ASSETS / "scenes" / "day5.png"),
-    "day6":           _pick_asset("scene_day6_breathing_opera_hd_1797831248149.jpg", _PUBLIC_ASSETS / "scenes" / "day6.png"),
-    "day7":           _pick_asset("scene_day7_ready_transfer_hd_1797830131321.jpg", _PUBLIC_ASSETS / "scenes" / "day7.png"),
-    "walker":         _pick_asset("scene_walker_rehab_hd_fix_1797794531721.jpg", _PUBLIC_ASSETS / "scenes" / "walker.png"),
-    "home":           _pick_asset("scene_home_oxygen_hd_1797794265166.jpg", _PUBLIC_ASSETS / "scenes" / "home.png"),
-    "call":           _pick_asset("scene_followup_call_hd_1797845005234.jpg", _PUBLIC_ASSETS / "scenes" / "call.png"),
-    "relapse":        _pick_asset("scene_relapse_wind_hd_1797794132479.jpg", _PUBLIC_ASSETS / "scenes" / "relapse.png"),
-    "pall":           _pick_asset("scene_palliative_warm_hd_fix_v3_1797794601886.jpg", _PUBLIC_ASSETS / "scenes" / "home.png"),
+    "stairs":         _pick_asset("scene_stairs_hd_1797794038215.jpg", _A3_ASSETS / "scenes" / "stairs.png", _PUBLIC_ASSETS / "scenes" / "stairs.png"),
+    "dining":         _pick_asset("scene_dining_hd_v3_1797794106916.jpg", _A3_ASSETS / "scenes" / "dining.png", _PUBLIC_ASSETS / "scenes" / "dining.png"),
+    "night":          _pick_asset("scene_night_dyspnea_hd_v3_1797697083525.jpg", _A3_ASSETS / "scenes" / "night.png", _PUBLIC_ASSETS / "scenes" / "night.png"),
+    "ct":             _pick_asset("scene_ct_pft_hd_v2_1797794064012.jpg", _A3_ASSETS / "scenes" / "ct.png", _PUBLIC_ASSETS / "scenes" / "ct.png"),
+    "consult":        _pick_asset("scene_consult_hd_v2_1797794129974.jpg", _A3_ASSETS / "scenes" / "consult.png", _PUBLIC_ASSETS / "scenes" / "consult.png"),
+    "amb":            _pick_asset("scene_ambulance_hd_v2_1797794146140.jpg", _A3_ASSETS / "scenes" / "amb.png", _PUBLIC_ASSETS / "scenes" / "amb.png"),
+    "niv":            _pick_asset("scene_niv_care_hd_fix_1797794370709.jpg", _A3_ASSETS / "scenes" / "niv.png", _PUBLIC_ASSETS / "scenes" / "niv.png"),
+    "day3":           _pick_asset("scene_day3_consult_intubate_hd_1797830094499.jpg", _A3_ASSETS / "scenes" / "day3.png", _PUBLIC_ASSETS / "scenes" / "day3.png"),
+    "day4":           _pick_asset("scene_day4_whiteboard_hd_1797834175423.jpg", _A3_ASSETS / "scenes" / "day4.png", _PUBLIC_ASSETS / "scenes" / "day4.png"),
+    "icu":            _pick_asset("scene_icu_main_hd_v2_1797794057134.jpg", _A3_ASSETS / "icu_main.jpg", _PUBLIC_ASSETS / "icu_main.jpg"),
+    "grandson":       _pick_asset("scene_grandson_crayon_drawing_hd_v2_1797823378347.jpg", _A3_ASSETS / "grandson_kite_drawing.jpg", _PUBLIC_ASSETS / "grandson_kite_drawing.jpg"),
+    "day5":           _pick_asset("scene_day5_voice_improve_hd_1797831313129.jpg", _A3_ASSETS / "scenes" / "day5.png", _PUBLIC_ASSETS / "scenes" / "day5.png"),
+    "day6":           _pick_asset("scene_day6_breathing_opera_hd_1797831248149.jpg", _A3_ASSETS / "scenes" / "day6.png", _PUBLIC_ASSETS / "scenes" / "day6.png"),
+    "day7":           _pick_asset("scene_day7_ready_transfer_hd_1797830131321.jpg", _A3_ASSETS / "scenes" / "day7.png", _PUBLIC_ASSETS / "scenes" / "day7.png"),
+    "walker":         _pick_asset("scene_walker_rehab_hd_fix_1797794531721.jpg", _A3_ASSETS / "scenes" / "walker.png", _PUBLIC_ASSETS / "scenes" / "walker.png"),
+    "home":           _pick_asset("scene_home_oxygen_hd_1797794265166.jpg", _A3_ASSETS / "scenes" / "home.png", _PUBLIC_ASSETS / "scenes" / "home.png"),
+    "call":           _pick_asset("scene_followup_call_hd_1797845005234.jpg", _A3_ASSETS / "scenes" / "call.png", _PUBLIC_ASSETS / "scenes" / "call.png"),
+    "relapse":        _pick_asset("scene_relapse_wind_hd_1797794132479.jpg", _A3_ASSETS / "scenes" / "relapse.png", _PUBLIC_ASSETS / "scenes" / "relapse.png"),
+    "pall":           _pick_asset("scene_palliative_warm_hd_fix_v3_1797794601886.jpg", _A3_ASSETS / "scenes" / "home.png", _PUBLIC_ASSETS / "scenes" / "home.png"),
     "stickers":       _pick_asset("family_mini_stickers_2x2_hd_1797835556775.jpg", _A3_ASSETS / "family_stickers_2x2.jpg"),
     "nurse_stickers": _pick_asset("nurse_encourage_stickers_3x3_hd_1797847322268.jpg", _A3_ASSETS / "nurse_stickers_3x3.jpg"),
 }
 
 OUT_PNG = _BACKEND_DIR / "out_a3_map.png"
 
+_BUNDLED_WQY = str(_A3_ASSETS / "fonts" / "wqy-microhei.ttc")
 _FONT_REGULAR_CANDIDATES = [
     ("/System/Library/Fonts/Hiragino Sans GB.ttc", 0),
     ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 2),
@@ -65,6 +70,7 @@ _FONT_REGULAR_CANDIDATES = [
     ("/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc", 0),
     ("/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc", 0),
     ("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", 0),
+    (_BUNDLED_WQY, 0),
 ]
 _FONT_BOLD_CANDIDATES = [
     ("/System/Library/Fonts/Hiragino Sans GB.ttc", 2),
@@ -74,6 +80,7 @@ _FONT_BOLD_CANDIDATES = [
     ("/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc", 0),
     ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 2),
     ("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", 0),
+    (_BUNDLED_WQY, 0),
 ]
 _HAND_FONT_CANDIDATES = [
     ("/System/Library/AssetsV2/com_apple_MobileAsset_Font8/00bfc46ccb002b730e29def5116e0a571fb617d8.asset/AssetData/Hannotate.ttc", 0),
