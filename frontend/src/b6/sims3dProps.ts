@@ -502,6 +502,39 @@ export function createSimsMedicalCabinet(
   shelfFront.position.set(0.026, 2.12, -0.02);
   g.add(shelfFront);
 
+  // 药柜实景 3D 凸出隔板 + 错落彩色药瓶与病历盒（打破纯平面贴图感，近看也有立体视差！）
+  [1.72, 2.08, 2.42].forEach((sy) => {
+    const ledge = new THREE.Mesh(new RoundedBoxGeometry(0.11, 0.024, 1.62, 2, 0.006), topWood);
+    ledge.position.set(0.055, sy, -0.02);
+    ledge.castShadow = true;
+    g.add(ledge);
+  });
+  const propBottles: { y: number; z: number; h: number; r: number; col: string }[] = [
+    { y: 1.73, z: -0.64, h: 0.13, r: 0.028, col: '#8AD0F0' },
+    { y: 1.73, z: -0.54, h: 0.1, r: 0.024, col: '#D28C4E' },
+    { y: 1.73, z: -0.45, h: 0.11, r: 0.026, col: '#F8FAFC' },
+    { y: 2.09, z: 0.34, h: 0.12, r: 0.028, col: '#7AC7B3' },
+    { y: 2.09, z: 0.44, h: 0.095, r: 0.024, col: '#F4CE74' },
+    { y: 2.43, z: -0.22, h: 0.11, r: 0.026, col: '#B5D6EC' },
+  ];
+  propBottles.forEach((b) => {
+    const mesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(b.r, b.r, b.h, 12),
+      new THREE.MeshStandardMaterial({ color: b.col, roughness: 0.28 })
+    );
+    mesh.position.set(0.062, b.y + b.h / 2, b.z);
+    g.add(mesh);
+  });
+  // 中层彩色立式医疗档案盒
+  ['#5D87B0', '#4A9C84', '#E2A679'].forEach((col, i) => {
+    const binder = new THREE.Mesh(
+      new RoundedBoxGeometry(0.095, 0.24, 0.068, 2, 0.008),
+      new THREE.MeshStandardMaterial({ color: col, roughness: 0.65 })
+    );
+    binder.position.set(0.055, 2.22, -0.62 + i * 0.085);
+    g.add(binder);
+  });
+
   // 药柜底边暖白 LED 工作灯带
   const ledStrip = new THREE.Mesh(
     new THREE.BoxGeometry(0.04, 0.02, 1.48),

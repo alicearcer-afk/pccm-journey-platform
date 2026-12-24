@@ -32,6 +32,13 @@ import {
   createSimsMedicalTrolley,
 } from './sims3dArchitecture';
 import {
+  createSimsBedsideRugAndSlippers,
+  createSimsMedicalHeadwall,
+  createSimsNurseCounterClutter,
+  createSimsOverbedTable,
+  createSimsSunShafts,
+} from './sims3dClutter';
+import {
   createSimsHospitalBed,
   createSimsIVStand,
   createSimsMedicalCabinet,
@@ -460,6 +467,10 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     const floorTileTex = loadSRGB('/assets/sims3d/tex_floor_medical_terrazzo.jpg');
     const healingArtTex = loadSRGB('/assets/sims3d/tex_ward_poster_healing.jpg');
     const privacyCurtainTex = loadSRGB('/assets/sims3d/tex_privacy_curtain.jpg');
+    const runnerRugTex = loadSRGB('/assets/sims3d/tex_bedside_runner.jpg');
+    const healingPosterTex = loadSRGB('/assets/sims3d/tex_poster_breathing_guide.jpg');
+    const bulletinBoardTex = loadSRGB('/assets/sims3d/tex_corridor_board.jpg');
+    const flutedOakTex = loadSRGB('/assets/sims3d/tex_credenza_fluted_oak.jpg');
     floorTileTex.wrapS = floorTileTex.wrapT = THREE.RepeatWrapping;
     floorTileTex.repeat.set(2.8, 2.4);
     duvetTex.wrapS = duvetTex.wrapT = THREE.RepeatWrapping;
@@ -593,6 +604,10 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
         healingArtTex,
         botanicalArtTex: botanicalTex,
         privacyCurtainTex,
+        healingPosterTex,
+        bulletinBoardTex,
+        flutedOakTex,
+        kiteTex,
         shadowTex,
       },
     });
@@ -669,22 +684,60 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
       color: isWard ? '#FFFDF8' : '#F4F8FC',
       roughness: 0.88,
       transparent: true,
-      opacity: 0.86,
+      opacity: 0.9,
       side: THREE.DoubleSide,
     });
+    const brassTie = new THREE.MeshStandardMaterial({ color: '#D2AE7D', metalness: 0.72, roughness: 0.3 });
+    // 双侧自然波浪褶皱亚麻窗帘 + 黄铜束带（告别生硬直筒圆柱！）
     [-1, 1].forEach((side) => {
-      for (let f = 0; f < 3; f++) {
-        const fold = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, winH + 0.45, 10, 1, true), curtainMat);
-        fold.position.set(side * (winW / 2 + 0.04 - f * 0.08), -0.04, 0.1 + (f % 2) * 0.025);
-        fold.castShadow = true;
-        winGroup.add(fold);
+      const drapeGeo = new THREE.PlaneGeometry(0.42, winH + 0.44, 18, 12);
+      const pos = drapeGeo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const px = pos.getX(i);
+        const py = pos.getY(i);
+        const u = (px + 0.21) / 0.42;
+        const v = (py + (winH + 0.44) / 2) / (winH + 0.44);
+        // 中下部微向窗外收束形成优雅束腰褶皱
+        const pinch = Math.exp(-Math.pow((v - 0.34) / 0.16, 2));
+        pos.setX(i, px * (1 - pinch * 0.24) + side * pinch * 0.05);
+        pos.setZ(i, Math.sin(u * Math.PI * 6) * 0.045 * (1 - pinch * 0.35));
       }
+      drapeGeo.computeVertexNormals();
+      const drape = new THREE.Mesh(drapeGeo, curtainMat);
+      drape.position.set(side * (winW / 2 - 0.06), -0.04, 0.12);
+      drape.castShadow = true;
+      winGroup.add(drape);
+
+      // 束带环
+      const tieRing = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.011, 8, 18), brassTie);
+      tieRing.rotation.x = Math.PI / 2;
+      tieRing.position.set(side * (winW / 2 + 0.01), -0.34, 0.12);
+      winGroup.add(tieRing);
     });
 
+    // 窗台错落三件微摆件（多肉盆栽 + 温润原木小鸟 + 迷你白瓷浇水壶）
     const sillPlant = createSimsPottedPlant('mini');
-    sillPlant.scale.setScalar(0.75);
-    sillPlant.position.set(-winW / 4, -winH / 2, 0.07);
-    winGroup.add(sillPlant);
+    sillPlant.scale.setScalar(0.76);
+    sillPlant.position.set(-winW / 4 - 0.08, -winH / 2, 0.08);
+    const sillBird = new THREE.Mesh(
+      new THREE.SphereGeometry(0.052, 12, 10),
+      new THREE.MeshStandardMaterial({ color: '#D8B78E', roughness: 0.5 })
+    );
+    sillBird.scale.set(1.35, 0.9, 0.85);
+    sillBird.position.set(0.18, -winH / 2 + 0.045, 0.09);
+    const sillCup = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.042, 0.048, 0.088, 14),
+      new THREE.MeshStandardMaterial({ color: '#E2EFE9', roughness: 0.28 })
+    );
+    sillCup.position.set(winW / 4 + 0.14, -winH / 2 + 0.045, 0.08);
+    winGroup.add(sillPlant, sillBird, sillCup);
+
+    // 日间柔和斜射体积晨光束（极具 Sims 4 阳光明媚治愈感！）
+    if (!isEvening) {
+      const shafts = createSimsSunShafts(tod === 'afternoon' ? '#FFE4B0' : '#FFF8E2');
+      shafts.position.set(-0.25, -winH / 2 - 0.35, 0.12);
+      winGroup.add(shafts);
+    }
 
     winGroup.position.set(isWard ? 2.15 : 2.12, 2.02, -roomD / 2 + 0.14);
     tagInteractive(winGroup, 'window');
@@ -753,31 +806,10 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     tagInteractive(monitorGroup, 'monitor');
     scene.add(monitorGroup);
 
-    const railGroup = new THREE.Group();
-    const railBar = new THREE.Mesh(
-      new RoundedBoxGeometry(2.1, 0.22, 0.11, 3, 0.025),
-      new THREE.MeshStandardMaterial({ color: '#9BA8BC', roughness: 0.42, metalness: 0.15 })
-    );
-    const lightBar = new THREE.Mesh(
-      new RoundedBoxGeometry(1.42, 0.09, 0.14, 3, 0.025),
-      new THREE.MeshStandardMaterial({
-        color: '#FFFDF5',
-        emissive: '#FFE8AD',
-        emissiveIntensity: isEvening ? 1.5 : 0.62,
-      })
-    );
-    lightBar.position.set(0.12, 0.16, 0.04);
-    railGroup.add(railBar, lightBar);
-    ['#22C55E', '#F59E0B', '#38BDF8'].forEach((col, i) => {
-      const outlet = new THREE.Mesh(
-        new RoundedBoxGeometry(0.085, 0.085, 0.035, 2, 0.01),
-        new THREE.MeshStandardMaterial({ color: col, roughness: 0.4 })
-      );
-      outlet.position.set(-0.76 + i * 0.16, 0, 0.06);
-      railGroup.add(outlet);
-    });
-    railGroup.position.set(0.55, 1.88, -roomD / 2 + 0.18);
-    scene.add(railGroup);
+    // 高精度三甲医院床头设备带（双色橡木+氧气流量计湿化瓶+壁挂血压计+呼叫器+上下间接灯带）
+    const headwall = createSimsMedicalHeadwall(isEvening);
+    headwall.position.set(0.55, 1.88, -roomD / 2 + 0.18);
+    scene.add(headwall);
 
     const clockTex = createClockTexture(activeBeat.time);
     const clockMesh = new THREE.Mesh(
@@ -793,11 +825,13 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     scene.add(clockMesh);
 
     const medCab = createSimsMedicalCabinet(medShelfTex, shadowTex);
+    // 护理台嵌入式不锈钢洗手盆、感应龙头、护理笔记本电脑、听诊器与蓝白防滑地垫
+    medCab.add(createSimsNurseCounterClutter(shadowTex));
     medCab.position.set(-roomW / 2 + 0.48, 0, -1.05);
     scene.add(medCab);
 
     const cabOrchid = createSimsPottedPlant('orchid');
-    cabOrchid.position.set(-roomW / 2 + 0.52, 0.88, -0.32);
+    cabOrchid.position.set(-roomW / 2 + 0.56, 0.88, -0.18);
     scene.add(cabOrchid);
 
     if (dayScript.day >= 6) {
@@ -862,6 +896,22 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     trolley.position.set(-2.38, 0, 0.42);
     trolley.rotation.y = 0.28;
     scene.add(trolley);
+
+    // 编织床边防滑垫 + 成对软绒住院拖鞋（极具模拟人生生活叙事感！）
+    const bedsideRug = createSimsBedsideRugAndSlippers(runnerRugTex, shadowTex);
+    bedsideRug.position.set(1.82, isWard ? 0.015 : 0.0, -0.62);
+    scene.add(bedsideRug);
+
+    // 精致床旁 C 型移动护理餐桌（玻璃水壶、吸管杯、果盘苹果蜜橘、老花镜、翻开的宣教手册）
+    const overbedTable = createSimsOverbedTable(shadowTex);
+    if (isWard) {
+      overbedTable.position.set(2.48, 0, -0.88);
+      overbedTable.rotation.y = 0.35;
+    } else {
+      overbedTable.position.set(1.72, 0, 0.42);
+      overbedTable.rotation.y = -0.22;
+    }
+    scene.add(overbedTable);
 
     if (dayScript.day <= 6) {
       const ivStand = createSimsIVStand(shadowTex);

@@ -1,6 +1,13 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { addContactShadow, createSimsPottedPlant } from './sims3dProps';
+import {
+  createSimsCeilingExamLamp,
+  createSimsCorridorDecor,
+  createSimsTrailingIvyShelf,
+  createSimsWallCoatRack,
+  createSimsWardCredenza,
+} from './sims3dClutter';
 
 /**
  * Sims 4 Alpha CC 级别高精度病房建筑结构、精装细节与生活化陈设系统
@@ -19,6 +26,10 @@ export interface Sims3DArchitectureTextures {
   healingArtTex: THREE.Texture;
   botanicalArtTex: THREE.Texture;
   privacyCurtainTex: THREE.Texture;
+  healingPosterTex: THREE.Texture;
+  bulletinBoardTex: THREE.Texture;
+  flutedOakTex: THREE.Texture;
+  kiteTex: THREE.Texture;
   shadowTex: THREE.Texture;
 }
 
@@ -543,13 +554,30 @@ export function buildSims3DArchitecture(opts: {
     fpEnclosureGroup.add(ring, bulb);
   });
 
-  // 吊顶中央新风百叶出风口
+  // 吊顶中央新风百叶出风口 + 烟雾报警器 + 消防喷淋头（极致真实医院天花细节）
   const ventFrame = new THREE.Mesh(
     new RoundedBoxGeometry(0.54, 0.03, 0.54, 2, 0.008),
     new THREE.MeshStandardMaterial({ color: '#F1F5F9', roughness: 0.4 })
   );
   ventFrame.position.set(-1.35, wallH - 0.025, 0.15);
-  fpEnclosureGroup.add(ventFrame);
+  const smokeDetector = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.068, 0.075, 0.036, 18),
+    new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.35 })
+  );
+  smokeDetector.position.set(1.25, wallH - 0.03, 0.85);
+  const smokeLed = new THREE.Mesh(
+    new THREE.SphereGeometry(0.008, 8, 8),
+    new THREE.MeshBasicMaterial({ color: '#22C55E' })
+  );
+  smokeLed.position.set(1.25, wallH - 0.052, 0.85);
+  fpEnclosureGroup.add(ventFrame, smokeDetector, smokeLed);
+
+  // ICU 悬挂式多关节现代无影检查灯臂（高位收折于床左前上方，参考 Sims 4 图 a6355d82）
+  if (!isWard) {
+    const examLamp = createSimsCeilingExamLamp(isEvening);
+    examLamp.position.set(-0.92, wallH - 0.02, -0.98);
+    fpEnclosureGroup.add(examLamp);
+  }
 
   // === 3. 弧形不锈钢天花板轨道 + 褶皱条纹医用隔断拉帘（仅 ICU 显示，收拢于床左后侧，绝不遮挡监护仪与阳光窗） ===
   if (!isWard) {
@@ -683,14 +711,14 @@ export function buildSims3DArchitecture(opts: {
   doorGroup.position.set(1.85, 0, roomD / 2 - 0.1);
   fpEnclosureGroup.add(doorGroup);
 
-  // 现代发光亚克力病房门牌（安装于门框左侧实墙、暖光壁灯下方，完整露出浅木门扇与长条磨砂探视窗）
+  // 现代发光亚克力病房门牌（安装于门框左侧实墙、暖光壁灯下方）+ 挂壁原木衣帽钩（挂帆布托特包与针织围巾）
   const wallPlaqueGroup = new THREE.Group();
   const plaqueBack = new THREE.Mesh(
-    new RoundedBoxGeometry(0.46, 0.195, 0.022, 3, 0.008),
+    new RoundedBoxGeometry(0.42, 0.185, 0.022, 3, 0.008),
     new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.25 })
   );
   const plaqueFace = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.43, 0.172),
+    new THREE.PlaneGeometry(0.39, 0.162),
     new THREE.MeshStandardMaterial({
       map: createRoomPlaqueTexture(
         isWard ? '普通 12 床' : '监 8 床',
@@ -702,10 +730,14 @@ export function buildSims3DArchitecture(opts: {
   plaqueFace.rotation.y = Math.PI;
   plaqueFace.position.z = -0.013;
   wallPlaqueGroup.add(plaqueBack, plaqueFace);
-  wallPlaqueGroup.position.set(1.06, 1.56, roomD / 2 - 0.132);
+  wallPlaqueGroup.position.set(0.98, 1.62, roomD / 2 - 0.132);
   fpEnclosureGroup.add(wallPlaqueGroup);
 
-  // 4B. 门右侧墙面：自动感应手消机 + 蓝白医用手套盒架 + 地面脚踏不锈钢医疗垃圾桶
+  const coatRack = createSimsWallCoatRack();
+  coatRack.position.set(0.98, 1.15, roomD / 2 - 0.132);
+  fpEnclosureGroup.add(coatRack);
+
+  // 4B. 门右侧墙面（屏幕左方）：自动感应手消机 + 手套盒 + 疗愈卫生宣教画框 + 脚踏垃圾桶
   const hygieneStation = new THREE.Group();
   const dispBody = new THREE.Mesh(
     new RoundedBoxGeometry(0.16, 0.27, 0.11, 4, 0.025),
@@ -737,6 +769,16 @@ export function buildSims3DArchitecture(opts: {
   );
   gloveBox.position.set(0, 1.84, -0.062);
 
+  // 手套盒上方实木框疗愈呼吸主题挂画（填补门侧高墙留白！）
+  const posterFrame = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.6, 0.032, 2, 0.008), warmOak);
+  posterFrame.position.set(0, 2.42, -0.022);
+  const posterArt = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.4, 0.54),
+    new THREE.MeshStandardMaterial({ map: textures.healingPosterTex, roughness: 0.62 })
+  );
+  posterArt.rotation.y = Math.PI;
+  posterArt.position.set(0, 2.42, -0.04);
+
   // 地面拉丝不锈钢脚踏垃圾桶
   const trashBin = new THREE.Group();
   addContactShadow(trashBin, textures.shadowTex, 0.44, 0.44, 0, 0, 0.55);
@@ -756,11 +798,11 @@ export function buildSims3DArchitecture(opts: {
   trashBin.add(binBody, binLid, pedal);
   trashBin.position.set(0, 0, -0.26);
 
-  hygieneStation.add(dispBody, dispAccent, dispWindow, dripTray, gloveRack, gloveBox, trashBin);
+  hygieneStation.add(dispBody, dispAccent, dispWindow, dripTray, gloveRack, gloveBox, posterFrame, posterArt, trashBin);
   hygieneStation.position.set(2.8, 0, roomD / 2 - 0.12);
   fpEnclosureGroup.add(hygieneStation);
 
-  // 4C. 门左侧墙面：壁挂护眼暖光壁灯 + 壁挂病房科普互动屏（床尾正对！）+ 顶部分体空调
+  // 4C. 门左侧墙面：壁挂护眼暖光壁灯 + 壁挂病房科普互动屏 + 竖纹橡木护理边柜 + 顶部分体空调
   const sconceLampMat = new THREE.MeshStandardMaterial({
     color: '#FFFDF7',
     emissive: '#FFE4A8',
@@ -768,51 +810,61 @@ export function buildSims3DArchitecture(opts: {
     roughness: 0.35,
   });
 
-  // 现代暖光壁灯（门左上方）
+  // 现代暖光壁灯（门牌正上方）
   const sconce = new THREE.Group();
   const sconceBase = new THREE.Mesh(new RoundedBoxGeometry(0.09, 0.18, 0.03, 2, 0.01), satinBrass);
   const sconceShade = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 0.24, 16), sconceLampMat);
   sconceShade.position.set(0, 0.04, -0.07);
   sconce.add(sconceBase, sconceShade);
-  sconce.position.set(1.06, 2.02, roomD / 2 - 0.13);
+  sconce.position.set(0.98, 2.15, roomD / 2 - 0.13);
   fpEnclosureGroup.add(sconce);
 
-  // 壁挂现代超薄病房舒缓呼吸引导屏（位于 x = 0.35，躺床上抬头正面即可看见！）
+  // 壁挂现代超薄病房舒缓呼吸引导屏（x = 0.18，躺床上正对）
   const tvGroup = new THREE.Group();
   const tvBezel = new THREE.Mesh(
-    new RoundedBoxGeometry(1.18, 0.68, 0.045, 3, 0.016),
+    new RoundedBoxGeometry(1.06, 0.62, 0.045, 3, 0.016),
     new THREE.MeshStandardMaterial({ color: '#273446', roughness: 0.35, metalness: 0.3 })
   );
   tvBezel.castShadow = true;
+  const tvScreenTex = createWardTvScreenTexture(isWard);
   const tvScreen = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.1, 0.61),
+    new THREE.PlaneGeometry(0.98, 0.55),
     new THREE.MeshStandardMaterial({
-      map: createWardTvScreenTexture(isWard),
+      map: tvScreenTex,
       emissive: '#FFFFFF',
-      emissiveMap: createWardTvScreenTexture(isWard),
+      emissiveMap: tvScreenTex,
       emissiveIntensity: isEvening ? 0.55 : 0.32,
       roughness: 0.22,
     })
   );
   tvScreen.rotation.y = Math.PI;
   tvScreen.position.z = -0.025;
-  // 屏幕下方悬浮橡木置物隔板 + 小绿植 + 温湿度计
-  const tvShelf = new THREE.Mesh(new RoundedBoxGeometry(1.14, 0.042, 0.22, 3, 0.014), warmOak);
-  tvShelf.position.set(0, -0.5, -0.11);
+  // 屏幕下方悬浮橡木置物隔板 + 迷你绿植 + 温湿度计（留足间距绝不遮挡电视屏幕）
+  const tvShelf = new THREE.Mesh(new RoundedBoxGeometry(1.02, 0.036, 0.18, 3, 0.014), warmOak);
+  tvShelf.position.set(0, -0.52, -0.1);
   tvShelf.castShadow = true;
   const shelfPlant = createSimsPottedPlant('mini');
-  shelfPlant.scale.setScalar(0.68);
-  shelfPlant.position.set(-0.36, -0.48, -0.11);
+  shelfPlant.scale.setScalar(0.46);
+  shelfPlant.position.set(-0.34, -0.5, -0.1);
   const clockSmall = new THREE.Mesh(
-    new RoundedBoxGeometry(0.14, 0.09, 0.045, 2, 0.01),
+    new RoundedBoxGeometry(0.14, 0.085, 0.045, 2, 0.01),
     new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.35 })
   );
-  clockSmall.position.set(0.32, -0.435, -0.11);
+  clockSmall.position.set(0.3, -0.455, -0.1);
   tvGroup.add(tvBezel, tvScreen, tvShelf, shelfPlant, clockSmall);
-  tvGroup.position.set(0.28, 2.02, roomD / 2 - 0.14);
+  tvGroup.position.set(0.18, 2.04, roomD / 2 - 0.14);
   fpEnclosureGroup.add(tvGroup);
 
-  // 壁挂分体静音空调（高悬于前墙左上方，还原 Sims 4 图 64e173dd 的真实生活感）
+  // 电视下方北欧长虹竖纹橡木低矮护理边柜（郁金香花瓶 + 桌面相框 + 暖光微雾加湿器 + 精装书 + 编织筐！）
+  const credenza = createSimsWardCredenza({
+    flutedOakTex: textures.flutedOakTex,
+    kiteTex: textures.kiteTex,
+    shadowTex: textures.shadowTex,
+  });
+  credenza.position.set(0.18, 0, roomD / 2 - 0.34);
+  fpEnclosureGroup.add(credenza);
+
+  // 壁挂分体静音空调（高悬于前墙右上方）
   const acGroup = new THREE.Group();
   const acBody = new THREE.Mesh(
     new RoundedBoxGeometry(1.06, 0.3, 0.24, 4, 0.045),
@@ -832,91 +884,95 @@ export function buildSims3DArchitecture(opts: {
   acLed.rotation.y = Math.PI;
   acLed.position.set(-0.32, 0.01, -0.122);
   acGroup.add(acBody, acVane, acLed);
-  acGroup.position.set(-1.35, 3.04, roomD / 2 - 0.24);
+  acGroup.position.set(-1.68, 3.02, roomD / 2 - 0.24);
   fpEnclosureGroup.add(acGroup);
 
-  // 4D. 前墙左侧温馨陪护软装区：双人布艺陪护沙发 + 抱枕 + 针织搭毯 + 圆橡木边几 + 温暖亚麻落地灯 + 铁丝照片墙
+  // 4D. 前墙右侧温馨陪护软装区：双人布艺陪护沙发 + 三只抱枕 + 针织搭毯 + 圆橡木边几 + 温暖落地灯 + 铁丝照片墙 + 垂蔓常春藤搁板
   const sofaGroup = new THREE.Group();
-  addContactShadow(sofaGroup, textures.shadowTex, 2.05, 0.96, 0, 0, 0.62);
+  addContactShadow(sofaGroup, textures.shadowTex, 1.92, 0.94, 0, 0, 0.62);
 
   const sofaFabric = new THREE.MeshStandardMaterial({
     color: isWard ? '#DFE9E4' : '#DCE6EF',
     roughness: 0.88,
   });
-  const sofaFrame = new THREE.Mesh(new RoundedBoxGeometry(1.78, 0.14, 0.78, 3, 0.03), warmOak);
+  const sofaFrame = new THREE.Mesh(new RoundedBoxGeometry(1.66, 0.14, 0.76, 3, 0.03), warmOak);
   sofaFrame.position.y = 0.19;
   sofaFrame.castShadow = true;
 
-  // 四只圆锥实木沙发脚
   [
-    [-0.78, -0.3],
-    [0.78, -0.3],
-    [-0.78, 0.3],
-    [0.78, 0.3],
+    [-0.72, -0.29],
+    [0.72, -0.29],
+    [-0.72, 0.29],
+    [0.72, 0.29],
   ].forEach(([lx, lz]) => {
     const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.017, 0.16, 10), warmOak);
     leg.position.set(lx, 0.08, lz);
     sofaGroup.add(leg);
   });
 
-  // 双块饱满圆角坐垫
-  [-0.41, 0.41].forEach((cx) => {
-    const seat = new THREE.Mesh(new RoundedBoxGeometry(0.79, 0.18, 0.72, 5, 0.06), sofaFabric);
+  [-0.38, 0.38].forEach((cx) => {
+    const seat = new THREE.Mesh(new RoundedBoxGeometry(0.74, 0.18, 0.7, 5, 0.06), sofaFabric);
     seat.position.set(cx, 0.35, -0.02);
     seat.castShadow = true;
     seat.receiveShadow = true;
-    const back = new THREE.Mesh(new RoundedBoxGeometry(0.79, 0.48, 0.2, 5, 0.065), sofaFabric);
-    back.position.set(cx, 0.66, 0.27);
+    const back = new THREE.Mesh(new RoundedBoxGeometry(0.74, 0.48, 0.2, 5, 0.065), sofaFabric);
+    back.position.set(cx, 0.66, 0.26);
     back.rotation.x = -0.1;
     back.castShadow = true;
     sofaGroup.add(seat, back);
   });
 
-  // 两侧圆润扶手
-  [-0.84, 0.84].forEach((ax) => {
-    const arm = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.42, 0.76, 4, 0.05), sofaFabric);
+  [-0.78, 0.78].forEach((ax) => {
+    const arm = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.42, 0.74, 4, 0.05), sofaFabric);
     arm.position.set(ax, 0.44, 0);
     arm.castShadow = true;
     sofaGroup.add(arm);
   });
 
-  // 两只暖色抱枕（陶土橙 & 鼠尾草绿，Sims 4 生活感点睛！）
   const pillow1 = new THREE.Mesh(
-    new RoundedBoxGeometry(0.36, 0.34, 0.13, 5, 0.055),
+    new RoundedBoxGeometry(0.35, 0.33, 0.13, 5, 0.055),
     new THREE.MeshStandardMaterial({ color: '#E3A482', roughness: 0.86 })
   );
-  pillow1.position.set(-0.56, 0.57, 0.12);
+  pillow1.position.set(-0.52, 0.57, 0.11);
   pillow1.rotation.set(-0.18, 0.32, 0.12);
   pillow1.castShadow = true;
 
   const pillow2 = new THREE.Mesh(
-    new RoundedBoxGeometry(0.34, 0.32, 0.12, 5, 0.055),
+    new RoundedBoxGeometry(0.33, 0.31, 0.12, 5, 0.055),
     new THREE.MeshStandardMaterial({ color: '#9FC2B3', roughness: 0.86 })
   );
-  pillow2.position.set(0.55, 0.56, 0.13);
+  pillow2.position.set(0.51, 0.56, 0.12);
   pillow2.rotation.set(-0.16, -0.28, -0.1);
   pillow2.castShadow = true;
 
-  // 搭在沙发扶手与坐垫上的 Nano Banana 3 针织毛毯
+  // 柔软奶油云朵抱枕（点缀沙发中央）
+  const cloudPillow = new THREE.Mesh(
+    new RoundedBoxGeometry(0.32, 0.22, 0.11, 5, 0.075),
+    new THREE.MeshStandardMaterial({ color: '#FFFBF2', roughness: 0.92 })
+  );
+  cloudPillow.position.set(0.02, 0.52, 0.09);
+  cloudPillow.rotation.set(-0.12, 0.06, -0.04);
+  cloudPillow.castShadow = true;
+
   const throwMat = new THREE.MeshStandardMaterial({
     map: textures.knitThrowTex,
     bumpMap: textures.knitThrowTex,
     bumpScale: 0.018,
     roughness: 0.92,
   });
-  const sofaThrowTop = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.04, 0.56, 4, 0.018), throwMat);
-  sofaThrowTop.position.set(0.76, 0.66, -0.02);
+  const sofaThrowTop = new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.04, 0.54, 4, 0.018), throwMat);
+  sofaThrowTop.position.set(0.7, 0.66, -0.02);
   sofaThrowTop.rotation.z = -0.18;
-  const sofaThrowDrop = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.38, 0.54, 4, 0.02), throwMat);
-  sofaThrowDrop.position.set(0.92, 0.48, -0.02);
+  const sofaThrowDrop = new THREE.Mesh(new RoundedBoxGeometry(0.055, 0.38, 0.52, 4, 0.02), throwMat);
+  sofaThrowDrop.position.set(0.86, 0.48, -0.02);
 
-  sofaGroup.add(sofaFrame, pillow1, pillow2, sofaThrowTop, sofaThrowDrop);
-  sofaGroup.position.set(-1.18, 0, roomD / 2 - 0.56);
+  sofaGroup.add(sofaFrame, pillow1, pillow2, cloudPillow, sofaThrowTop, sofaThrowDrop);
+  sofaGroup.position.set(-1.72, 0, roomD / 2 - 0.56);
   fpEnclosureGroup.add(sofaGroup);
 
-  // 沙发上方温馨铁丝照片网格（参考 Sims 4 图 6f48ce4f）
+  // 沙发上方温馨铁丝照片网格 + 垂吊常春藤橡木壁挂搁板
   const photoGrid = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.18, 0.88),
+    new THREE.PlaneGeometry(1.12, 0.84),
     new THREE.MeshStandardMaterial({
       map: createWirePhotoGridTexture(),
       transparent: true,
@@ -924,49 +980,50 @@ export function buildSims3DArchitecture(opts: {
     })
   );
   photoGrid.rotation.y = Math.PI;
-  photoGrid.position.set(-1.18, 1.98, roomD / 2 - 0.14);
+  photoGrid.position.set(-1.42, 1.98, roomD / 2 - 0.14);
   fpEnclosureGroup.add(photoGrid);
 
-  // 沙发右侧北欧原木圆茶几 + 白瓷茶杯 + 原木纸巾盒 + 杂志
+  const ivyShelf = createSimsTrailingIvyShelf();
+  ivyShelf.position.set(-2.38, 2.12, roomD / 2 - 0.22);
+  fpEnclosureGroup.add(ivyShelf);
+
+  // 沙发旁北欧原木圆茶几 + 白瓷茶杯 + 原木纸巾盒 + 暖光玻璃小香薰
   const sideTable = new THREE.Group();
-  addContactShadow(sideTable, textures.shadowTex, 0.62, 0.62, 0, 0, 0.48);
-  const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.25, 0.036, 26), warmOak);
+  addContactShadow(sideTable, textures.shadowTex, 0.58, 0.58, 0, 0, 0.48);
+  const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.23, 0.036, 26), warmOak);
   tableTop.position.y = 0.5;
   tableTop.castShadow = true;
   tableTop.receiveShadow = true;
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI * 2 + 0.4;
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.013, 0.5, 10), warmOak);
-    leg.position.set(Math.cos(a) * 0.15, 0.25, Math.sin(a) * 0.15);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.012, 0.5, 10), warmOak);
+    leg.position.set(Math.cos(a) * 0.14, 0.25, Math.sin(a) * 0.14);
     leg.rotation.z = Math.cos(a) * 0.12;
     leg.rotation.x = -Math.sin(a) * 0.12;
     sideTable.add(leg);
   }
   const tissueBox = new THREE.Mesh(
-    new RoundedBoxGeometry(0.18, 0.095, 0.11, 3, 0.014),
+    new RoundedBoxGeometry(0.17, 0.09, 0.1, 3, 0.014),
     new THREE.MeshStandardMaterial({ color: '#FAF8F3', roughness: 0.48 })
   );
-  tissueBox.position.set(-0.04, 0.565, 0.05);
+  tissueBox.position.set(-0.04, 0.562, 0.045);
   tissueBox.rotation.y = 0.25;
-  const tissueTop = new THREE.Mesh(
-    new RoundedBoxGeometry(0.182, 0.018, 0.112, 2, 0.005),
-    warmOak
-  );
-  tissueTop.position.set(-0.04, 0.614, 0.05);
+  const tissueTop = new THREE.Mesh(new RoundedBoxGeometry(0.172, 0.016, 0.102, 2, 0.005), warmOak);
+  tissueTop.position.set(-0.04, 0.61, 0.045);
   tissueTop.rotation.y = 0.25;
   const mug = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.036, 0.032, 0.082, 16),
+    new THREE.CylinderGeometry(0.035, 0.031, 0.08, 16),
     new THREE.MeshStandardMaterial({ color: '#FFFDF8', roughness: 0.22 })
   );
-  mug.position.set(0.1, 0.56, -0.06);
+  mug.position.set(0.095, 0.558, -0.055);
   sideTable.add(tableTop, tissueBox, tissueTop, mug);
-  sideTable.position.set(0.06, 0, roomD / 2 - 0.52);
+  sideTable.position.set(-0.56, 0, roomD / 2 - 0.5);
   fpEnclosureGroup.add(sideTable);
 
-  // 沙发左侧温暖亚麻罩落地灯（柔化整体冷灰医疗氛围，增加高档 Sims 4 暖光源）
+  // 沙发旁角落温暖亚麻罩落地灯
   const floorLamp = new THREE.Group();
   addContactShadow(floorLamp, textures.shadowTex, 0.52, 0.52, 0, 0, 0.46);
-  const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.03, 22), satinBrass);
+  const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.16, 0.03, 22), satinBrass);
   lampBase.position.y = 0.015;
   const lampPole = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.016, 1.48, 12), satinBrass);
   lampPole.position.y = 0.75;
@@ -982,11 +1039,11 @@ export function buildSims3DArchitecture(opts: {
   );
   lampShade.position.y = 1.54;
   floorLamp.add(lampBase, lampPole, lampShade);
-  floorLamp.position.set(-2.26, 0, roomD / 2 - 0.48);
+  floorLamp.position.set(-2.82, 0, roomD / 2 - 0.48);
   fpEnclosureGroup.add(floorLamp);
 
-  const floorLampLight = new THREE.PointLight('#FFE2AE', isEvening ? 1.55 : 0.72, 6.4, 1.5);
-  floorLampLight.position.set(-2.2, 1.55, roomD / 2 - 0.55);
+  const floorLampLight = new THREE.PointLight('#FFE2AE', isEvening ? 1.55 : 0.76, 6.6, 1.5);
+  floorLampLight.position.set(-2.76, 1.55, roomD / 2 - 0.56);
   fpEnclosureGroup.add(floorLampLight);
 
   // === 5. 最右侧封闭外墙 + ICU 阳光走廊精装（隔玻璃望出去层次丰富、温暖逼真！） ===
@@ -1054,8 +1111,27 @@ export function buildSims3DArchitecture(opts: {
       fg.position.set(roomW / 2 + corridorW - 0.15, 1.94, zPos);
       fpEnclosureGroup.add(fg);
     };
-    addCorridorFrame(textures.healingArtTex, -1.05);
-    addCorridorFrame(textures.botanicalArtTex, 0.95);
+    addCorridorFrame(textures.healingArtTex, -1.35);
+    addCorridorFrame(textures.botanicalArtTex, 1.18);
+
+    // 走廊中部人文关怀亚麻照片布告栏 + 双黄铜暖光壁灯 + 兰花高脚花架（隔玻璃尽收眼底！）
+    const corrDecor = createSimsCorridorDecor({
+      bulletinBoardTex: textures.bulletinBoardTex,
+      healingPosterTex: textures.healingPosterTex,
+      shadowTex: textures.shadowTex,
+      isEvening,
+    });
+    corrDecor.position.set(roomW / 2 + corridorW - 0.15, 0, 0);
+    fpEnclosureGroup.add(corrDecor);
+
+    // 走廊地面柔和浅蓝灰引导饰带（提升现代医院建筑质感）
+    const corrLane = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.16, roomD - 0.4),
+      new THREE.MeshStandardMaterial({ color: '#CFE0EB', roughness: 0.5 })
+    );
+    corrLane.rotation.x = -Math.PI / 2;
+    corrLane.position.set(roomW / 2 + corridorW / 2, 0.005, 0);
+    fpEnclosureGroup.add(corrLane);
 
     // 走廊尽头悬吊发光科室导视牌（严禁使用中圆点）
     const hangSign = new THREE.Group();
@@ -1169,11 +1245,20 @@ export function buildSims3DArchitecture(opts: {
     oakSill.receiveShadow = true;
     glassWallGroup.add(oakSill);
 
-    // 橡木窗台前端点缀一盆迷你多肉与暖心祝福立牌
+    // 橡木窗台精致生活点缀：迷你多肉 + 免洗手消泵瓶 + 暖木小摆件
     const sillSucculent = createSimsPottedPlant('mini');
     sillSucculent.scale.setScalar(0.55);
     sillSucculent.position.set(0, lowWallH + 0.05, 1.72);
     glassWallGroup.add(sillSucculent);
+
+    const sillGel = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.032, 0.036, 0.12, 14),
+      new THREE.MeshStandardMaterial({ color: '#CBEBF7', roughness: 0.22 })
+    );
+    sillGel.position.set(0, lowWallH + 0.11, -1.78);
+    const sillPump = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.036, 8), trimWhite);
+    sillPump.position.set(0, lowWallH + 0.185, -1.78);
+    glassWallGroup.add(sillGel, sillPump);
 
     // 晶莹钢化探视玻璃（仅在 2.28m 高处设细磨砂防撞装饰条，绝不挡大人与小宝面部）
     const glassMat = new THREE.MeshPhysicalMaterial({
