@@ -88,7 +88,7 @@ DB_PATH = Path(os.environ.get("PCCM_DB_PATH", str(Path(__file__).parent / "pccm_
 app = FastAPI(title="PCCM Patient Journey Co-Creation API", version="2.1.0")
 _CORS_ORIGIN_REGEX = os.environ.get(
     "ALLOWED_ORIGIN_REGEX",
-    r"^https?://(localhost|127\.0\.0\.1|.*\.fly\.dev|.*\.onrender\.com)(:\d+)?$",
+    r"^https?://(localhost|127\.0\.0\.1|.*\.fly\.dev|.*\.onrender\.com|.*\.hf\.space|.*\.modelscope\.cn)(:\d+)?$",
 )
 app.add_middleware(
     CORSMiddleware,

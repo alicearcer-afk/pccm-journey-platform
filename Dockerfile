@@ -15,7 +15,7 @@ FROM python:3.11-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=10000 \
+    PORT=7860 \
     PCCM_DB_PATH=/tmp/pccm_journey.db \
     FRONTEND_DIST_DIR=/app/frontend/dist \
     COOKIE_SECURE=1 \
@@ -36,9 +36,9 @@ COPY backend/RULES_MANUAL_V2.md backend/SWIMLANE_RULES_V2.md /app/backend/
 COPY backend/a3_assets /app/backend/a3_assets
 COPY --from=frontend-builder /app/frontend/dist /app/frontend/dist
 
-RUN mkdir -p /data /tmp
+RUN mkdir -p /data /tmp && chmod 777 /data /tmp
 
 WORKDIR /app/backend
-EXPOSE 10000
+EXPOSE 7860
 
-CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-10000} --proxy-headers --forwarded-allow-ips=*"]
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-7860} --proxy-headers --forwarded-allow-ips=*"]
