@@ -388,9 +388,11 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
       100
     );
 
+    const isCoarsePointer = Boolean(window.matchMedia?.('(pointer: coarse)').matches);
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.5 : 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.domElement.style.touchAction = 'none';
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1374,27 +1376,40 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
       return raycaster.intersectObjects(scene.children, true);
     };
 
+    let activePointerId: number | null = null;
+
     const onPointerDown = (ev: PointerEvent) => {
+      if (activePointerId !== null && activePointerId !== ev.pointerId) return;
+      activePointerId = ev.pointerId;
       pointerDownXY = { x: ev.clientX, y: ev.clientY };
       lastDragXY = { x: ev.clientX, y: ev.clientY };
       if (perspectiveRef.current === 'fp') {
         isDraggingLook = true;
         renderer.domElement.style.cursor = 'grabbing';
+        try {
+          renderer.domElement.setPointerCapture(ev.pointerId);
+        } catch {
+          // 忽略部分 WebView 不支持 pointer capture 的情况
+        }
       }
     };
 
     const onPointerMove = (ev: PointerEvent) => {
       if (isDraggingLook && perspectiveRef.current === 'fp') {
+        if (activePointerId !== null && ev.pointerId !== activePointerId) return;
         const dx = ev.clientX - lastDragXY.x;
         const dy = ev.clientY - lastDragXY.y;
         lastDragXY = { x: ev.clientX, y: ev.clientY };
         // 自然环顾：往左拖向右转头（像用手指拨动 360° 全景），丝滑不眩晕
-        fpYaw += dx * 0.0046;
+        const lookScale = ev.pointerType === 'touch' ? 0.0056 : 0.0046;
+        fpYaw += dx * lookScale;
         fpPitch = THREE.MathUtils.clamp(fpPitch + dy * 0.0036, -0.68, 0.72);
         fpTargetYaw = null;
         fpTargetPitch = null;
         return;
       }
+
+      if (ev.pointerType === 'touch') return;
 
       const hits = castRay(ev);
       const hitObj = hits.find((h) => h.object.userData?.hotspotId);
@@ -1410,9 +1425,19 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     };
 
     const onPointerUp = (ev: PointerEvent) => {
+      if (activePointerId !== null && ev.pointerId !== activePointerId) return;
+      activePointerId = null;
       isDraggingLook = false;
+      try {
+        if (renderer.domElement.hasPointerCapture(ev.pointerId)) {
+          renderer.domElement.releasePointerCapture(ev.pointerId);
+        }
+      } catch {
+        // ignore
+      }
       const moved = Math.hypot(ev.clientX - pointerDownXY.x, ev.clientY - pointerDownXY.y);
-      if (moved > 6) {
+      const tapThreshold = ev.pointerType === 'touch' ? 12 : 6;
+      if (moved > tapThreshold) {
         renderer.domElement.style.cursor = 'grab';
         return;
       }
@@ -1467,12 +1492,14 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
     };
 
     const onPointerLeave = () => {
+      activePointerId = null;
       isDraggingLook = false;
     };
 
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
     renderer.domElement.addEventListener('pointermove', onPointerMove);
     renderer.domElement.addEventListener('pointerup', onPointerUp);
+    renderer.domElement.addEventListener('pointercancel', onPointerLeave);
     renderer.domElement.addEventListener('pointerleave', onPointerLeave);
 
     const onResize = () => {
@@ -1768,6 +1795,7 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
+      renderer.domElement.removeEventListener('pointercancel', onPointerLeave);
       renderer.domElement.removeEventListener('pointerleave', onPointerLeave);
       createdRigs.forEach((r) => r.dispose());
       orbitControls.dispose();
@@ -1877,18 +1905,7 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
       </div>
 
       {/* 左下角极简主人公状态徽标 + 操作微提示（无常驻大白框） */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 14,
-          bottom: 14,
-          zIndex: 11,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 10,
-          pointerEvents: 'none',
-        }}
-      >
+      <div className="sims-bottom-left-hud">
         <div className="sims-mini-hero">
           <div className="sims-mini-avatar" style={{ borderColor: dayScript.plumbobHex }}>
             <img src={SIMS3D_PORTRAIT_URLS.chen} alt={patientNickname} />
@@ -1913,13 +1930,19 @@ export const Sims3DScene: React.FC<Sims3DSceneProps> = ({
                 className="sims-talk-trigger"
                 onClick={() => openConversation(nearbyPrompt.id)}
               >
-                按 E 或点击：{nearbyPrompt.label}
+                {typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches
+                  ? `点击交谈：${nearbyPrompt.label}`
+                  : `按 E 或点击：${nearbyPrompt.label}`}
               </button>
             ) : (
               <span>
-                {perspective === 'fp'
-                  ? '左键拖拽环顾病房  WASD / 点击地面走动  点击人物直接对话'
-                  : '左键拖拽旋转视角  点击人物或地面移动交谈'}
+                {typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches
+                  ? perspective === 'fp'
+                    ? '单指拖动环顾病房，点地板走动，点人物对话'
+                    : '单指旋转、双指缩放，点人物或地面移动交谈'
+                  : perspective === 'fp'
+                    ? '左键拖拽环顾病房  WASD / 点击地面走动  点击人物直接对话'
+                    : '左键拖拽旋转视角  点击人物或地面移动交谈'}
               </span>
             )}
           </div>

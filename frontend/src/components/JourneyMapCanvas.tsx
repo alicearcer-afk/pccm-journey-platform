@@ -368,7 +368,7 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
               患者全周期生命旅程地图
             </h2>
             <p className="sk-section-sub">
-              点击任意旅程卡片展开当日诊疗详情、患者心声与编辑功能
+              点击任意旅程卡片展开当日诊疗详情与审核编辑功能
             </p>
           </div>
 
@@ -415,6 +415,31 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
               </button>
             </div>
 
+            {/* 医护端紧凑审核进度小组件（如 9/15） */}
+            {isClinician && patient.journeyNodes.length > 0 && (() => {
+              const totalUnits = patient.journeyNodes.length;
+              const pct = Math.round((publishedUnitCount / totalUnits) * 100);
+              const allDone = publishedUnitCount === totalUnits;
+              return (
+                <div
+                  className={`jm-review-pill ${allDone ? 'is-done' : ''}`}
+                  title={`审核进度：已终审投放 ${publishedUnitCount} 个，待科室终审 ${nurseReviewedUnitCount} 个，待护士初审 ${draftUnitCount} 个`}
+                  aria-label={`审核进度 ${publishedUnitCount}/${totalUnits}`}
+                >
+                  <span className="jm-review-pill-label">审核进度</span>
+                  <span className="jm-review-pill-bar" aria-hidden="true">
+                    <span
+                      className="jm-review-pill-fill"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </span>
+                  <strong className="jm-review-pill-ratio num-tabular">
+                    {publishedUnitCount}/{totalUnits}
+                  </strong>
+                </div>
+              );
+            })()}
+
             <button
               type="button"
               className="sk-btn-primary"
@@ -427,8 +452,8 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
           </div>
         </div>
 
-        {/* 逐日单元独立审核进度提示条 */}
-        {patient.journeyNodes.length === 0 && !isClinician ? (
+        {/* 患者/家属端尚无已终审单元时的温和空态提示 */}
+        {patient.journeyNodes.length === 0 && !isClinician && (
           <div className="no-print" style={{ marginBottom: 20 }}>
             <div
               style={{
@@ -445,23 +470,6 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
                 医护团队正在逐日审核您的旅程地图单元
               </strong>
               目前所有每日记录正待责任护士初审与科室二级终审；科室每终审通过一天，对应的旅程卡片就会第一时间出现在这里供您查看和下载。
-            </div>
-          </div>
-        ) : (draftUnitCount > 0 || nurseReviewedUnitCount > 0) && (
-          <div className="no-print" style={{ marginBottom: 20 }}>
-            <div
-              style={{
-                padding: '11px 18px',
-                borderRadius: 12,
-                background: '#fffaf0',
-                border: '1px solid #eed295',
-                fontSize: 13.5,
-                color: '#8f5004',
-              }}
-            >
-              {isClinician
-                ? `每日单元独立审核进度：已终审投放 ${publishedUnitCount} 个，待护士初审 ${draftUnitCount} 个，待科室终审 ${nurseReviewedUnitCount} 个。点击任意待审单元可直接逐日审核，点击右上角「预览并打印」实时生成标准 A3 大图。`
-                : '医护团队正在逐日核验最新记录单元，当前完整展示已终审投放的全部每日单元。'}
             </div>
           </div>
         )}
@@ -550,19 +558,11 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
 
               {/* ICU 暖光主地标岛（极简一图 + 1 句导语 + 白牌匾点击展开小结与外孙画作） */}
               <div className="jm-icu-landmark">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+                <div className="jm-icu-main">
                   <img
                     src="/assets/icu_main.jpg"
                     alt="ICU 暖光病房"
-                    style={{
-                      width: 200,
-                      height: 126,
-                      objectFit: 'cover',
-                      borderRadius: 16,
-                      outline: '1px solid oklch(0 0 0 / 0.1)',
-                      outlineOffset: -1,
-                      flexShrink: 0,
-                    }}
+                    className="jm-icu-photo"
                   />
                   <div>
                     <div style={{ fontSize: 16.5, fontWeight: 700, color: '#222', marginBottom: 6 }}>
@@ -585,7 +585,7 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: 14, justifyContent: 'flex-end' }}>
+                <div className="jm-icu-art">
                   <img
                     src="/assets/grandson_kite_drawing.jpg"
                     alt="外孙小宝放风筝蜡笔画"
@@ -596,6 +596,7 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
                       borderRadius: 12,
                       outline: '1px solid oklch(0 0 0 / 0.1)',
                       outlineOffset: -1,
+                      flexShrink: 0,
                     }}
                   />
                   <div style={{ fontSize: 12.5, color: '#708094', maxWidth: 160, lineHeight: 1.55 }}>
@@ -722,8 +723,8 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
             视图 2：Iwatsuki /features & /service 风格「分阶段清单」（一次只看 1 天）
         ================================================================ */}
         {displayMode === 'steps' && (
-          <div className="jm-island" style={{ display: 'grid', gridTemplateColumns: '220px minmax(0, 1fr)', gap: 40, alignItems: 'start' }}>
-            <aside style={{ position: 'sticky', top: 112 }}>
+          <div className="jm-island jm-steps-layout">
+            <aside className="jm-steps-aside">
               <div style={{ fontSize: 12, fontWeight: 700, color: '#708094', marginBottom: 14 }}>旅程阶段索引</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {[
@@ -771,14 +772,7 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
                 {earlyNodes.map((n, idx) => (
                   <div
                     key={n.id}
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'minmax(0, 1fr) 180px',
-                      gap: 24,
-                      alignItems: 'center',
-                      padding: '22px 0',
-                      borderBottom: '1px dashed #dce3ec',
-                    }}
+                    className="jm-steps-row"
                   >
                     <div>
                       <div className="num-tabular" style={{ fontSize: 12.5, color: '#1E68C9', fontWeight: 700, marginBottom: 4 }}>
@@ -841,14 +835,8 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
                   const cur = stage3[activeStepDayIdx];
                   return (
                     <div
+                      className="jm-steps-day-card"
                       style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'minmax(0, 1.05fr) minmax(0, 0.95fr)',
-                        gap: 28,
-                        alignItems: 'center',
-                        background: '#f5f8fa',
-                        borderRadius: 22,
-                        padding: '28px 30px',
                         opacity: stepTransitioning ? 0.55 : 1,
                         filter: stepTransitioning ? 'blur(2px)' : 'blur(0px)',
                         transition: 'opacity 160ms ease, filter 160ms ease',
@@ -891,14 +879,7 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
                 {stage4.map((n, idx) => (
                   <div
                     key={n.id}
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'minmax(0, 1fr) 180px',
-                      gap: 24,
-                      alignItems: 'center',
-                      padding: '22px 0',
-                      borderBottom: '1px dashed #dce3ec',
-                    }}
+                    className="jm-steps-row"
                   >
                     <div>
                       <div className="num-tabular" style={{ fontSize: 12.5, color: '#1E876C', fontWeight: 700, marginBottom: 4 }}>
@@ -1188,7 +1169,7 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
 
                   {showEditPanel && (
                     <div style={{ marginTop: 18, paddingTop: 16, borderTop: '1px dashed #dce3ec' }}>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                      <div className="jm-modal-grid-2" style={{ gap: 10 }}>
                         <div className="sk-field">
                           <label>站点标题</label>
                           <input className="sk-input" value={editTitle} onChange={(e) => setEditTitle(e.target.value)} />
@@ -1292,7 +1273,7 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
               <div style={{ fontSize: 13.5, color: '#556575', marginTop: 4 }}>主诉：{patient.chiefComplaint}</div>
             </div>
 
-            <div className="sk-drawer-section" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
+            <div className="sk-drawer-section jm-modal-grid-2" style={{ gap: 18 }}>
               <div>
                 <div className="sk-drawer-label">既往病史与吸烟史</div>
                 <div style={{ fontSize: 13.5, color: '#334155', lineHeight: 1.7 }}>
@@ -1379,7 +1360,7 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '150px minmax(0, 1fr)', gap: 24, alignItems: 'center', paddingBottom: 20, borderBottom: '1px dashed #dce3ec' }}>
+            <div className="jm-rehab-grid">
               <div style={{ display: 'grid', placeItems: 'center' }}>
                 <div className={`breath-ring ${breathPhase}`}>
                   <div style={{ textAlign: 'center' }}>

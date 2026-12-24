@@ -2120,7 +2120,11 @@ def create_patient(
         },
         "nurseSummary": analysis["nurseWelcomeSummary"],
         "journeyNodes": built_nodes,
-        "swimlane": copy.deepcopy(state["patients"][1]["swimlane"]),
+        "swimlane": {
+            "subtitle": f"新建患者档案（{new_id} / {facts['bedNo']}）",
+            "macroStages": [],
+            "symptomTracks": [],
+        },
         "postDischargeWeeks": [
             {"week": 1, "range": "出院第 1 周", "mood": "待续记", "spo2Avg": spo2_num, "summary": "出院后扫码即可继续填写居家指氧与用药情况。", "status": "green"},
             {"week": 2, "range": "出院第 2 周", "mood": "待续记", "spo2Avg": spo2_num, "summary": "记录活动耐力、吸药规律与换季保暖。", "status": "green"},

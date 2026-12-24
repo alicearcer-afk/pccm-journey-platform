@@ -28,8 +28,11 @@ export const FrostedBreathOrb3D: React.FC<FrostedBreathOrb3DProps> = ({ onClick 
     try {
       const size = 148;
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
       renderer.setSize(size, size);
+      renderer.domElement.style.width = '100%';
+      renderer.domElement.style.height = '100%';
+      renderer.domElement.style.display = 'block';
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.18;
       container.innerHTML = '';
@@ -193,7 +196,7 @@ export const FrostedBreathOrb3D: React.FC<FrostedBreathOrb3DProps> = ({ onClick 
           {webglFailed ? (
             <div className="sk-orb3d-fallback" />
           ) : (
-            <div ref={mountRef} style={{ width: 148, height: 148 }} />
+            <div ref={mountRef} className="sk-orb3d-canvas-host" />
           )}
         </div>
       </div>

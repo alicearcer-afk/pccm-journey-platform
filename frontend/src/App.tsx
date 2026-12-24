@@ -33,6 +33,7 @@ import { B6ReplaySection } from './components/B6ReplaySection';
 import { MedicalAgentDrawer } from './components/MedicalAgentDrawer';
 import { PatientProfileModal } from './components/PatientProfileModal';
 import { DepartmentAccountsPanel } from './components/DepartmentAccountsPanel';
+import { BackToTopButton } from './components/BackToTopButton';
 
 const ROLE_NAMES: Record<PortalRole, string> = {
   department: '科室管理员',
@@ -515,8 +516,6 @@ export const App: React.FC = () => {
               <SwimlaneMatrixView
                 patient={activePatient}
                 highlightedNodeId={highlightedNodeId}
-                geminiKey={geminiKey}
-                onStateUpdated={handleStateUpdated}
                 onJumpMapNode={handleJumpMapNode}
               />
             )}
@@ -650,6 +649,34 @@ export const App: React.FC = () => {
                 </div>
               </div>
 
+              {/* 移动端快捷医疗入口（急救速查 / 守护助手） */}
+              {activePatient && (
+                <div className="sk-drawer-quick-grid">
+                  <button
+                    type="button"
+                    className="sk-drawer-quick-btn sk-drawer-quick-btn--danger"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setEmergencyOpen(true);
+                    }}
+                  >
+                    <PhoneCall size={15} />
+                    120 急救速查卡
+                  </button>
+                  <button
+                    type="button"
+                    className="sk-drawer-quick-btn sk-drawer-quick-btn--teal"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setAgentOpen(true);
+                    }}
+                  >
+                    <ShieldCheck size={15} />
+                    呼吸守护助手
+                  </button>
+                </div>
+              )}
+
               {/* 仅展示当前账号权限范围内的在管患者档案 */}
               {appState.patients.length > 0 && (
                 <div>
@@ -759,7 +786,7 @@ export const App: React.FC = () => {
                   required
                 />
               </div>
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+              <div className="sk-modal-actions-row" style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap' }}>
                 <button type="button" className="sk-btn-ghost" onClick={() => setChangePwdOpen(false)}>
                   取消
                 </button>
@@ -880,7 +907,7 @@ export const App: React.FC = () => {
               <div>4. 备好彩色出院旅程地图、近期血氧记录与当前全部药盒随车携带。</div>
             </div>
 
-            <div style={{ marginTop: 14, display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+            <div className="sk-modal-actions-row" style={{ marginTop: 14, display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap' }}>
               <button
                 type="button"
                 className={isSpeaking ? 'sk-btn-primary' : 'sk-btn-ghost'}
@@ -928,7 +955,7 @@ export const App: React.FC = () => {
                 {alertModal.signals.join('；')}
               </div>
             )}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+            <div className="sk-modal-actions-row" style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap' }}>
               <button
                 type="button"
                 className="sk-btn-ghost"
@@ -955,30 +982,14 @@ export const App: React.FC = () => {
         />
       )}
 
+      {/* 济生会风格右下角一键回到顶部按钮 */}
+      <BackToTopButton />
+
       {/* 顶部轻柔 Toast 通知 */}
       {toast && (
-        <div
-          className="no-print"
-          role="status"
-          style={{
-            position: 'fixed',
-            bottom: 24,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 80,
-            background: '#1E3148',
-            color: '#ffffff',
-            padding: '11px 20px',
-            borderRadius: 999,
-            fontSize: 13.5,
-            fontWeight: 600,
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 8,
-          }}
-        >
-          <CheckCircle2 size={16} color="#4ADE80" />
-          {toast}
+        <div className="sk-toast no-print" role="status">
+          <CheckCircle2 size={16} color="#4ADE80" style={{ flexShrink: 0 }} />
+          <span>{toast}</span>
         </div>
       )}
     </div>

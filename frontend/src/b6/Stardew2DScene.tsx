@@ -1242,6 +1242,9 @@ export const Stardew2DScene: React.FC<Stardew2DSceneProps> = ({
     setIsLeavingMsg(false);
   };
 
+  const isTouchPrimary =
+    typeof window !== 'undefined' && Boolean(window.matchMedia?.('(pointer: coarse)').matches);
+
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', background: '#16111A' }}>
       <canvas
@@ -1252,6 +1255,7 @@ export const Stardew2DScene: React.FC<Stardew2DSceneProps> = ({
           width: '100%',
           height: '100%',
           display: 'block',
+          touchAction: 'manipulation',
           cursor: hoveredHotspot ? 'pointer' : 'crosshair',
         }}
       />
@@ -1276,10 +1280,14 @@ export const Stardew2DScene: React.FC<Stardew2DSceneProps> = ({
           {hoveredMeta
             ? `点击互动：${hoveredMeta.name}（${hoveredMeta.shortDesc}）`
             : chenInBed
-              ? `${patientNickname}正在卧床休养，按 WASD 或点击地板醒来变亮并起身走动`
-              : dayScript.canWalkFreely
-                ? `WASD / 点地板操控${patientNickname}漫步，点击人物交谈或留言`
-                : `WASD / 点地板操控${patientNickname}走动，点击医护、家属或病床互动与留言`}
+              ? isTouchPrimary
+                ? `${patientNickname}卧床休养中，点地板起身走动，点人物交谈`
+                : `${patientNickname}正在卧床休养，按 WASD 或点击地板醒来变亮并起身走动`
+              : isTouchPrimary
+                ? `点地板走动，点医护或家属交谈与留言`
+                : dayScript.canWalkFreely
+                  ? `WASD / 点地板操控${patientNickname}漫步，点击人物交谈或留言`
+                  : `WASD / 点地板操控${patientNickname}走动，点击医护、家属或病床互动与留言`}
         </div>
       </div>
 
@@ -1298,7 +1306,7 @@ export const Stardew2DScene: React.FC<Stardew2DSceneProps> = ({
               <span className="stardew-speaker-name">
                 {isLeavingMsg ? `${patientNickname} 致 ${recipientShortName}` : speaker.name}
               </span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div className="stardew-speaker-actions" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <button
                   type="button"
                   className={`stardew-msg-toggle ${isLeavingMsg ? 'is-open' : ''}`}

@@ -269,8 +269,10 @@ export const FamilyGenogramTree: React.FC<FamilyGenogramTreeProps> = ({ patient 
 
     return (
       <div className="rea-geno-wrap">
+        <div className="rea-mobile-scroll-hint">左右滑动查看完整四代家谱树</div>
+        <div className="rea-geno-scroll">
         <svg
-          className="rea-geno-svg"
+          className="rea-geno-svg rea-geno-svg--wide"
           viewBox="0 0 1064 416"
           role="img"
           aria-label={`${patient.name}四代近亲医学家谱树形图`}
@@ -459,6 +461,7 @@ export const FamilyGenogramTree: React.FC<FamilyGenogramTreeProps> = ({ patient 
               fontSize: 14.5,
             })}
         </svg>
+        </div>
         {renderLegend()}
       </div>
     );
@@ -498,8 +501,10 @@ export const FamilyGenogramTree: React.FC<FamilyGenogramTreeProps> = ({ patient 
 
   return (
     <div className="rea-geno-wrap">
+      <div className="rea-mobile-scroll-hint">左右滑动查看完整家庭家谱树</div>
+      <div className="rea-geno-scroll">
       <svg
-        className="rea-geno-svg"
+        className="rea-geno-svg rea-geno-svg--auto"
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={`${patient.name}家庭支持家谱树形图`}
@@ -554,6 +559,7 @@ export const FamilyGenogramTree: React.FC<FamilyGenogramTreeProps> = ({ patient 
           })
         )}
       </svg>
+      </div>
       {renderLegend()}
     </div>
   );

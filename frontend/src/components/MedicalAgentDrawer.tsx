@@ -200,7 +200,7 @@ export const MedicalAgentDrawer: React.FC<MedicalAgentDrawerProps> = ({
         </div>
 
         {/* 适老快捷问题 + 输入框 */}
-        <div style={{ padding: '12px 16px 16px', background: '#ffffff', borderTop: '1px solid #dfdbd5' }}>
+        <div className="sk-drawer-composer">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
             {quickQuestions.map((q) => (
               <button

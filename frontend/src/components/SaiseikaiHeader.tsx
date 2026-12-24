@@ -95,7 +95,7 @@ export const SaiseikaiHeader: React.FC<SaiseikaiHeaderProps> = ({
               />
             </svg>
           </div>
-          <div>
+          <div className="sk-brand-text">
             <div className="sk-brand-sub">北京大学医学部 医学人文学院 呼吸与危重症医学科</div>
             <div className="sk-brand-title">患者全周期生命旅程共创平台</div>
           </div>
@@ -105,7 +105,7 @@ export const SaiseikaiHeader: React.FC<SaiseikaiHeaderProps> = ({
           <div className="sk-utility-row">
             <button
               type="button"
-              className={`sk-pill sk-pill-alert ${redAlertsCount > 0 ? 'urgent' : ''}`}
+              className={`sk-pill sk-pill-alert ${redAlertsCount > 0 ? 'urgent' : 'sk-mobile-drawer-only'}`}
               onClick={() => (isClinician ? onSelectSection('workbench') : onJumpFollowup())}
               aria-label="查看实时异常预警"
             >
@@ -120,23 +120,25 @@ export const SaiseikaiHeader: React.FC<SaiseikaiHeaderProps> = ({
             </button>
 
             {activePatient && (
-              <button type="button" className="sk-pill sk-pill-teal" onClick={onOpenAgent}>
+              <button type="button" className="sk-pill sk-pill-teal sk-mobile-compact-pill" onClick={onOpenAgent}>
                 <Bot size={15} />
-                呼吸守护助手
+                <span className="sk-pill-label-full">呼吸守护助手</span>
+                <span className="sk-pill-label-short">助手</span>
               </button>
             )}
 
             <button
               type="button"
-              className={`sk-pill sk-pill-sand ${elderMode ? 'active' : ''}`}
+              className={`sk-pill sk-pill-sand sk-mobile-compact-pill ${elderMode ? 'active' : ''}`}
               onClick={onToggleElderMode}
             >
               <Type size={15} />
-              {elderMode ? '已开大字' : '适老大字'}
+              <span className="sk-pill-label-full">{elderMode ? '已开大字' : '适老大字'}</span>
+              <span className="sk-pill-label-short">大字</span>
             </button>
 
             {activePatient && (
-              <button type="button" className="sk-pill sk-pill-outline" onClick={onOpenEmergencyCard}>
+              <button type="button" className="sk-pill sk-pill-outline sk-mobile-drawer-only" onClick={onOpenEmergencyCard}>
                 <PhoneCall size={14} color="#DE4E31" />
                 急救速查
               </button>
@@ -144,7 +146,7 @@ export const SaiseikaiHeader: React.FC<SaiseikaiHeaderProps> = ({
 
             <button
               type="button"
-              className="sk-pill sk-pill-identity"
+              className="sk-pill sk-pill-identity sk-mobile-drawer-only"
               onClick={onOpenDrawerMenu}
               title="查看当前登录身份、修改密码与系统设置"
             >
@@ -156,7 +158,7 @@ export const SaiseikaiHeader: React.FC<SaiseikaiHeaderProps> = ({
 
             <button
               type="button"
-              className="sk-pill sk-pill-logout"
+              className="sk-pill sk-pill-logout sk-mobile-drawer-only"
               onClick={onLogout}
               title="安全退出登录并切换账号"
             >

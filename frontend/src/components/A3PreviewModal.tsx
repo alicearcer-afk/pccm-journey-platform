@@ -516,12 +516,12 @@ export const A3PreviewModal: React.FC<A3PreviewModalProps> = ({
               </button>
             </div>
             {rulesManual ? (
-              <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: 16 }}>
+              <div className="a3-rules-layout">
                 <div>
                   <div style={{ fontSize: 12.5, fontWeight: 700, color: '#222', marginBottom: 8 }}>
                     内置六大底层铁律（代码级自动净化与校验）
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                  <div className="a3-laws-grid">
                     {rulesManual.sixIronLaws.map((law) => (
                       <div key={law.id} className="a3-qa-item is-pass">
                         <div style={{ fontWeight: 700, fontSize: 12.5, color: '#222' }}>
@@ -597,7 +597,9 @@ export const A3PreviewModal: React.FC<A3PreviewModalProps> = ({
               ? `（住院 ${preflight.inpatientDaysRaw} 天已智能聚合为 ${preflight.inpatientDaysRendered} 张黄金卡护航适老大字）`
               : ''}
           </span>
-          <span>标准 A3 横版满幅预览与打印（已生成的大图自动缓存，如需同步最新内容请点击「更新大图」）</span>
+          <span className="a3-foot-tip">
+            标准 A3 横版满幅预览与打印（手机或微信浏览可点击「下载 300 DPI 原图」或长按图片保存，同步最新请点「更新大图」）
+          </span>
         </div>
       </div>
     </div>

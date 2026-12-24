@@ -329,7 +329,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
           </button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: 10, marginBottom: 10 }}>
+        <div className="rea-grid-1-14" style={{ marginBottom: 10 }}>
           <div>
             <label className="rea-wb-label" style={{ fontSize: 12.5, marginBottom: 4 }}>
               牌匾短标签（建议 4–6 字）
@@ -1757,7 +1757,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                     >
                       采纳入旅程地图草稿
                     </button>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                    <div className="rea-grid-2 rea-grid-gap-10">
                       <button
                         type="button"
                         className="sk-btn-ghost"
@@ -2153,7 +2153,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
             </div>
 
             <div className="rea-wb-row">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 14 }}>
+              <div className="rea-grid-3 rea-grid-gap-14">
                 <div>
                   <label className="rea-wb-label">
                     <span className="rea-wb-dot-req" />
@@ -2205,7 +2205,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
             </div>
 
             <div className="rea-wb-row">
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+              <div className="rea-grid-2 rea-grid-gap-14">
                 <div>
                   <label className="rea-wb-label">
                     <span className="rea-wb-dot-req" />
@@ -2691,7 +2691,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                         <option value="resolved">已采纳改进</option>
                       </select>
                     </div>
-                    <div style={{ display: 'flex', gap: 10, alignItems: 'stretch' }}>
+                    <div className="rea-fb-reply-row">
                       <textarea
                         className="rea-wb-textarea"
                         rows={2}
@@ -3032,9 +3032,6 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                 <div className="rea-wb-block-head">
                   <div>
                     <h2 className="rea-wb-block-title">病历一键建档（支持文本与图片 OCR）</h2>
-                    <p className="rea-wb-block-desc">
-                      支持上传或直接粘贴病历照片/系统截图自动 OCR 提取文字，再经两层解耦抽取硬事实、高危推理与初始旅程拆解
-                    </p>
                   </div>
                 </div>
 
@@ -3204,7 +3201,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                             </span>
                           )}
                         </div>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, fontSize: 13, color: '#334155', lineHeight: 1.7 }}>
+                        <div className="rea-grid-2 rea-grid-gap-12" style={{ fontSize: 13, color: '#334155', lineHeight: 1.7 }}>
                           <div style={{ background: '#ffffff', border: '1px solid #d8e0e8', borderRadius: 8, padding: '10px 12px' }}>
                             <div style={{ fontWeight: 700, color: '#0278C7', marginBottom: 4 }}>
                               Step 1：纯代码脚本确定性抽取（已锁定 {lastIntakeResult.extractedFieldsCount} 项硬事实）
@@ -3350,32 +3347,6 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                   <div>
                     <h2 className="rea-wb-block-title">今日护理日志上传</h2>
                     <p className="rea-wb-block-desc">直接输入查房记录与病房日常，后台自动整理诊疗叙事与情绪日常</p>
-                  </div>
-                  <div style={{ display: 'flex', gap: 6 }}>
-                    <button
-                      type="button"
-                      className="rea-wb-btn-sand"
-                      style={{ minHeight: 34, padding: '5px 14px', fontSize: 12.5 }}
-                      onClick={() =>
-                        setNurseRawText(
-                          '10月19日 查房复测体温 36.5℃，指氧 SpO2 96%，双肺呼吸音较前清晰；气道分泌物略多，指导缩唇呼吸与有效咳嗽排痰。中午老陈高兴吃了半个软烂肉夹馍配小米汤，老伴来探视送来热毛巾，下午精神很踏实。'
-                        )
-                      }
-                    >
-                      示例 1
-                    </button>
-                    <button
-                      type="button"
-                      className="rea-wb-btn-sand"
-                      style={{ minHeight: 34, padding: '5px 14px', fontSize: 12.5 }}
-                      onClick={() =>
-                        setNurseRawText(
-                          '10月20日 晨间护理复测指氧 97%，体温 36.4℃，指导扶助行器走廊慢走 5 分钟未见明显气短；女儿带了收音机来陪着听戏，老陈满面笑容说浑身轻快，盼着明天就能回家。'
-                        )
-                      }
-                    >
-                      示例 2
-                    </button>
                   </div>
                 </div>
 
@@ -3714,7 +3685,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                     <span className="rea-wb-dual-head-meta">当前负责：{patient.assignedNurseName}</span>
                   </div>
                   <div className="rea-wb-dual-body">
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 6 }}>
+                    <div className="rea-grid-2 rea-grid-gap-16" style={{ marginBottom: 6 }}>
                       <div>
                         <label className="rea-wb-label">
                           <span className="rea-wb-dot-req" />

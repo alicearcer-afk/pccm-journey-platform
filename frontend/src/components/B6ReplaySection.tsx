@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Box, Gamepad2, Pause, Play, StepForward } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Box, Gamepad2, Maximize2, Minimize2, Pause, Play, StepForward } from 'lucide-react';
 import { AppState, PatientRecord, apiRequest } from '../api';
 import {
   CharacterId,
@@ -26,6 +26,8 @@ interface B6ReplaySectionProps {
 
 export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onStateUpdated }) => {
   const [viewMode, setViewMode] = useState<'2d' | '3d'>('2d');
+  const [isStageFullscreen, setIsStageFullscreen] = useState(false);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const [dayIndex, setDayIndex] = useState(3);
   const [beatIndex, setBeatIndex] = useState(2);
   const [isAutoPlay, setIsAutoPlay] = useState(false);
@@ -108,6 +110,24 @@ export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onSta
     const t = window.setInterval(handleNextBeat, 5200);
     return () => window.clearInterval(t);
   }, [isAutoPlay, viewMode, handleNextBeat]);
+
+  useEffect(() => {
+    if (!isStageFullscreen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsStageFullscreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isStageFullscreen]);
+
+  const toggleStageFullscreen = () => {
+    setIsStageFullscreen((prev) => !prev);
+  };
 
   const handleSendNpcMessage = useCallback(
     (targetNpc: NpcRecipientId, content: string, sourceMode: '2d' | '3d'): NpcMessage => {
@@ -328,11 +348,20 @@ export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onSta
                 </button>
               </>
             )}
+            <button
+              type="button"
+              className="sk-btn-ghost"
+              onClick={toggleStageFullscreen}
+              title={isStageFullscreen ? '退出全屏病房体验' : '全屏沉浸体验（手机横屏效果更佳）'}
+            >
+              {isStageFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+              {isStageFullscreen ? '退出全屏' : '全屏体验'}
+            </button>
           </div>
         </div>
 
         {/* 按住院天数动态生成的选择横条 */}
-        <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 12 }}>
+        <div className="b6-day-strip" style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 12 }}>
           {dayScripts.map((d, idx) => (
             <button
               key={`${patient?.id ?? 'demo'}-${d.day}-${d.dateLabel}`}
@@ -357,19 +386,25 @@ export const B6ReplaySection: React.FC<B6ReplaySectionProps> = ({ patient, onSta
           ))}
         </div>
 
-        {/* 100% 全宽沉浸式舞台（彻底移除冗余右侧剧本栏与常驻大白框） */}
+        {/* 100% 全宽沉浸式舞台（支持手机横屏全屏沉浸体验） */}
         <div
+          ref={stageRef}
+          className={`b6-stage-frame ${isStageFullscreen ? 'b6-stage-frame--fullscreen' : ''}`}
           style={{
-            position: 'relative',
-            width: '100%',
-            height: 640,
             background: viewMode === '3d' ? '#E2EAF2' : '#16111A',
-            borderRadius: 22,
-            border: '1px solid #dfdbd5',
-            overflow: 'hidden',
-            boxShadow: '0 10px 30px rgba(24, 42, 66, 0.08)',
           }}
         >
+          {isStageFullscreen && (
+            <button
+              type="button"
+              className="b6-fullscreen-exit"
+              onClick={() => setIsStageFullscreen(false)}
+              aria-label="退出全屏体验"
+            >
+              <Minimize2 size={15} />
+              <span>退出全屏</span>
+            </button>
+          )}
           {viewMode === '2d' ? (
             <Stardew2DScene
               dayScript={dayScript}
