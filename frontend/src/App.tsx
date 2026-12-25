@@ -3,7 +3,6 @@ import {
   AlertOctagon,
   ArrowRight,
   CheckCircle2,
-  KeyRound,
   Lock,
   LogOut,
   PhoneCall,
@@ -13,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  AgentActionResult,
   AppState,
   AuthUser,
   NavSection,
@@ -54,10 +54,11 @@ export const App: React.FC = () => {
   const [elderMode, setElderMode] = useState<boolean>(
     () => localStorage.getItem('pccm_elder_mode') === '1'
   );
-  const [geminiKey, setGeminiKey] = useState<string>(() => localStorage.getItem('pccm_gemini_key') ?? '');
+  const [geminiKey] = useState<string>(() => localStorage.getItem('pccm_gemini_key') ?? '');
 
-  // 双向锚定高亮节点
+  // 双向锚定高亮节点与智能体联动打开指定旅程卡片
   const [highlightedNodeId, setHighlightedNodeId] = useState<string | null>(null);
+  const [requestedMapNode, setRequestedMapNode] = useState<{ nodeId: string; seq: number } | null>(null);
   const [workbenchPageJump, setWorkbenchPageJump] = useState<{ target: 'followup'; seq: number } | null>(null);
 
   // 弹窗与抽屉
@@ -214,20 +215,6 @@ export const App: React.FC = () => {
     if (!notice) showToast('已安全退出登录');
   };
 
-  const handleRequestSwitchRole = (targetRole: PortalRole) => {
-    if (targetRole === role) {
-      setActiveSection('workbench');
-      return;
-    }
-    if (
-      window.confirm(
-        `当前已实名登录为「${currentUser?.displayName}（${ROLE_NAMES[role]}）」。\n为确保四端接口与患者数据严格隔离，切换至「${ROLE_NAMES[targetRole]}」需先安全退出并使用对应实名账号登录。现在返回登录页吗？`
-      )
-    ) {
-      handleLogout(`已退出原账号，请使用「${ROLE_NAMES[targetRole]}」实名账号登录。`);
-    }
-  };
-
   const handleStateUpdated = (next: AppState, msg?: string) => {
     setAppState(next);
     if (next.patients.length > 0 && !next.patients.some((p) => p.id === activePatientId)) {
@@ -239,33 +226,48 @@ export const App: React.FC = () => {
   const handleJumpSwimlane = (nodeId: string) => {
     setHighlightedNodeId(nodeId);
     setActiveSection('swimlane');
-    window.scrollTo({ top: 460, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleJumpMapNode = (nodeId: string) => {
     setHighlightedNodeId(nodeId);
     setActiveSection('map');
-    window.scrollTo({ top: 460, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSaveGeminiKey = (val: string) => {
-    setGeminiKey(val);
-    localStorage.setItem('pccm_gemini_key', val);
-  };
-
-  const handleResetDemo = async () => {
-    if (role !== 'department') return;
-    if (!window.confirm('确认重置所有演示病例与初始体验账号（陈建国 + 郭艳华）吗？')) return;
-    try {
-      const res = await apiRequest<{ ok: boolean; state: AppState }>('/api/reset-demo', { method: 'POST' });
-      setAppState(res.state);
-      setActivePatientId('D40826');
-      setMenuOpen(false);
-      showToast('演示数据库与初始体验账号已重置');
-    } catch (err) {
-      showToast(err instanceof Error ? err.message : '重置失败');
-    }
-  };
+  const handleExecuteAgentAction = useCallback(
+    (action: AgentActionResult) => {
+      const payload = action.payload;
+      if (!payload) return;
+      if (typeof payload.elderMode === 'boolean') {
+        setElderMode(payload.elderMode);
+        showToast(payload.elderMode ? '已为您开启适老大字模式' : '已恢复标准字号模式');
+      }
+      if (payload.openEmergency) {
+        setEmergencyOpen(true);
+      }
+      if (payload.openProfile) {
+        setPatientProfileOpen(true);
+      }
+      if (payload.jumpFollowup) {
+        jumpToRoleFollowup();
+        return;
+      }
+      if (payload.section) {
+        const isCli = currentUser?.role === 'department' || currentUser?.role === 'nurse';
+        if ((payload.section === 'swimlane' || payload.section === 'briefs') && !isCli) {
+          return;
+        }
+        if (payload.section === 'map' && payload.nodeId) {
+          setHighlightedNodeId(payload.nodeId);
+          setRequestedMapNode({ nodeId: payload.nodeId, seq: Date.now() });
+        }
+        setActiveSection(payload.section);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [currentUser?.role, jumpToRoleFollowup, showToast]
+  );
 
   const handleSubmitChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -287,7 +289,7 @@ export const App: React.FC = () => {
   if (!authChecked) {
     return (
       <div style={{ padding: 64, textAlign: 'center', color: '#0278C7', fontWeight: 700 }}>
-        正在校验安全登录会话...
+        正在核验登录状态...
       </div>
     );
   }
@@ -306,7 +308,7 @@ export const App: React.FC = () => {
   if (loadError) {
     return (
       <div style={{ padding: 48, textAlign: 'center', fontFamily: 'sans-serif' }}>
-        <h2 style={{ color: '#DE4E31' }}>后端服务连接异常</h2>
+        <h2 style={{ color: '#DE4E31' }}>暂时无法连接服务</h2>
         <p style={{ color: '#556575' }}>{loadError}</p>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
           <button type="button" className="sk-btn-primary" onClick={fetchScopedState}>
@@ -362,6 +364,7 @@ export const App: React.FC = () => {
         onSelectSection={(s) => {
           if (s === 'workbench') setDismissedAlertSig('');
           setActiveSection(s);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onJumpFollowup={jumpToRoleFollowup}
         onToggleElderMode={() =>
@@ -376,7 +379,6 @@ export const App: React.FC = () => {
           })
         }
         onOpenEmergencyCard={() => setEmergencyOpen(true)}
-        onOpenAgent={() => setAgentOpen(true)}
         onOpenDrawerMenu={() => setMenuOpen(true)}
         onLogout={() => handleLogout()}
       />
@@ -427,14 +429,14 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      {/* 2. 济生会风格阳光人文 Hero（当前账号无在管患者时展示清晰空状态，如护士已完成全部移交） */}
-      {activePatient && activeSection !== 'accounts' && (
+      {/* 2. 首屏人文展示（仅工作台首页呈现，切换到旅程地图/泳道矩阵等独立页面时直奔主题） */}
+      {activePatient && activeSection === 'workbench' && (
         <SaiseikaiHero
-          currentUser={currentUser}
-          role={role}
           activePatient={activePatient}
-          onRequestSwitchRole={handleRequestSwitchRole}
-          onJumpB6={() => setActiveSection('b6')}
+          onJumpB6={() => {
+            setActiveSection('b6');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
           onOpenPatientProfile={() => setPatientProfileOpen(true)}
         />
       )}
@@ -471,51 +473,25 @@ export const App: React.FC = () => {
         ) : (
           <>
             {activeSection === 'workbench' && (
-              <>
-                <RoleWorkbench
-                  role={role}
-                  mode="workbench"
-                  appState={appState}
-                  patient={activePatient}
-                  activeNurseId={activeNurseId}
-                  activeFamilyId={activeFamilyId}
-                  geminiKey={geminiKey}
-                  requestedSubpage={workbenchPageJump}
-                  onChangeNurse={() => {}}
-                  onChangeFamily={() => {}}
-                  onStateUpdated={handleStateUpdated}
-                  onSwitchPatient={(pid) => setActivePatientId(pid)}
-                  onJumpMap={() => setActiveSection('map')}
-                  onTriggerRedAlertModal={(payload) => setAlertModal(payload)}
-                />
-                {isClinician && (
-                  <RoleWorkbench
-                    role={role}
-                    mode="briefs"
-                    appState={appState}
-                    patient={activePatient}
-                    activeNurseId={activeNurseId}
-                    activeFamilyId={activeFamilyId}
-                    geminiKey={geminiKey}
-                    onChangeNurse={() => {}}
-                    onChangeFamily={() => {}}
-                    onStateUpdated={handleStateUpdated}
-                    onSwitchPatient={(pid) => setActivePatientId(pid)}
-                    onJumpMap={() => setActiveSection('map')}
-                    onTriggerRedAlertModal={(payload) => setAlertModal(payload)}
-                  />
-                )}
-                <JourneyMapCanvas
-                  role={role}
-                  patient={activePatient}
-                  geminiKey={geminiKey}
-                  highlightedNodeId={highlightedNodeId}
-                  onStateUpdated={handleStateUpdated}
-                  onJumpSwimlane={handleJumpSwimlane}
-                  onOpenEmergencyCard={() => setEmergencyOpen(true)}
-                  onJumpFollowup={jumpToRoleFollowup}
-                />
-              </>
+              <RoleWorkbench
+                role={role}
+                mode="workbench"
+                appState={appState}
+                patient={activePatient}
+                activeNurseId={activeNurseId}
+                activeFamilyId={activeFamilyId}
+                geminiKey={geminiKey}
+                requestedSubpage={workbenchPageJump}
+                onChangeNurse={() => {}}
+                onChangeFamily={() => {}}
+                onStateUpdated={handleStateUpdated}
+                onSwitchPatient={(pid) => setActivePatientId(pid)}
+                onJumpMap={() => {
+                  setActiveSection('map');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onTriggerRedAlertModal={(payload) => setAlertModal(payload)}
+              />
             )}
 
             {activeSection === 'map' && (
@@ -524,6 +500,7 @@ export const App: React.FC = () => {
                 patient={activePatient}
                 geminiKey={geminiKey}
                 highlightedNodeId={highlightedNodeId}
+                requestedNodeOpen={requestedMapNode}
                 onStateUpdated={handleStateUpdated}
                 onJumpSwimlane={handleJumpSwimlane}
                 onOpenEmergencyCard={() => setEmergencyOpen(true)}
@@ -569,21 +546,21 @@ export const App: React.FC = () => {
         className="no-print"
         style={{
           background: '#ffffff',
-          borderTop: '1px solid #dfdbd5',
+          borderTop: '1px solid #d8e4ee',
           padding: '32px 24px 40px',
           marginTop: 28,
         }}
       >
         <div
           className="sk-container"
-          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}
+          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16, paddingRight: 72 }}
         >
           <div>
-            <strong style={{ fontSize: 15, color: '#222' }}>
-              呼吸与危重症医学科患者旅程地图的图形医学范式设计与人机交互系统研究
+            <strong style={{ fontSize: 15, color: '#1e293b' }}>
+              呼吸与危重症医学科 患者全周期生命旅程共创平台
             </strong>
-            <div style={{ fontSize: 12.5, color: '#676767', marginTop: 4 }}>
-              北京大学医学部医学人文学院 大学生创新实验项目原型 ／ 全部病例信息均已脱敏并受实名会话权限隔离保护
+            <div style={{ fontSize: 12.5, color: '#5a6a7a', marginTop: 4 }}>
+              北京大学医学部 医学人文学院 ／ 呼吸与危重症医学科
             </div>
           </div>
           <div style={{ display: 'flex', gap: 10 }}>
@@ -594,7 +571,7 @@ export const App: React.FC = () => {
         </div>
       </footer>
 
-      {/* 内置医疗 AI 智能体抽屉 */}
+      {/* 右下角常驻悬浮呼吸守护助手 */}
       {activePatient && (
         <MedicalAgentDrawer
           open={agentOpen}
@@ -602,8 +579,10 @@ export const App: React.FC = () => {
           patient={activePatient}
           senderName={currentSenderName}
           geminiKey={geminiKey}
+          onOpen={() => setAgentOpen(true)}
           onClose={() => setAgentOpen(false)}
           onStateUpdated={handleStateUpdated}
+          onExecuteAction={handleExecuteAgentAction}
           onTriggerAlertModal={(payload) => setAlertModal(payload)}
         />
       )}
@@ -612,7 +591,7 @@ export const App: React.FC = () => {
       {menuOpen && (
         <div className="sk-drawer-backdrop no-print" onClick={() => setMenuOpen(false)}>
           <div className="sk-drawer-panel" onClick={(e) => e.stopPropagation()}>
-            <div style={{ padding: '18px 20px', borderBottom: '1px solid #dfdbd5', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ padding: '18px 20px', borderBottom: '1px solid #d8e4ee', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <strong style={{ fontSize: 17, color: '#0278C7' }}>当前身份与系统设置</strong>
               <button type="button" className="sk-btn-ghost" style={{ minHeight: 34, padding: '4px 10px' }} onClick={() => setMenuOpen(false)}>
                 <X size={16} />
@@ -620,7 +599,7 @@ export const App: React.FC = () => {
             </div>
             <div style={{ padding: '18px 20px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 18 }}>
               {/* 当前登录账号卡片 */}
-              <div style={{ background: '#f6f2ea', borderRadius: 12, padding: 14, border: '1px solid #dfdbd5' }}>
+              <div style={{ background: '#f2f7fb', borderRadius: 12, padding: 14, border: '1px solid #d8e4ee' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                   <strong style={{ fontSize: 15.5, color: '#222' }}>{currentUser.displayName}</strong>
                   <span className={`sk-auth-role-tag sk-auth-role-tag--${currentUser.role}`}>
@@ -717,7 +696,7 @@ export const App: React.FC = () => {
                           textAlign: 'left',
                           padding: '11px 13px',
                           borderRadius: 12,
-                          border: activePatient && pt.id === activePatient.id ? '2px solid #0278C7' : '1px solid #dfdbd5',
+                          border: activePatient && pt.id === activePatient.id ? '2px solid #0278C7' : '1px solid #d8e4ee',
                           background: activePatient && pt.id === activePatient.id ? '#f2f9fe' : '#fff',
                         }}
                       >
@@ -733,37 +712,13 @@ export const App: React.FC = () => {
                 </div>
               )}
 
-              <div style={{ background: '#f6f2ea', borderRadius: 12, padding: 14 }}>
-                <div style={{ fontSize: 13.5, fontWeight: 700, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <KeyRound size={15} color="#0278C7" />
-                  纯 Gemini API Key 配置（可选）
-                </div>
-                <p style={{ fontSize: 12, color: '#5b6c7d', margin: '0 0 8px' }}>
-                  不填也能完整演示全部临床规则预警、双端报警、AI 局部润色与呼吸答疑；填入您自己的 Gemini API Key 后将实时调用 gemini-2.5-flash 增强自然语言生成。
-                </p>
-                <input
-                  className="sk-input"
-                  type="password"
-                  placeholder="AIza...（留空则使用内置临床智能兜底引擎）"
-                  value={geminiKey}
-                  onChange={(e) => handleSaveGeminiKey(e.target.value)}
-                />
-              </div>
-
-              <div style={{ background: '#f4f9fd', border: '1px solid #cfe3f2', borderRadius: 12, padding: 14, fontSize: 12.5, color: '#334155', lineHeight: 1.6 }}>
+              <div style={{ background: '#f2f7fb', border: '1px solid #d8e4ee', borderRadius: 12, padding: 14, fontSize: 12.5, color: '#334155', lineHeight: 1.6 }}>
                 <div style={{ fontWeight: 700, color: '#0278C7', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 5 }}>
                   <ShieldCheck size={15} />
-                  临床研究伦理与权限隔离声明
+                  隐私与权限保护说明
                 </div>
-                本系统已启用服务端实名会话鉴权与最小必要数据裁剪：专业泳道矩阵与每日简报仅向实名医护下发，未终审地图草稿绝不向患者与家属端泄露。
+                仅展示您当前身份授权范围内的健康记录，未经科室核对的内容不会同步给患者和家属。
               </div>
-
-              {role === 'department' && (
-                <button type="button" className="sk-btn-ghost" onClick={handleResetDemo}>
-                  <RefreshCw size={15} />
-                  重置演示数据库为初始状态
-                </button>
-              )}
             </div>
           </div>
         </div>
@@ -918,7 +873,7 @@ export const App: React.FC = () => {
               <div><strong>当前规律用药与氧疗：</strong>{activePatient.currentMedications.join('；')}</div>
             </div>
 
-            <div style={{ background: '#f6f2ea', borderRadius: 14, padding: 14, fontSize: 13.5, color: '#334155', lineHeight: 1.65 }}>
+            <div style={{ background: '#f2f7fb', borderRadius: 14, padding: 14, fontSize: 13.5, color: '#334155', lineHeight: 1.65 }}>
               <strong>等待 120 到达前的四步安全处置：</strong>
               <div>1. 让患者保持半坐位或前倾靠枕坐姿，解开衣领保持气道通畅；</div>
               <div>2. 维持低流量吸氧（1–2 升/分），<strong>切勿自行盲目调大氧流量</strong>；</div>

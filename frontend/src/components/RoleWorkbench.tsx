@@ -311,7 +311,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
         style={{
           marginTop: 12,
           padding: '14px 16px',
-          background: '#f6f2ea',
+          background: '#f2f7fb',
           border: '1px solid #dfd8cc',
           borderRadius: 10,
         }}
@@ -1671,7 +1671,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
           <div
             style={{
               padding: '18px 24px',
-              borderBottom: '1px solid #dfdbd5',
+              borderBottom: '1px solid #d8e4ee',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
@@ -3042,7 +3042,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                       新患者建档录入区
                     </h3>
                     <span className="rea-wb-dual-head-meta">
-                      支持多页病历拍照 OCR 识别 → 脚本抽取硬事实 → 大模型人文解析
+                      支持粘贴病历文本或拍照上传，自动整理患者档案与每日旅程
                     </span>
                   </div>
                   <div className="rea-wb-dual-body">
@@ -3186,7 +3186,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                     </div>
 
                     <button type="submit" className="rea-wb-btn-primary" disabled={busy}>
-                      脚本抽取并大模型解析建档
+                      智能解析并建档
                     </button>
 
                     {lastIntakeResult && (
@@ -3292,7 +3292,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                   <div style={{ fontSize: 12, color: '#1E876C' }}>
                     已由实名登录会话锁定，名下在管患者 {appState.patients.length} 位
                   </div>
-                  <div style={{ paddingTop: 6, borderTop: '1px dashed #dfdbd5', fontSize: 12.5, color: '#46535e' }}>
+                  <div style={{ paddingTop: 6, borderTop: '1px dashed #d8e4ee', fontSize: 12.5, color: '#46535e' }}>
                     当前床位：<strong style={{ color: '#222222' }}>{patient.name}（{patient.bedNo}）</strong>
                     <br />
                     主责护士：<strong style={{ color: '#0278C7' }}>{patient.assignedNurseName}</strong>
@@ -3523,7 +3523,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                         </div>
                       </div>
                       {showExtractDetail && (
-                        <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px dashed #dfdbd5', fontSize: 13.5, color: '#364554', lineHeight: 1.75 }}>
+                        <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px dashed #d8e4ee', fontSize: 13.5, color: '#364554', lineHeight: 1.75 }}>
                           <div><strong>身体与诊疗叙事：</strong>{lastExtracted.physicalModel}</div>
                           <div style={{ marginTop: 4 }}><strong>生活日常与情绪叙事：</strong>{lastExtracted.psychologicalModel}</div>
                         </div>
@@ -3860,7 +3860,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                         key={m.score}
                         type="button"
                         className={`rea-wb-mood-tile ${moodScore === m.score ? 'is-active' : ''}`}
-                        style={{ background: '#ffffff', borderColor: moodScore === m.score ? '#0278C7' : '#dfdbd5' }}
+                        style={{ background: '#ffffff', borderColor: moodScore === m.score ? '#0278C7' : '#d8e4ee' }}
                         onClick={() => setMoodScore(m.score)}
                       >
                         <span className="num-tabular" style={{ fontSize: 21 }}>{m.score} 分</span>
@@ -4343,7 +4343,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                                     maxWidth: 220,
                                     maxHeight: 160,
                                     borderRadius: 8,
-                                    border: '1px solid #dfdbd5',
+                                    border: '1px solid #d8e4ee',
                                     display: 'block',
                                     objectFit: 'cover',
                                   }}
@@ -4421,7 +4421,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                     已由实名登录会话锁定，您提交的所有记录与祝福将自动署名，与患者本人自述严格区分。
                   </span>
 
-                  <div style={{ paddingTop: 8, borderTop: '1px dashed #dfdbd5' }}>
+                  <div style={{ paddingTop: 8, borderTop: '1px dashed #d8e4ee' }}>
                     <div style={{ fontSize: 12, color: '#67727c', marginBottom: 6 }}>
                       协助老人一键免密登录：
                     </div>
@@ -4455,7 +4455,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                   </div>
 
                   {patient.familyAccounts.length > 1 && (
-                    <div style={{ paddingTop: 8, borderTop: '1px dashed #dfdbd5', fontSize: 12, color: '#67727c' }}>
+                    <div style={{ paddingTop: 8, borderTop: '1px dashed #d8e4ee', fontSize: 12, color: '#67727c' }}>
                       同户已实名协同亲属：
                       {patient.familyAccounts.map((f) => `${f.relation}（${f.name}）`).join('、')}
                     </div>
@@ -4801,7 +4801,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                                     style={{
                                       background: localStickerQuery === kw ? '#0278C7' : '#ffffff',
                                       color: localStickerQuery === kw ? '#ffffff' : '#435259',
-                                      border: '1px solid #dfdbd5',
+                                      border: '1px solid #d8e4ee',
                                       padding: '2px 9px',
                                       fontSize: 11.5,
                                     }}
@@ -4822,7 +4822,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                                 stickerCategory === 'daily') && (
                                 <select
                                   className="rea-wb-select"
-                                  style={{ width: 'auto', minHeight: 32, padding: '3px 10px', fontSize: 12, background: '#ffffff', borderColor: '#dfdbd5' }}
+                                  style={{ width: 'auto', minHeight: 32, padding: '3px 10px', fontSize: 12, background: '#ffffff', borderColor: '#d8e4ee' }}
                                   value={stickerSourceFilter}
                                   onChange={(e) => {
                                     setStickerSourceFilter(e.target.value);
@@ -4871,7 +4871,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                                   key={kw}
                                   type="button"
                                   className="sk-link-btn"
-                                  style={{ background: '#ffffff', border: '1px solid #dfdbd5', padding: '2px 10px', fontSize: 12 }}
+                                  style={{ background: '#ffffff', border: '1px solid #d8e4ee', padding: '2px 10px', fontSize: 12 }}
                                   onClick={() => void runOnlineStickerSearch(kw)}
                                 >
                                   {kw}
@@ -5048,7 +5048,7 @@ export const RoleWorkbench: React.FC<RoleWorkbenchProps> = ({
                                   maxWidth: 220,
                                   maxHeight: 160,
                                   borderRadius: 8,
-                                  border: '1px solid #dfdbd5',
+                                  border: '1px solid #d8e4ee',
                                   display: 'block',
                                   objectFit: 'cover',
                                 }}

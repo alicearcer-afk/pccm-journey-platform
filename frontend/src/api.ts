@@ -214,11 +214,44 @@ export interface NurseDailyLog {
   modelRouting: { physical: string; psychological: string };
 }
 
+export interface AgentActionPayload {
+  section?: NavSection;
+  nodeId?: string;
+  elderMode?: boolean;
+  openEmergency?: boolean;
+  openProfile?: boolean;
+  jumpFollowup?: boolean;
+}
+
+export interface AgentActionResult {
+  type:
+    | 'open_journey_day'
+    | 'navigate_view'
+    | 'record_home_checkin'
+    | 'record_patient_mood'
+    | 'open_emergency_card'
+    | 'open_patient_profile'
+    | 'toggle_elder_mode'
+    | 'query_patient_schedule';
+  status: 'executed' | 'blocked' | 'info';
+  title: string;
+  detail: string;
+  payload?: AgentActionPayload;
+  ctaLabel?: string;
+}
+
 export interface AgentMessage {
   id: string;
+  sessionId?: string;
   role: 'user' | 'assistant';
   senderName?: string;
   text: string;
+  imageUrl?: string;
+  imageName?: string;
+  ocrText?: string;
+  ocrEngine?: string;
+  actions?: AgentActionResult[];
+  memoryTurns?: number;
   urgency?: 'red' | 'yellow' | 'green';
   signals?: string[];
   createdAt: string;
@@ -390,6 +423,8 @@ export function stopChineseSpeech(): void {
   speechSeq += 1;
   if (currentAudio) {
     try {
+      currentAudio.onended = null;
+      currentAudio.onerror = null;
       currentAudio.pause();
       currentAudio.currentTime = 0;
     } catch {
@@ -411,6 +446,115 @@ export function stopChineseSpeech(): void {
   notifySpeech(false);
 }
 
+const ttsBlobCache = new Map<string, Blob>();
+// 44 字节极短静音 WAV，用于在用户点击瞬间同步解锁 Safari / Chrome 的音频播放权限
+const SILENT_UNLOCK_WAV =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+let unlockedAudioEl: HTMLAudioElement | null = null;
+
+function getOrUnlockAudioElement(): HTMLAudioElement {
+  if (!unlockedAudioEl) {
+    unlockedAudioEl = new Audio();
+    unlockedAudioEl.preload = 'auto';
+  }
+  // 必须在点击事件同步调用栈内触发一次 play()，否则异步返回音频后会被浏览器静音策略拦截
+  try {
+    unlockedAudioEl.src = SILENT_UNLOCK_WAV;
+    unlockedAudioEl.volume = 0.01;
+    const p = unlockedAudioEl.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {});
+    }
+  } catch {
+    // ignore
+  }
+  return unlockedAudioEl;
+}
+
+function splitIntoSpeechChunks(text: string): string[] {
+  const normalized = text.replace(/\s+/g, ' ').trim();
+  if (normalized.length <= 42) return [normalized];
+
+  // 按中文句号/感叹号/问号/分号拆分为自然短句，首句控制在 ~24-40 字内，实现 1 秒内闪电出声
+  const rawParts = normalized
+    .split(/(?<=[。！？；\n])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const chunks: string[] = [];
+  for (const part of rawParts) {
+    if (part.length <= 48) {
+      // 合并过短碎片（但保持首句短小以最快出声）
+      const limit = chunks.length === 0 ? 36 : 56;
+      if (chunks.length > 0 && chunks[chunks.length - 1].length + part.length <= limit) {
+        chunks[chunks.length - 1] += part;
+      } else {
+        chunks.push(part);
+      }
+    } else {
+      // 单个长句再按逗号软拆
+      const subParts = part.split(/(?<=[，,])/).map((s) => s.trim()).filter(Boolean);
+      let buf = '';
+      for (const sp of subParts) {
+        const subLimit = chunks.length === 0 && !buf ? 34 : 52;
+        if (buf && buf.length + sp.length > subLimit) {
+          chunks.push(buf);
+          buf = sp;
+        } else {
+          buf += sp;
+        }
+      }
+      if (buf) chunks.push(buf);
+    }
+  }
+  return chunks.length ? chunks : [normalized];
+}
+
+function fetchTtsChunkBlob(chunk: string): Promise<Blob> {
+  const cached = ttsBlobCache.get(chunk);
+  if (cached) return Promise.resolve(cached);
+  return fetch('/api/tts/speak', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ text: chunk, rate: 175 }),
+  })
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.blob();
+    })
+    .then((blob) => {
+      if (ttsBlobCache.size >= 80) {
+        const firstKey = ttsBlobCache.keys().next().value;
+        if (firstKey) ttsBlobCache.delete(firstKey);
+      }
+      ttsBlobCache.set(chunk, blob);
+      return blob;
+    });
+}
+
+function pickBestNaturalChineseVoice(): SpeechSynthesisVoice | null {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return null;
+  const zhVoices = voices.filter((v) => /zh|cmn|chinese/i.test(`${v.lang} ${v.name}`));
+  if (!zhVoices.length) return null;
+
+  const scoreVoice = (v: SpeechSynthesisVoice): number => {
+    const label = `${v.name} ${v.voiceURI}`.toLowerCase();
+    let score = 0;
+    if (/xiaoxiao|xiaoyi|yunxi|yunyang/.test(label)) score += 120; // Edge 微软神经自然声线
+    if (/natural|online|neural|premium|enhanced|siri/.test(label)) score += 90;
+    if (/google\s*普通话/.test(label)) score += 75;
+    if (/meijia|mei-jia|yating|lili|shanshan/.test(label)) score += 60;
+    if (/zh-cn|zh_cn/.test(v.lang.toLowerCase())) score += 25;
+    if (/espeak|compact|robot/.test(label)) score -= 80;
+    return score;
+  };
+
+  return [...zhVoices].sort((a, b) => scoreVoice(b) - scoreVoice(a))[0] ?? null;
+}
+
 export function speakChinese(text: string): void {
   if (typeof window === 'undefined') return;
   const clean = (text || '').trim();
@@ -420,7 +564,11 @@ export function speakChinese(text: string): void {
   const seq = speechSeq;
   notifySpeech(true);
 
-  const fallbackBrowserTts = () => {
+  // 关键：在用户点击同步上下文内立刻解锁单例 Audio 元素，根治异步 fetch 返回后被浏览器静音拦截的问题
+  const audio = getOrUnlockAudioElement();
+  currentAudio = audio;
+
+  const fallbackBrowserTts = (remainingText: string) => {
     if (seq !== speechSeq) return;
     if (!('speechSynthesis' in window)) {
       notifySpeech(false);
@@ -428,9 +576,14 @@ export function speakChinese(text: string): void {
     }
     try {
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(clean);
-      utter.lang = 'zh-CN';
-      utter.rate = 0.92;
+      const utter = new SpeechSynthesisUtterance(remainingText);
+      const bestVoice = pickBestNaturalChineseVoice();
+      if (bestVoice) {
+        utter.voice = bestVoice;
+      }
+      utter.lang = bestVoice?.lang || 'zh-CN';
+      utter.rate = 0.94;
+      utter.pitch = 1.02;
       utter.volume = 1;
       utter.onend = () => {
         if (seq === speechSeq) notifySpeech(false);
@@ -444,40 +597,66 @@ export function speakChinese(text: string): void {
     }
   };
 
-  fetch('/api/tts/speak', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify({ text: clean, rate: 175 }),
-  })
-    .then(async (res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.blob();
-    })
-    .then((blob) => {
-      if (seq !== speechSeq) return;
-      const url = URL.createObjectURL(blob);
-      const audio = new Audio(url);
-      audio.volume = 1.0;
-      currentAudio = audio;
-      currentAudioUrl = url;
-      audio.onended = () => {
-        if (seq === speechSeq) stopChineseSpeech();
-      };
-      audio.onerror = () => {
-        if (seq === speechSeq) {
-          stopChineseSpeech();
-          fallbackBrowserTts();
+  // 分句流式无缝接力播报：首句 ~1 秒内即刻出声，播放当前句的同时后台预取下一句实现零停顿衔接
+  const chunks = splitIntoSpeechChunks(clean);
+  const prefetchPromises = new Map<number, Promise<Blob>>();
+  const ensureChunk = (idx: number) => {
+    if (!prefetchPromises.has(idx)) {
+      prefetchPromises.set(idx, fetchTtsChunkBlob(chunks[idx]));
+    }
+    return prefetchPromises.get(idx)!;
+  };
+
+  const playChunkAt = (idx: number) => {
+    if (seq !== speechSeq) return;
+    if (idx >= chunks.length) {
+      stopChineseSpeech();
+      return;
+    }
+
+    // 预取下一句，做到整段长文无缝流畅朗读
+    if (idx + 1 < chunks.length) {
+      void ensureChunk(idx + 1).catch(() => {});
+    }
+
+    ensureChunk(idx)
+      .then((blob) => {
+        if (seq !== speechSeq) return;
+        if (currentAudioUrl) {
+          URL.revokeObjectURL(currentAudioUrl);
+          currentAudioUrl = null;
         }
-      };
-      audio.play().catch(() => {
+        const url = URL.createObjectURL(blob);
+        currentAudioUrl = url;
+        audio.src = url;
+        audio.volume = 1.0;
+        audio.onended = () => {
+          if (seq === speechSeq) {
+            playChunkAt(idx + 1);
+          }
+        };
+        audio.onerror = () => {
+          if (seq === speechSeq) {
+            const rest = chunks.slice(idx).join('');
+            stopChineseSpeech();
+            fallbackBrowserTts(rest);
+          }
+        };
+        audio.play().catch(() => {
+          if (seq === speechSeq) {
+            const rest = chunks.slice(idx).join('');
+            stopChineseSpeech();
+            fallbackBrowserTts(rest);
+          }
+        });
+      })
+      .catch(() => {
         if (seq === speechSeq) {
-          stopChineseSpeech();
-          fallbackBrowserTts();
+          const rest = chunks.slice(idx).join('');
+          fallbackBrowserTts(rest);
         }
       });
-    })
-    .catch(() => {
-      fallbackBrowserTts();
-    });
+  };
+
+  playChunkAt(0);
 }

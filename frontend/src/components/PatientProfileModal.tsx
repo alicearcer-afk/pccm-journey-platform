@@ -20,13 +20,6 @@ export const PatientProfileModal: React.FC<PatientProfileModalProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
 
-  const reviewLabel =
-    patient.reviewState.status === 'published'
-      ? `v${patient.reviewState.version} 已终审投放`
-      : patient.reviewState.status === 'nurse_reviewed'
-        ? `v${patient.reviewState.version} 待科室终审`
-        : `v${patient.reviewState.version} 待护士初审`;
-
   return (
     <div className="sk-modal-backdrop no-print" onClick={onClose} role="dialog" aria-modal="true" aria-label="患者个人信息档案">
       <div className="rea-profile-modal" onClick={(e) => e.stopPropagation()}>
@@ -40,7 +33,6 @@ export const PatientProfileModal: React.FC<PatientProfileModalProps> = ({
                 <span className="rea-profile-chip">
                   {patient.gender} ／ {patient.age} 岁 ／ {patient.bedNo}
                 </span>
-                <span className="rea-profile-chip num-tabular">{reviewLabel}</span>
               </div>
               <div className="rea-profile-sub num-tabular">
                 住院周期：{patient.admissionDate} 至 {patient.dischargeDate} ／ 主管医生：{patient.doctor} ／ 责任护士：{patient.assignedNurseName}
@@ -144,7 +136,7 @@ export const PatientProfileModal: React.FC<PatientProfileModalProps> = ({
                   key={fam.id}
                   style={{
                     background: '#ffffff',
-                    border: '1px solid #dfdbd5',
+                    border: '1px solid #d8e4ee',
                     borderRadius: 8,
                     padding: '10px 12px',
                     display: 'flex',

@@ -137,44 +137,41 @@ interface SwimlaneManualPayload {
 }
 
 const MACRO_TONE_BG: Record<MatrixMacroStage['tone'], string> = {
-  'teal-1': '#3D7E8A',
-  'teal-2': '#2F6F82',
-  'teal-3': '#26617A',
-  'teal-4': '#1E876C',
-  alert: '#B84234',
+  'teal-1': '#e8f3fa',
+  'teal-2': '#e8f3fa',
+  'teal-3': '#e8f3fa',
+  'teal-4': '#e8f3fa',
+  alert: '#dcecf8',
 };
 
-const MOOD_COLORS: Record<MatrixEmotionPoint['mood'], string> = {
-  distressed: '#C93B2B',
-  anxious: '#DE4E31',
-  worried: '#D67B28',
-  tired: '#9E7342',
-  neutral: '#64748B',
-  relieved: '#2C8A99',
-  hopeful: '#1E876C',
-  reassured: '#187B5E',
-  happy: '#138A63',
-};
+const BLUE_PRIMARY = '#0076a9';
+const BLUE_DEEP = '#005b87';
+const BLUE_BORDER = '#cde0ee';
+const BLUE_CELL_BORDER = '#dbe6ef';
+const BLUE_LANE_BG = '#f0f6fb';
+const INK_PRIMARY = '#111827';
+const INK_SECONDARY = '#374151';
+const INK_MUTED = '#4b5563';
 
-/** 9 类法定情绪矢量表情圆标（严禁使用 emoji） */
+/** 9 类情绪矢量表情圆标（医疗蓝白线稿风，严禁使用 emoji） */
 const renderMoodFaceSvg = (cx: number, cy: number, mood: MatrixEmotionPoint['mood']) => {
-  const col = MOOD_COLORS[mood] || '#2C8A99';
-  const r = 13;
-  let mouth: React.ReactNode = <line x1={cx - 4.5} y1={cy + 4.5} x2={cx + 4.5} y2={cy + 4.5} stroke={col} strokeWidth="1.8" strokeLinecap="round" />;
+  const col = BLUE_PRIMARY;
+  const r = 12;
+  let mouth: React.ReactNode = <line x1={cx - 4.2} y1={cy + 4.2} x2={cx + 4.2} y2={cy + 4.2} stroke={col} strokeWidth="1.6" strokeLinecap="round" />;
   if (mood === 'distressed' || mood === 'anxious') {
-    mouth = <path d={`M ${cx - 5} ${cy + 6.5} Q ${cx} ${cy + 1.5} ${cx + 5} ${cy + 6.5}`} fill="none" stroke={col} strokeWidth="1.8" strokeLinecap="round" />;
+    mouth = <path d={`M ${cx - 4.6} ${cy + 6} Q ${cx} ${cy + 1.4} ${cx + 4.6} ${cy + 6}`} fill="none" stroke={col} strokeWidth="1.6" strokeLinecap="round" />;
   } else if (mood === 'worried' || mood === 'tired') {
-    mouth = <path d={`M ${cx - 4.5} ${cy + 5.5} Q ${cx} ${cy + 3} ${cx + 4.5} ${cy + 5.5}`} fill="none" stroke={col} strokeWidth="1.7" strokeLinecap="round" />;
+    mouth = <path d={`M ${cx - 4.2} ${cy + 5.2} Q ${cx} ${cy + 2.8} ${cx + 4.2} ${cy + 5.2}`} fill="none" stroke={col} strokeWidth="1.5" strokeLinecap="round" />;
   } else if (mood === 'relieved' || mood === 'hopeful') {
-    mouth = <path d={`M ${cx - 4.5} ${cy + 3.5} Q ${cx} ${cy + 7} ${cx + 4.5} ${cy + 3.5}`} fill="none" stroke={col} strokeWidth="1.8" strokeLinecap="round" />;
+    mouth = <path d={`M ${cx - 4.2} ${cy + 3.2} Q ${cx} ${cy + 6.6} ${cx + 4.2} ${cy + 3.2}`} fill="none" stroke={col} strokeWidth="1.6" strokeLinecap="round" />;
   } else if (mood === 'reassured' || mood === 'happy') {
-    mouth = <path d={`M ${cx - 5.5} ${cy + 2.8} Q ${cx} ${cy + 8.5} ${cx + 5.5} ${cy + 2.8}`} fill="none" stroke={col} strokeWidth="2" strokeLinecap="round" />;
+    mouth = <path d={`M ${cx - 5} ${cy + 2.6} Q ${cx} ${cy + 8} ${cx + 5} ${cy + 2.6}`} fill="none" stroke={col} strokeWidth="1.7" strokeLinecap="round" />;
   }
   return (
     <g>
-      <circle cx={cx} cy={cy} r={r} fill="#ffffff" stroke={col} strokeWidth="2.2" />
-      <circle cx={cx - 4.2} cy={cy - 2.6} r={1.6} fill={col} />
-      <circle cx={cx + 4.2} cy={cy - 2.6} r={1.6} fill={col} />
+      <circle cx={cx} cy={cy} r={r} fill="#ffffff" stroke={col} strokeWidth="1.7" />
+      <circle cx={cx - 3.8} cy={cy - 2.4} r={1.4} fill={col} />
+      <circle cx={cx + 3.8} cy={cy - 2.4} r={1.4} fill={col} />
       {mouth}
     </g>
   );
@@ -401,72 +398,34 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
   return (
     <section className="sk-band-sand no-print">
       <div className="sk-container">
-        {/* 标题与实时逐日同步标识 */}
-        <div className="sk-section-header" style={{ marginBottom: 14 }}>
+        {/* 标题与临床内部视图标识 */}
+        <div className="sk-section-header" style={{ marginBottom: 12 }}>
           <div>
-            <h2 className="sk-section-title">患者全周期旅程泳道矩阵表（住院逐日实时更新）</h2>
-            <p className="sk-section-sub">
-              住院期间每日完整入表，由科室病历建档、责任护士查房日志与患者/家属记录自动同步制表；支持点击任意日期列双向跳转旅程地图
+            <h2 className="sk-section-title" style={{ color: INK_PRIMARY }}>患者全周期旅程泳道矩阵表</h2>
+            <p className="sk-section-sub" style={{ color: INK_SECONDARY }}>
+              根据住院病历、查房记录与随访信息自动整理入表；点击任意日期列可跳转至对应旅程卡片
             </p>
           </div>
-          <span className="src-badge clinician">
-            <Lock size={12} />
-            临床内部专业视图（患者与家属端严格隐藏）
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '5px 12px',
+              borderRadius: 6,
+              background: '#ffffff',
+              border: `1px solid ${BLUE_BORDER}`,
+              fontSize: 12.5,
+              fontWeight: 600,
+              color: INK_PRIMARY,
+            }}
+          >
+            <Lock size={12} color={BLUE_PRIMARY} />
+            仅医护端可见
           </span>
         </div>
 
-        {/* 实时自动更新与住院逐日覆盖状态条 */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: 12,
-            flexWrap: 'wrap',
-            marginBottom: 12,
-            padding: '10px 15px',
-            borderRadius: 11,
-            background: '#edf8f4',
-            border: '1px solid #bce2d4',
-            fontSize: 13,
-            color: '#155745',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap' }}>
-            <span
-              style={{
-                width: 9,
-                height: 9,
-                borderRadius: '50%',
-                background: '#1E876C',
-                boxShadow: '0 0 0 4px rgba(30, 135, 108, 0.2)',
-                flexShrink: 0,
-              }}
-              aria-hidden="true"
-            />
-            <strong>实时自动同步入表</strong>
-            <span>
-              住院期间已逐日覆盖 <strong className="num-tabular">{inpatientDaysCount}</strong> 天（每日 1 列不遗漏），任何新增查房日志、心情与随访数据提交后自动即时刷新矩阵
-            </span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            {lastSyncedAt && (
-              <span className="num-tabular" style={{ fontSize: 12, color: '#2b6f5c' }}>
-                最近同步 {lastSyncedAt}
-              </span>
-            )}
-            <button
-              type="button"
-              className="a3-tool-btn"
-              style={{ minHeight: 28, padding: '3px 10px', fontSize: 12, borderColor: '#86c8b2', color: '#155745' }}
-              onClick={() => void loadMatrix()}
-            >
-              立即刷新
-            </button>
-          </div>
-        </div>
-
-        {/* 控制工具条：住院逐日视图 + 质检 + 规则手册 + 导出 JSON */}
+        {/* 蓝白极简工具条：同步状态 + 校验 + 表格规范 + 导出 */}
         <div
           style={{
             display: 'flex',
@@ -477,30 +436,47 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
             marginBottom: 14,
             padding: '10px 14px',
             background: '#ffffff',
-            border: '1px solid #d8e0e8',
-            borderRadius: 12,
+            border: `1px solid ${BLUE_BORDER}`,
+            borderRadius: 8,
+            color: INK_PRIMARY,
           }}
         >
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-            <span style={{ fontSize: 13.5, fontWeight: 700, color: '#0278C7' }}>
-              住院逐日完整视图
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', fontSize: 13, color: INK_PRIMARY }}>
+            <strong>住院逐日完整视图</strong>
+            <span style={{ color: INK_SECONDARY }}>
+              已涵盖住院 <strong className="num-tabular" style={{ color: INK_PRIMARY }}>{inpatientDaysCount}</strong> 天
             </span>
+            {lastSyncedAt && (
+              <span className="num-tabular" style={{ fontSize: 12.5, color: INK_MUTED }}>
+                最近更新 {lastSyncedAt}
+              </span>
+            )}
           </div>
 
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+            <button
+              type="button"
+              className="a3-tool-btn"
+              style={{ borderColor: BLUE_BORDER, color: INK_PRIMARY, background: '#ffffff' }}
+              onClick={() => void loadMatrix()}
+            >
+              刷新数据
+            </button>
+
             {qa && (
               <button
                 type="button"
                 className={`a3-tool-btn ${activePanel === 'qa' ? 'active' : ''}`}
                 style={{
-                  borderColor: qa.allPassed ? '#1E876C' : '#d98218',
-                  color: qa.allPassed ? '#166a54' : '#9a5408',
+                  borderColor: activePanel === 'qa' ? BLUE_PRIMARY : BLUE_BORDER,
+                  color: activePanel === 'qa' ? '#ffffff' : INK_PRIMARY,
+                  background: activePanel === 'qa' ? BLUE_PRIMARY : '#ffffff',
                 }}
                 onClick={() => setActivePanel((p) => (p === 'qa' ? 'none' : 'qa'))}
               >
                 {qa.allPassed ? <ShieldCheck size={14} /> : <AlertTriangle size={14} />}
                 <span className="num-tabular">
-                  矩阵质检 {qa.passedCount}/{qa.totalCount}
+                  完整性核对 {qa.passedCount}/{qa.totalCount}
                 </span>
               </button>
             )}
@@ -508,16 +484,26 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
             <button
               type="button"
               className={`a3-tool-btn ${activePanel === 'rules' ? 'active' : ''}`}
+              style={{
+                borderColor: activePanel === 'rules' ? BLUE_PRIMARY : BLUE_BORDER,
+                color: activePanel === 'rules' ? '#ffffff' : INK_PRIMARY,
+                background: activePanel === 'rules' ? BLUE_PRIMARY : '#ffffff',
+              }}
               onClick={() => setActivePanel((p) => (p === 'rules' ? 'none' : 'rules'))}
             >
               <BookOpen size={14} />
-              泳道规则 V2.0
+              制表规范
             </button>
 
             <div className="swimlane-export-wrap" ref={exportWrapRef}>
               <button
                 type="button"
                 className={`a3-tool-btn ${exportMenuOpen ? 'active' : ''}`}
+                style={{
+                  borderColor: BLUE_PRIMARY,
+                  color: '#ffffff',
+                  background: BLUE_PRIMARY,
+                }}
                 disabled={!matrix || Boolean(exportingFormat)}
                 aria-haspopup="menu"
                 aria-expanded={exportMenuOpen}
@@ -536,10 +522,10 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                     className="swimlane-export-item"
                     onClick={() => void handleExportFormat('xlsx')}
                   >
-                    <FileSpreadsheet size={16} color="#1E876C" style={{ flexShrink: 0 }} />
+                    <FileSpreadsheet size={16} color={BLUE_PRIMARY} style={{ flexShrink: 0 }} />
                     <div>
                       <div className="swimlane-export-item-title">Excel 表格（.xlsx）</div>
-                      <div className="swimlane-export-item-desc">保留合并单元格、配色与分栏排版</div>
+                      <div className="swimlane-export-item-desc">保留合并单元格与完整分栏排版</div>
                     </div>
                   </button>
 
@@ -549,10 +535,10 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                     className="swimlane-export-item"
                     onClick={() => void handleExportFormat('csv')}
                   >
-                    <FileText size={16} color="#0278C7" style={{ flexShrink: 0 }} />
+                    <FileText size={16} color={BLUE_PRIMARY} style={{ flexShrink: 0 }} />
                     <div>
                       <div className="swimlane-export-item-title">数据表格（.csv）</div>
-                      <div className="swimlane-export-item-desc">UTF-8 通用格式，适配 Excel 与统计分析</div>
+                      <div className="swimlane-export-item-desc">UTF-8 通用格式，适配统计分析</div>
                     </div>
                   </button>
 
@@ -562,7 +548,7 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                     className="swimlane-export-item"
                     onClick={() => void handleExportFormat('png')}
                   >
-                    <ImageIcon size={16} color="#B84234" style={{ flexShrink: 0 }} />
+                    <ImageIcon size={16} color={BLUE_PRIMARY} style={{ flexShrink: 0 }} />
                     <div>
                       <div className="swimlane-export-item-title">高清长图（.png）</div>
                       <div className="swimlane-export-item-desc">完整列宽无裁切，适合汇报与打印</div>
@@ -574,65 +560,85 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
           </div>
         </div>
 
-        {/* 可折叠 1：8 项程序化自动质检报告 */}
+        {/* 可折叠 1：完整性核对报告 */}
         {activePanel === 'qa' && qa && (
           <div
             style={{
               background: '#ffffff',
-              border: '1px solid #d8e0e8',
-              borderRadius: 12,
+              border: `1px solid ${BLUE_BORDER}`,
+              borderRadius: 8,
               padding: '14px 18px',
               marginBottom: 14,
+              color: INK_PRIMARY,
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-              <strong style={{ fontSize: 14.5, color: '#222' }}>
-                泳道矩阵 8 项程序化自动质检（规则 {qa.rulesVersion}）
+              <strong style={{ fontSize: 14.5, color: INK_PRIMARY }}>
+                泳道矩阵完整性核对（{qa.passedCount}/{qa.totalCount} 项通过）
               </strong>
-              <button type="button" className="sk-link-btn" onClick={() => setActivePanel('none')}>
+              <button type="button" className="sk-link-btn" style={{ color: BLUE_PRIMARY }} onClick={() => setActivePanel('none')}>
                 收起
               </button>
             </div>
             <div className="a3-qa-grid">
               {qa.checks.map((ck) => (
-                <div key={ck.id} className={`a3-qa-item ${ck.passed ? 'is-pass' : 'is-warn'}`}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13 }}>
-                    {ck.passed ? <CheckCircle2 size={14} color="#1E876C" /> : <AlertTriangle size={14} color="#d98218" />}
+                <div
+                  key={ck.id}
+                  style={{
+                    background: '#f7fbfe',
+                    border: `1px solid ${BLUE_BORDER}`,
+                    borderLeft: `3px solid ${ck.passed ? BLUE_PRIMARY : '#94a3b8'}`,
+                    borderRadius: 6,
+                    padding: '10px 12px',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13, color: INK_PRIMARY }}>
+                    {ck.passed ? <CheckCircle2 size={14} color={BLUE_PRIMARY} /> : <AlertTriangle size={14} color={INK_PRIMARY} />}
                     <span>{ck.title}</span>
                   </div>
-                  <div style={{ fontSize: 12, color: '#556575', marginTop: 4, lineHeight: 1.5 }}>{ck.detail}</div>
+                  <div style={{ fontSize: 12, color: INK_SECONDARY, marginTop: 4, lineHeight: 1.5 }}>{ck.detail}</div>
                 </div>
               ))}
             </div>
           </div>
         )}
 
-        {/* 可折叠 2：内置泳道规则手册 V2.0 */}
+        {/* 可折叠 2：制表规范说明 */}
         {activePanel === 'rules' && (
           <div
             style={{
               background: '#ffffff',
-              border: '1px solid #d8e0e8',
-              borderRadius: 12,
+              border: `1px solid ${BLUE_BORDER}`,
+              borderRadius: 8,
               padding: '14px 18px',
               marginBottom: 14,
+              color: INK_PRIMARY,
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-              <strong style={{ fontSize: 14.5, color: '#0278C7' }}>
-                {manual?.title || 'PCCM 患者旅程泳道矩阵表：文本抽取、多源同步与结构化转换规则（V2.0）'}
+              <strong style={{ fontSize: 14.5, color: INK_PRIMARY }}>
+                {manual?.title || '患者旅程泳道矩阵制表规范'}
               </strong>
-              <button type="button" className="sk-link-btn" onClick={() => setActivePanel('none')}>
+              <button type="button" className="sk-link-btn" style={{ color: BLUE_PRIMARY }} onClick={() => setActivePanel('none')}>
                 收起
               </button>
             </div>
             <div className="swimlane-rules-grid">
               {(manual?.keyRules ?? []).map((r) => (
-                <div key={r.id} className="a3-qa-item" style={{ borderLeftColor: '#0278C7' }}>
-                  <div style={{ fontWeight: 700, fontSize: 13, color: '#222' }}>
+                <div
+                  key={r.id}
+                  style={{
+                    background: '#f7fbfe',
+                    border: `1px solid ${BLUE_BORDER}`,
+                    borderLeft: `3px solid ${BLUE_PRIMARY}`,
+                    borderRadius: 6,
+                    padding: '10px 12px',
+                  }}
+                >
+                  <div style={{ fontWeight: 700, fontSize: 13, color: INK_PRIMARY }}>
                     {r.id}. {r.title}
                   </div>
-                  <div style={{ fontSize: 12, color: '#556575', marginTop: 4, lineHeight: 1.5 }}>{r.desc}</div>
+                  <div style={{ fontSize: 12, color: INK_SECONDARY, marginTop: 4, lineHeight: 1.5 }}>{r.desc}</div>
                 </div>
               ))}
             </div>
@@ -640,12 +646,12 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
         )}
 
         {loading && !matrix ? (
-          <div style={{ padding: 48, textAlign: 'center', background: '#fff', borderRadius: 14, border: '1px solid #dfdbd5' }}>
-            <Loader2 size={24} color="#0278C7" className="spin-icon" />
-            <div style={{ marginTop: 8, color: '#556575' }}>正在按 V2.0 规则构建结构化泳道矩阵并执行 8 项自动质检...</div>
+          <div style={{ padding: 48, textAlign: 'center', background: '#fff', borderRadius: 8, border: `1px solid ${BLUE_BORDER}` }}>
+            <Loader2 size={24} color={BLUE_PRIMARY} className="spin-icon" />
+            <div style={{ marginTop: 8, color: INK_SECONDARY }}>正在整理泳道矩阵表格...</div>
           </div>
         ) : errorMsg ? (
-          <div style={{ padding: 28, background: '#fff5f3', border: '1px solid #de4e31', borderRadius: 12, color: '#a62c16' }}>
+          <div style={{ padding: 20, background: '#ffffff', border: `1px solid ${BLUE_BORDER}`, borderLeft: `4px solid ${BLUE_PRIMARY}`, borderRadius: 8, color: INK_PRIMARY }}>
             {errorMsg}
           </div>
         ) : matrix && (
@@ -679,36 +685,49 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
 
             {/* 外层白卡壳体：档案摘录始终全宽稳固，绝不随宽表横滑被截断 */}
             <div className={`swimlane-shell ${mobileViewMode === 'table' ? 'is-mobile-table' : 'is-mobile-card'}`}>
-              {/* 一级忠实临床档案摘录行（独立于横滑区之外，手机端可折叠次要长文本） */}
+              {/* 两段式临床病历档案卡：基础身份四栏栅格 + 结构化诊断/主诉/检查明细 */}
               <div className="swimlane-meta-card">
-                <div className="swimlane-meta-primary">
-                  <span>
-                    <strong>患者：</strong>
-                    {matrix.meta.patientName}（{matrix.meta.gender}，{matrix.meta.age}岁）
-                  </span>
-                  <span>
-                    <strong>床号：</strong>
-                    {matrix.meta.bedNo}
-                  </span>
-                  <span>
-                    <strong>医护：</strong>
-                    {matrix.meta.doctor} ／ {matrix.meta.assignedNurseName}
-                  </span>
-                  <span style={{ color: '#DE4E31', fontWeight: 700 }}>
-                    药物过敏史：{matrix.meta.allergies}
-                  </span>
+                <div className="swimlane-meta-grid">
+                  <div className="swimlane-meta-kv">
+                    <span className="swimlane-meta-k">患者信息</span>
+                    <span className="swimlane-meta-v">
+                      {matrix.meta.patientName}
+                      <span className="swimlane-meta-sub">{matrix.meta.gender}，{matrix.meta.age}岁</span>
+                    </span>
+                  </div>
+                  <div className="swimlane-meta-kv">
+                    <span className="swimlane-meta-k">住院床号</span>
+                    <span className="swimlane-meta-v num-tabular">{matrix.meta.bedNo}</span>
+                  </div>
+                  <div className="swimlane-meta-kv">
+                    <span className="swimlane-meta-k">主管医生 ／ 责任护士</span>
+                    <span className="swimlane-meta-v">{matrix.meta.doctor} ／ {matrix.meta.assignedNurseName}</span>
+                  </div>
+                  <div className="swimlane-meta-kv">
+                    <span className="swimlane-meta-k">药物过敏史</span>
+                    <span className="swimlane-meta-v">{matrix.meta.allergies}</span>
+                  </div>
                 </div>
+
                 <div className={`swimlane-meta-extra ${metaExpanded ? 'is-open' : ''}`}>
-                  <div>
-                    <strong>临床诊断：</strong>
-                    {matrix.meta.diagnoses.join('；')} ／ <strong>主诉：</strong>
-                    {matrix.meta.chiefComplaint}
-                  </div>
-                  <div>
-                    <strong>既往史与主要检查：</strong>
-                    {matrix.meta.pastHistory}；{matrix.meta.keyExams}
+                  <div className="swimlane-meta-rows">
+                    <div className="swimlane-meta-row">
+                      <span className="swimlane-meta-row-label">临床诊断</span>
+                      <span className="swimlane-meta-row-val">{matrix.meta.diagnoses.join('；')}</span>
+                    </div>
+                    <div className="swimlane-meta-row">
+                      <span className="swimlane-meta-row-label">主诉</span>
+                      <span className="swimlane-meta-row-val">{matrix.meta.chiefComplaint}</span>
+                    </div>
+                    <div className="swimlane-meta-row">
+                      <span className="swimlane-meta-row-label">既往史与检查</span>
+                      <span className="swimlane-meta-row-val">
+                        {matrix.meta.pastHistory}；{matrix.meta.keyExams}
+                      </span>
+                    </div>
                   </div>
                 </div>
+
                 <button
                   type="button"
                   className="swimlane-meta-toggle"
@@ -724,8 +743,6 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                   {/* 横滑日期/子阶段选择胶囊条 */}
                   <div className="swimlane-day-pills" role="tablist" aria-label="选择住院阶段与日期">
                     {matrix.subStages.map((sub, idx) => {
-                      const ms = matrix.macroStages.find((m) => idx >= m.colStart && idx <= m.colEnd);
-                      const dotColor = ms ? MACRO_TONE_BG[ms.tone] : '#275A63';
                       const isSel = idx === safeColIdx;
                       return (
                         <button
@@ -737,7 +754,7 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                           onClick={() => setSelectedColIdx(idx)}
                         >
                           <span className="swimlane-day-pill-top">
-                            <i style={{ background: dotColor }} />
+                            <i style={{ background: isSel ? BLUE_PRIMARY : '#9ec5df' }} />
                             <span>{sub.name}</span>
                           </span>
                           <span className="swimlane-day-pill-date num-tabular">{sub.dateLabel}</span>
@@ -776,7 +793,7 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                     {/* 顶部宏观阶段与子阶段头 */}
                     <div
                       className="swimlane-day-card-head"
-                      style={{ background: activeMacroStage ? MACRO_TONE_BG[activeMacroStage.tone] : '#275A63' }}
+                      style={{ background: '#e8f3fa', color: INK_PRIMARY, borderBottom: `1px solid ${BLUE_BORDER}` }}
                     >
                       <div>
                         <div className="swimlane-day-card-macro">
@@ -809,10 +826,10 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                             {renderMoodFaceSvg(18, 18, activeEmotion.mood)}
                           </svg>
                           <div style={{ minWidth: 0, flex: 1 }}>
-                            <div style={{ fontWeight: 700, fontSize: 14, color: MOOD_COLORS[activeEmotion.mood] }}>
+                            <div style={{ fontWeight: 700, fontSize: 14, color: INK_PRIMARY }}>
                               {activeEmotion.label}（<span className="num-tabular">{activeEmotion.score.toFixed(1)}</span> 分）
                             </div>
-                            <div style={{ fontSize: 12.5, color: '#475569', marginTop: 2, lineHeight: 1.5 }}>
+                            <div style={{ fontSize: 12.5, color: INK_SECONDARY, marginTop: 2, lineHeight: 1.5 }}>
                               {activeEmotion.quote}
                             </div>
                           </div>
@@ -925,7 +942,7 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                 </div>
                 <div className="swimlane-scroll-wrap">
 
-              {/* 严格按 V2.0 列数守恒的跨列矩阵主体 */}
+              {/* 医疗蓝白黑字临床表格主体（统一蓝白、全黑字体、冷静网格） */}
               <div style={{ minWidth: Math.max(980, 112 + totalCols * 102) }}>
                 {/* 1. 合并表头「阶段」＝ 宏观阶段 × 旅程子阶段 */}
                 <div
@@ -933,8 +950,8 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                     display: 'grid',
                     gridTemplateColumns: gridColsStyle,
                     gridTemplateRows: 'auto auto',
-                    gap: 5,
-                    marginBottom: 6,
+                    gap: 4,
+                    marginBottom: 5,
                   }}
                 >
                   <div
@@ -942,11 +959,12 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                     style={{
                       gridColumn: '1 / 2',
                       gridRow: '1 / 3',
-                      background: '#ece8df',
-                      borderRadius: 8,
+                      background: BLUE_LANE_BG,
+                      border: `1px solid ${BLUE_BORDER}`,
+                      borderRadius: 4,
                       fontWeight: 700,
-                      fontSize: 14,
-                      color: '#223042',
+                      fontSize: 13.5,
+                      color: INK_PRIMARY,
                       display: 'grid',
                       placeItems: 'center',
                     }}
@@ -961,8 +979,10 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                         gridColumn: `${ms.colStart + 2} / ${ms.colEnd + 3}`,
                         gridRow: '1 / 2',
                         background: MACRO_TONE_BG[ms.tone],
-                        color: '#ffffff',
-                        borderRadius: 8,
+                        border: `1px solid ${BLUE_BORDER}`,
+                        borderBottom: ms.tone === 'alert' ? `2px solid ${BLUE_DEEP}` : `2px solid ${BLUE_PRIMARY}`,
+                        color: INK_PRIMARY,
+                        borderRadius: 4,
                         padding: '9px 10px',
                         fontWeight: 700,
                         fontSize: 13.5,
@@ -973,14 +993,17 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                       {ms.tone === 'alert' && (
                         <span
                           style={{
-                            marginLeft: 6,
+                            marginLeft: 8,
                             fontSize: 11,
+                            fontWeight: 600,
                             padding: '1px 6px',
-                            borderRadius: 999,
-                            background: 'rgba(255,255,255,0.22)',
+                            borderRadius: 4,
+                            background: '#ffffff',
+                            border: `1px solid ${BLUE_PRIMARY}`,
+                            color: INK_PRIMARY,
                           }}
                         >
-                          危重窗
+                          危重期
                         </span>
                       )}
                     </div>
@@ -995,23 +1018,23 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                         type="button"
                         disabled={!clickable}
                         onClick={() => clickable && onJumpMapNode(sub.linkedNodeId)}
-                        title={clickable ? '点击双向锚定跳转至旅程地图对应卡片' : '规范补全/未记录占位列'}
+                        title={clickable ? '点击跳转至旅程地图对应卡片' : '补充占位列'}
                         style={{
                           gridColumn: `${cIdx + 2} / ${cIdx + 3}`,
                           gridRow: '2 / 3',
-                          border: isActive ? '2px solid #0278C7' : '1px solid #d7e2ea',
-                          background: isActive ? '#e6f3fc' : '#f4f8fb',
-                          borderRadius: 8,
+                          border: isActive ? `2px solid ${BLUE_PRIMARY}` : `1px solid ${BLUE_CELL_BORDER}`,
+                          background: isActive ? '#eaf4fb' : '#f6fafd',
+                          borderRadius: 4,
                           padding: '6px 6px',
                           textAlign: 'center',
                           cursor: clickable ? 'pointer' : 'default',
                         }}
                       >
-                        <div style={{ fontSize: 12.5, fontWeight: 700, color: '#1F3348', display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+                        <div style={{ fontSize: 12.5, fontWeight: 700, color: INK_PRIMARY, display: 'inline-flex', alignItems: 'center', gap: 2 }}>
                           {sub.name}
-                          {clickable && <ArrowUpRight size={11} color="#0278C7" />}
+                          {clickable && <ArrowUpRight size={11} color={BLUE_PRIMARY} />}
                         </div>
-                        <div className="num-tabular" style={{ fontSize: 11, color: '#64748b', marginTop: 2 }}>
+                        <div className="num-tabular" style={{ fontSize: 11, color: INK_MUTED, marginTop: 2 }}>
                           {sub.dateLabel}
                         </div>
                       </button>
@@ -1019,9 +1042,9 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                   })}
                 </div>
 
-                {/* 2. 时长行（浅暖橙，严格按宏观阶段合并） */}
-                <div style={{ display: 'grid', gridTemplateColumns: gridColsStyle, gap: 5, marginBottom: 6 }}>
-                  <div className="swimlane-sticky-col" style={{ background: '#faebd7', borderRadius: 8, padding: 8, fontWeight: 700, fontSize: 13, color: '#8f4d14', display: 'grid', placeItems: 'center' }}>
+                {/* 2. 时长行 */}
+                <div style={{ display: 'grid', gridTemplateColumns: gridColsStyle, gap: 4, marginBottom: 5 }}>
+                  <div className="swimlane-sticky-col" style={{ background: BLUE_LANE_BG, border: `1px solid ${BLUE_BORDER}`, borderRadius: 4, padding: 8, fontWeight: 700, fontSize: 13, color: INK_PRIMARY, display: 'grid', placeItems: 'center' }}>
                     时长
                   </div>
                   {matrix.durations.map((dur, idx) => (
@@ -1030,13 +1053,13 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                       className="num-tabular"
                       style={{
                         gridColumn: `${dur.colStart + 2} / ${dur.colEnd + 3}`,
-                        background: '#fdf5e8',
-                        border: '1px solid #ecd6b4',
-                        borderRadius: 8,
+                        background: '#ffffff',
+                        border: `1px solid ${BLUE_CELL_BORDER}`,
+                        borderRadius: 4,
                         padding: '6px 10px',
                         fontSize: 12.5,
                         fontWeight: 600,
-                        color: '#7c4816',
+                        color: INK_PRIMARY,
                         textAlign: 'center',
                       }}
                     >
@@ -1045,14 +1068,14 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                   ))}
                 </div>
 
-                {/* 3. 任务 — 诊疗内容（三层参差拼图：r0 单列特异事件 / r1 跨列专项干预 / r2 跨阶段底座监护） */}
+                {/* 3. 诊疗内容 */}
                 <div
                   style={{
                     display: 'grid',
                     gridTemplateColumns: gridColsStyle,
                     gridTemplateRows: 'auto auto auto',
-                    gap: 5,
-                    marginBottom: 6,
+                    gap: 4,
+                    marginBottom: 5,
                   }}
                 >
                   <div
@@ -1060,19 +1083,19 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                     style={{
                       gridColumn: '1 / 2',
                       gridRow: '1 / 4',
-                      background: '#e4f2f2',
-                      borderRadius: 8,
+                      background: BLUE_LANE_BG,
+                      border: `1px solid ${BLUE_BORDER}`,
+                      borderRadius: 4,
                       padding: 10,
                       fontWeight: 700,
                       fontSize: 13,
-                      color: '#1b646d',
+                      color: INK_PRIMARY,
                       display: 'grid',
                       placeItems: 'center',
                       textAlign: 'center',
                     }}
                   >
                     诊疗内容
-                    <span style={{ fontSize: 10.5, fontWeight: 500, opacity: 0.85 }}>（三层拼图）</span>
                   </div>
 
                   {matrix.treatmentGrid.cells.map((cell, idx) => (
@@ -1081,31 +1104,32 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                       style={{
                         gridColumn: `${cell.colStart + 2} / ${cell.colEnd + 3}`,
                         gridRow: `${cell.rowStart + 1} / ${cell.rowEnd + 2}`,
-                        background: cell.emphasis ? '#fff1ed' : cell.rowStart === 2 ? '#ebf6f5' : '#f4faf9',
-                        border: `1px solid ${cell.emphasis ? '#e59a8c' : '#cbe4e1'}`,
-                        color: cell.emphasis ? '#a62c16' : '#1f3b44',
-                        fontWeight: cell.emphasis ? 700 : 500,
-                        borderRadius: 8,
+                        background: cell.emphasis ? '#f5faff' : '#ffffff',
+                        border: `1px solid ${BLUE_CELL_BORDER}`,
+                        borderLeft: cell.emphasis ? `3px solid ${BLUE_PRIMARY}` : `1px solid ${BLUE_CELL_BORDER}`,
+                        color: INK_PRIMARY,
+                        fontWeight: cell.emphasis ? 700 : 400,
+                        borderRadius: 4,
                         padding: '7px 9px',
                         fontSize: 12,
-                        lineHeight: 1.48,
+                        lineHeight: 1.5,
                         textAlign: cell.colEnd > cell.colStart ? 'center' : 'left',
                       }}
                     >
-                      {cell.emphasis && <ShieldAlert size={12} style={{ verticalAlign: -2, marginRight: 4 }} />}
+                      {cell.emphasis && <ShieldAlert size={12} color={BLUE_PRIMARY} style={{ verticalAlign: -2, marginRight: 4 }} />}
                       {cell.text}
                     </div>
                   ))}
                 </div>
 
-                {/* 4. 任务 — 症状管理（三轨留白条带：未发生列严格留白） */}
+                {/* 4. 症状管理 */}
                 <div
                   style={{
                     display: 'grid',
                     gridTemplateColumns: gridColsStyle,
                     gridTemplateRows: 'auto auto auto',
-                    gap: 5,
-                    marginBottom: 6,
+                    gap: 4,
+                    marginBottom: 5,
                   }}
                 >
                   <div
@@ -1113,19 +1137,19 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                     style={{
                       gridColumn: '1 / 2',
                       gridRow: '1 / 4',
-                      background: '#fdf4e6',
-                      borderRadius: 8,
+                      background: BLUE_LANE_BG,
+                      border: `1px solid ${BLUE_BORDER}`,
+                      borderRadius: 4,
                       padding: 10,
                       fontWeight: 700,
                       fontSize: 13,
-                      color: '#9c5616',
+                      color: INK_PRIMARY,
                       display: 'grid',
                       placeItems: 'center',
                       textAlign: 'center',
                     }}
                   >
                     症状管理
-                    <span style={{ fontSize: 10.5, fontWeight: 500, opacity: 0.85 }}>（留白边界）</span>
                   </div>
 
                   {matrix.symptomBars.items.map((bar, idx) => (
@@ -1134,13 +1158,14 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                       style={{
                         gridColumn: `${bar.colStart + 2} / ${bar.colEnd + 3}`,
                         gridRow: `${bar.track + 1} / ${bar.track + 2}`,
-                        background: bar.tone === 'alert' ? '#fbe6da' : bar.tone === 'warm' ? '#fef5db' : '#e8f5f0',
-                        border: `1px solid ${bar.tone === 'alert' ? '#ebbda5' : bar.tone === 'warm' ? '#ecd89f' : '#bfe2d6'}`,
-                        color: bar.tone === 'alert' ? '#8c3718' : bar.tone === 'warm' ? '#785014' : '#1b5e4c',
-                        borderRadius: 8,
+                        background: bar.tone === 'alert' ? '#f5faff' : '#ffffff',
+                        border: `1px solid ${BLUE_CELL_BORDER}`,
+                        borderLeft: `3px solid ${bar.tone === 'alert' ? BLUE_DEEP : bar.tone === 'warm' ? '#4a9ec7' : '#bdd9ec'}`,
+                        color: INK_PRIMARY,
+                        borderRadius: 4,
                         padding: '6px 10px',
                         fontSize: 12,
-                        fontWeight: 600,
+                        fontWeight: bar.tone === 'alert' ? 700 : 500,
                         textAlign: 'center',
                       }}
                     >
@@ -1149,9 +1174,9 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                   ))}
                 </div>
 
-                {/* 5. 任务 — 患者需求（按宏观阶段 3 行） */}
-                <div style={{ display: 'grid', gridTemplateColumns: gridColsStyle, gap: 5, marginBottom: 6 }}>
-                  <div className="swimlane-sticky-col" style={{ background: '#ecf8f3', borderRadius: 8, padding: 10, fontWeight: 700, fontSize: 13, color: '#1E876C', display: 'grid', placeItems: 'center' }}>
+                {/* 5. 患者需求 */}
+                <div style={{ display: 'grid', gridTemplateColumns: gridColsStyle, gap: 4, marginBottom: 5 }}>
+                  <div className="swimlane-sticky-col" style={{ background: BLUE_LANE_BG, border: `1px solid ${BLUE_BORDER}`, borderRadius: 4, padding: 10, fontWeight: 700, fontSize: 13, color: INK_PRIMARY, display: 'grid', placeItems: 'center' }}>
                     患者需求
                   </div>
                   {matrix.patientNeeds.map((blk, idx) => (
@@ -1168,13 +1193,13 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                         <div
                           key={i2}
                           style={{
-                            background: '#f3fbf7',
-                            border: '1px solid #cce8dd',
-                            borderRadius: 7,
+                            background: '#ffffff',
+                            border: `1px solid ${BLUE_CELL_BORDER}`,
+                            borderRadius: 4,
                             padding: '6px 9px',
                             fontSize: 12,
-                            color: '#224a3f',
-                            lineHeight: 1.45,
+                            color: INK_PRIMARY,
+                            lineHeight: 1.5,
                           }}
                         >
                           {it}
@@ -1184,31 +1209,30 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                   ))}
                 </div>
 
-                {/* 6. 情绪泳道（1.0–5.0 平滑三次贝塞尔曲线 + 9 类矢量表情 + 上下交替避让短注） */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'var(--sl-left-w, 144px) 1fr', gap: 5, marginBottom: 6 }}>
-                  <div className="swimlane-sticky-col" style={{ background: '#f6f2ea', borderRadius: 8, padding: 10, fontWeight: 700, fontSize: 13, color: '#4a5a6a', display: 'grid', placeItems: 'center', textAlign: 'center' }}>
+                {/* 6. 情绪泳道（1.0–5.0 平滑三次贝塞尔曲线 + 医疗蓝线性表情 + 纯黑文字标注） */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'var(--sl-left-w, 144px) 1fr', gap: 4, marginBottom: 5 }}>
+                  <div className="swimlane-sticky-col" style={{ background: BLUE_LANE_BG, border: `1px solid ${BLUE_BORDER}`, borderRadius: 4, padding: 10, fontWeight: 700, fontSize: 13, color: INK_PRIMARY, display: 'grid', placeItems: 'center', textAlign: 'center' }}>
                     情绪
-                    <span style={{ fontSize: 11, fontWeight: 500 }}>（1–5分）</span>
+                    <span style={{ fontSize: 11, fontWeight: 500, color: INK_MUTED }}>（1–5分）</span>
                   </div>
-                  <div style={{ background: '#ffffff', border: '1px solid #e4ddd0', borderRadius: 8, padding: '6px 8px' }}>
+                  <div style={{ background: '#ffffff', border: `1px solid ${BLUE_CELL_BORDER}`, borderRadius: 4, padding: '6px 8px' }}>
                     <svg viewBox={`0 0 ${svgW} ${svgH}`} style={{ width: '100%', height: 192, display: 'block' }}>
                       {[1, 2, 3, 4, 5].map((lv) => {
                         const gy = Math.round(150 - ((lv - 1) / 4) * 96);
                         return (
                           <g key={lv}>
-                            <line x1={28} y1={gy} x2={svgW - 10} y2={gy} stroke="#eee9df" strokeWidth="1" />
-                            <text x={10} y={gy + 4} fontSize="11" fill="#8b96a3">
+                            <line x1={28} y1={gy} x2={svgW - 10} y2={gy} stroke="#e6eff6" strokeWidth="1" />
+                            <text x={10} y={gy + 4} fontSize="11" fill={INK_MUTED}>
                               {lv}
                             </text>
                           </g>
                         );
                       })}
-                      <path d={smoothCurve} fill="none" stroke="#4D7896" strokeWidth="2.6" />
+                      <path d={smoothCurve} fill="none" stroke={BLUE_PRIMARY} strokeWidth="2.2" />
                       {emPoints.map(({ x, y, em }) => {
                         const putTop = em.labelPosition === 'top' && y > 68 ? true : y > 132;
                         const lblY = putTop ? y - 22 : y + 27;
                         const qtY = putTop ? y - 36 : y + 41;
-                        const col = MOOD_COLORS[em.mood] || '#2C8A99';
                         const clickable = Boolean(em.linkedNodeId) && !em.linkedNodeId.startsWith('placeholder_') && !em.linkedNodeId.startsWith('unrecorded_');
                         return (
                           <g
@@ -1217,10 +1241,10 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                             onClick={() => clickable && onJumpMapNode(em.linkedNodeId)}
                           >
                             {renderMoodFaceSvg(x, y, em.mood)}
-                            <text x={x} y={lblY} textAnchor="middle" fontSize="11.5" fontWeight="700" fill={col}>
+                            <text x={x} y={lblY} textAnchor="middle" fontSize="11.5" fontWeight="700" fill={INK_PRIMARY}>
                               {em.label}（{em.score.toFixed(1)}）
                             </text>
-                            <text x={x} y={qtY} textAnchor="middle" fontSize="10.5" fill="#5b6c7d">
+                            <text x={x} y={qtY} textAnchor="middle" fontSize="10.5" fill={INK_SECONDARY}>
                               {em.quote}
                             </text>
                           </g>
@@ -1230,9 +1254,9 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                   </div>
                 </div>
 
-                {/* 7. 困难（按手册统一使用术语「困难」，浅冷灰 3 行分阶段网格） */}
-                <div style={{ display: 'grid', gridTemplateColumns: gridColsStyle, gap: 5, marginBottom: 6 }}>
-                  <div className="swimlane-sticky-col" style={{ background: '#eceff3', borderRadius: 8, padding: 10, fontWeight: 700, fontSize: 13, color: '#3b4a5a', display: 'grid', placeItems: 'center' }}>
+                {/* 7. 困难 */}
+                <div style={{ display: 'grid', gridTemplateColumns: gridColsStyle, gap: 4, marginBottom: 5 }}>
+                  <div className="swimlane-sticky-col" style={{ background: BLUE_LANE_BG, border: `1px solid ${BLUE_BORDER}`, borderRadius: 4, padding: 10, fontWeight: 700, fontSize: 13, color: INK_PRIMARY, display: 'grid', placeItems: 'center' }}>
                     困难
                   </div>
                   {matrix.difficulties.map((blk, idx) => (
@@ -1249,13 +1273,13 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                         <div
                           key={i2}
                           style={{
-                            background: '#f7f9fb',
-                            border: '1px solid #d7dfe8',
-                            borderRadius: 7,
+                            background: '#ffffff',
+                            border: `1px solid ${BLUE_CELL_BORDER}`,
+                            borderRadius: 4,
                             padding: '6px 9px',
                             fontSize: 12,
-                            color: '#364554',
-                            lineHeight: 1.45,
+                            color: INK_PRIMARY,
+                            lineHeight: 1.5,
                           }}
                         >
                           {df}
@@ -1266,16 +1290,16 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                 </div>
 
                 {/* 8. 交互事件（左侧纵向大单元格囊括 家人亲友 / 医护人员 / 其他人员 三子行） */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'var(--sl-grp-w, 42px) 1fr', gap: 5, alignItems: 'stretch' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'var(--sl-grp-w, 42px) 1fr', gap: 4, alignItems: 'stretch' }}>
                   <div
                     className="swimlane-sticky-group"
                     style={{
-                      background: '#edf3f8',
-                      border: '1px solid #c9d8e6',
-                      borderRadius: 8,
-                      color: '#1b4d74',
+                      background: BLUE_LANE_BG,
+                      border: `1px solid ${BLUE_BORDER}`,
+                      borderRadius: 4,
+                      color: INK_PRIMARY,
                       fontWeight: 700,
-                      fontSize: 13.5,
+                      fontSize: 13,
                       letterSpacing: '0.28em',
                       writingMode: 'vertical-rl',
                       display: 'flex',
@@ -1287,12 +1311,12 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                     交互事件
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 5, minWidth: 0 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
                     {(
                       [
-                        { key: 'family', label: '家人亲友', bg: '#e8f3fb', border: '#bfdcf0', color: '#1b5a8a', items: matrix.stakeholders.family },
-                        { key: 'medical', label: '医护人员', bg: '#e6f4f1', border: '#b8dfd7', color: '#166353', items: matrix.stakeholders.medical },
-                        { key: 'others', label: '其他人员', bg: '#f1eef9', border: '#d2c8eb', color: '#4d3a82', items: matrix.stakeholders.others },
+                        { key: 'family', label: '家人亲友', items: matrix.stakeholders.family },
+                        { key: 'medical', label: '医护人员', items: matrix.stakeholders.medical },
+                        { key: 'others', label: '其他人员', items: matrix.stakeholders.others },
                       ] as const
                     ).map((grp) => {
                       const maxRow = Math.max(0, ...grp.items.map((it) => it.row));
@@ -1303,7 +1327,7 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                             display: 'grid',
                             gridTemplateColumns: interactionSubGridColsStyle,
                             gridTemplateRows: `repeat(${maxRow + 1}, auto)`,
-                            gap: 5,
+                            gap: 4,
                           }}
                         >
                           <div
@@ -1311,12 +1335,13 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                             style={{
                               gridColumn: '1 / 2',
                               gridRow: `1 / ${maxRow + 2}`,
-                              background: grp.bg,
-                              borderRadius: 8,
+                              background: BLUE_LANE_BG,
+                              border: `1px solid ${BLUE_BORDER}`,
+                              borderRadius: 4,
                               padding: 8,
                               fontWeight: 700,
                               fontSize: 12.5,
-                              color: grp.color,
+                              color: INK_PRIMARY,
                               display: 'grid',
                               placeItems: 'center',
                               textAlign: 'center',
@@ -1330,13 +1355,13 @@ export const SwimlaneMatrixView: React.FC<SwimlaneMatrixViewProps> = ({
                               style={{
                                 gridColumn: `${bar.colStart + 2} / ${bar.colEnd + 3}`,
                                 gridRow: `${bar.row + 1} / ${bar.row + 2}`,
-                                background: grp.bg,
-                                border: `1px solid ${grp.border}`,
-                                color: grp.color,
-                                borderRadius: 7,
+                                background: '#ffffff',
+                                border: `1px solid ${BLUE_CELL_BORDER}`,
+                                color: INK_PRIMARY,
+                                borderRadius: 4,
                                 padding: '6px 10px',
                                 fontSize: 12,
-                                fontWeight: 600,
+                                fontWeight: 500,
                                 textAlign: 'center',
                               }}
                             >

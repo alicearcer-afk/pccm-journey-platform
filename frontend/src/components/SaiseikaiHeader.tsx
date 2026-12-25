@@ -2,7 +2,6 @@ import React from 'react';
 import {
   AlertTriangle,
   Bell,
-  Bot,
   LogOut,
   Menu,
   PhoneCall,
@@ -23,7 +22,6 @@ interface SaiseikaiHeaderProps {
   onJumpFollowup: () => void;
   onToggleElderMode: () => void;
   onOpenEmergencyCard: () => void;
-  onOpenAgent: () => void;
   onOpenDrawerMenu: () => void;
   onLogout: () => void;
 }
@@ -47,7 +45,6 @@ export const SaiseikaiHeader: React.FC<SaiseikaiHeaderProps> = ({
   onJumpFollowup,
   onToggleElderMode,
   onOpenEmergencyCard,
-  onOpenAgent,
   onOpenDrawerMenu,
   onLogout,
 }) => {
@@ -119,14 +116,6 @@ export const SaiseikaiHeader: React.FC<SaiseikaiHeaderProps> = ({
               </span>
             </button>
 
-            {activePatient && (
-              <button type="button" className="sk-pill sk-pill-teal sk-mobile-compact-pill" onClick={onOpenAgent}>
-                <Bot size={15} />
-                <span className="sk-pill-label-full">呼吸守护助手</span>
-                <span className="sk-pill-label-short">助手</span>
-              </button>
-            )}
-
             <button
               type="button"
               className={`sk-pill sk-pill-sand sk-mobile-compact-pill ${elderMode ? 'active' : ''}`}
@@ -171,7 +160,7 @@ export const SaiseikaiHeader: React.FC<SaiseikaiHeaderProps> = ({
               className="sk-menu-fab"
               onClick={onOpenDrawerMenu}
               aria-label="打开患者档案与系统设置菜单"
-              title="患者档案 / 密码与安全设置 / Gemini 配置"
+              title="患者档案与账号设置"
             >
               <Menu size={20} />
             </button>

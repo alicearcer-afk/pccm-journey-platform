@@ -304,7 +304,7 @@ export const A3PreviewModal: React.FC<A3PreviewModalProps> = ({
 <title>${patient.name} - 标准 A3 患者旅程地图</title>
 <style>
   @page { size: A3 landscape; margin: 0; }
-  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #fdfbf7; overflow: hidden; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #f7fafc; overflow: hidden; }
   img { display: block; width: 100vw; height: 100vh; object-fit: contain; }
 </style>
 </head>
@@ -342,7 +342,7 @@ export const A3PreviewModal: React.FC<A3PreviewModalProps> = ({
             <h3 className="a3-preview-title">
               标准 A3 患者旅程地图预览与打印
               <span className="a3-preview-spec num-tabular">420 × 297 mm  300 DPI</span>
-              <span className="a3-preview-spec">规则引擎 V2.0</span>
+              <span className="a3-preview-spec">标准 A3 排版</span>
             </h3>
             <p className="a3-preview-sub">
               {patient.name}（{patient.bedNo}）患者旅程地图
@@ -442,7 +442,7 @@ export const A3PreviewModal: React.FC<A3PreviewModalProps> = ({
               onClick={() => setDrawerTab((cur) => (cur === 'rules' ? 'none' : 'rules'))}
             >
               <BookOpen size={14} />
-              内置规则手册 V2.0
+              排版规范说明
             </button>
 
             <button
@@ -471,7 +471,7 @@ export const A3PreviewModal: React.FC<A3PreviewModalProps> = ({
           <div className="a3-rules-panel">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
               <strong style={{ fontSize: 14, color: '#222' }}>
-                打印前 8 项自动 QA 自检（规则手册 {preflight.rulesVersion}）
+                打印前 8 项排版核对
               </strong>
               <button type="button" className="sk-link-btn" onClick={() => setDrawerTab('none')}>
                 收起自检面板
@@ -564,7 +564,7 @@ export const A3PreviewModal: React.FC<A3PreviewModalProps> = ({
             <div className="a3-preview-state">
               <Loader2 size={28} color="#0278C7" className="spin-icon" />
               <div style={{ fontSize: 15, fontWeight: 700, color: '#222' }}>
-                正在按规则手册 V2.0 开放式排版实时合成标准 A3 大图...
+                正在实时生成标准 A3 患者旅程地图...
               </div>
               <div style={{ fontSize: 13, color: '#67727c' }}>
                 包含患者信息卡、四代家谱树、2× 超采样蛇形路径、透明水彩插画、中央总结大卡、适老双贴士与 3 周续记

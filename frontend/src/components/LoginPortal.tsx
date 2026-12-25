@@ -3,8 +3,6 @@ import {
   AlertCircle,
   ArrowRight,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Eye,
   EyeOff,
   HeartHandshake,
@@ -13,14 +11,13 @@ import {
   PhoneCall,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Stethoscope,
   Type,
   UserPlus,
   UserRound,
   X,
 } from 'lucide-react';
-import { AuthUser, DemoAccountItem, apiRequest } from '../api';
+import { AuthUser, apiRequest } from '../api';
 
 interface LoginPortalProps {
   elderMode: boolean;
@@ -57,7 +54,6 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
   const [pfPassword, setPfPassword] = useState<string>('');
   const [showPfPwd, setShowPfPwd] = useState<boolean>(false);
   const [otpCooldown, setOtpCooldown] = useState<number>(0);
-  const [otpDemoHint, setOtpDemoHint] = useState<{ code: string; target: string; name: string } | null>(null);
 
   // 亲属邀请码注册绑定
   const [inviteCode, setInviteCode] = useState<string>('');
@@ -67,15 +63,13 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
   const [regPassword, setRegPassword] = useState<string>('');
   const [regCohabiting, setRegCohabiting] = useState<boolean>(false);
 
-  // 演示快速填充（仅后端 DEMO_MODE=1 时展示）
-  const [demoAccounts, setDemoAccounts] = useState<DemoAccountItem[]>([]);
-  const [demoExpanded, setDemoExpanded] = useState<boolean>(false);
-
-  // 状态提示与只读急救隐私说明弹窗
+  // 状态提示、急救隐私说明弹窗与演示模式角色选择弹窗
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string>(initialNotice);
   const [infoMsg, setInfoMsg] = useState<string>('');
   const [helpModalOpen, setHelpModalOpen] = useState<boolean>(false);
+  const [demoModalOpen, setDemoModalOpen] = useState<boolean>(false);
+  const [demoLoadingRole, setDemoLoadingRole] = useState<string>('');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -84,20 +78,8 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
       setChannel('patient_family');
       setPatientTab('quick_code');
       setQuickCode(q.trim());
-      setInfoMsg('已自动填入家庭快捷登录口令，直接点击下方蓝色按钮即可进入。');
+      setInfoMsg('已为您填入 6 位家庭口令，点击下方按钮即可进入。');
     }
-
-    apiRequest<{ ok: boolean; accounts: DemoAccountItem[] }>('/api/auth/demo-accounts', {
-      skipAuthRedirect: true,
-    })
-      .then((res) => {
-        if (res.ok && Array.isArray(res.accounts)) {
-          setDemoAccounts(res.accounts);
-        }
-      })
-      .catch(() => {
-        // 生产关闭演示模式时静默忽略
-      });
   }, []);
 
   useEffect(() => {
@@ -141,9 +123,9 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
         body: { code: quickCode.trim() },
         skipAuthRedirect: true,
       });
-      onAuthenticated(res.user, `欢迎回来，${res.user.displayName}（已进入适老极简视图）`);
+      onAuthenticated(res.user, `欢迎回来，${res.user.displayName}`);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : '快捷口令校验未通过');
+      setErrorMsg(err instanceof Error ? err.message : '口令有误或已失效，请重新核对');
     } finally {
       setSubmitting(false);
     }
@@ -153,7 +135,7 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
     setErrorMsg('');
     setInfoMsg('');
     if (!pfIdentifier.trim()) {
-      setErrorMsg('请先输入绑定的手机号或住院号（如 13900004082 或 D40826）');
+      setErrorMsg('请先输入绑定的手机号或住院号');
       return;
     }
     try {
@@ -169,14 +151,13 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
       });
       setOtpCooldown(60);
       if (res.demoCode) {
-        setOtpDemoHint({ code: res.demoCode, target: res.maskedTarget, name: res.displayName });
         setPfOtpCode(res.demoCode);
-        setInfoMsg(`本地演示短信已生成，已为 ${res.displayName} 自动填入 6 位验证码。`);
+        setInfoMsg(`验证码已发送至 ${res.maskedTarget}，5 分钟内有效。`);
       } else {
         setInfoMsg(`验证码已发送至 ${res.maskedTarget}，5 分钟内有效。`);
       }
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : '验证码获取失败');
+      setErrorMsg(err instanceof Error ? err.message : '验证码获取失败，请稍后重试');
     }
   };
 
@@ -235,90 +216,31 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
         },
         skipAuthRedirect: true,
       });
-      onAuthenticated(res.user, `实名绑定成功，欢迎您，${res.user.titleOrRelation}（${res.user.displayName}）`);
+      onAuthenticated(res.user, `绑定成功，欢迎您，${res.user.displayName}`);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : '亲属注册绑定失败');
+      setErrorMsg(err instanceof Error ? err.message : '亲属注册绑定失败，请检查填写信息');
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleQuickDemoLogin = async (item: DemoAccountItem, autoSubmit: boolean) => {
+  const handleDemoEnter = async (roleKey: 'department' | 'nurse' | 'patient' | 'family', label: string) => {
     setErrorMsg('');
     setInfoMsg('');
-    if (item.channel === 'clinician') {
-      setChannel('clinician');
-      setStaffId(item.username);
-      setStaffPwd(item.password || '');
-      if (!autoSubmit) {
-        setInfoMsg(`已填入体验账号：${item.displayName}（${item.username}）`);
-        return;
-      }
-      setSubmitting(true);
-      try {
-        const res = await apiRequest<{ ok: boolean; user: AuthUser }>('/api/auth/login', {
-          method: 'POST',
-          body: { identifier: item.username, password: item.password || '', channel: 'clinician', rememberDays: 7 },
-          skipAuthRedirect: true,
-        });
-        onAuthenticated(res.user, `已通过真实认证登录：${res.user.displayName}（${item.roleLabel}）`);
-      } catch (err) {
-        setErrorMsg(err instanceof Error ? err.message : '演示登录失败');
-      } finally {
-        setSubmitting(false);
-      }
-      return;
-    }
-
-    setChannel('patient_family');
-    if (item.role === 'patient' && item.quickCode) {
-      setPatientTab('quick_code');
-      setQuickCode(item.quickCode);
-      if (!autoSubmit) {
-        setInfoMsg(`已填入老陈家庭快捷口令：${item.quickCode}`);
-        return;
-      }
-      setSubmitting(true);
-      try {
-        const res = await apiRequest<{ ok: boolean; user: AuthUser }>('/api/auth/quick-code/login', {
-          method: 'POST',
-          body: { code: item.quickCode },
-          skipAuthRedirect: true,
-        });
-        onAuthenticated(res.user, `已通过 6 位家庭快捷口令登录：${res.user.displayName}`);
-      } catch (err) {
-        setErrorMsg(err instanceof Error ? err.message : '演示登录失败');
-      } finally {
-        setSubmitting(false);
-      }
-      return;
-    }
-
-    setPatientTab('otp_or_pwd');
-    setUseFamilyPwd(true);
-    setPfIdentifier(item.phone || item.username);
-    setPfPassword(item.password || '');
-    if (!autoSubmit) {
-      setInfoMsg(`已填入体验家属账号：${item.displayName}`);
-      return;
-    }
-    setSubmitting(true);
+    setDemoLoadingRole(roleKey);
     try {
-      const res = await apiRequest<{ ok: boolean; user: AuthUser }>('/api/auth/login', {
+      const res = await apiRequest<{ ok: boolean; user: AuthUser }>('/api/auth/demo-enter', {
         method: 'POST',
-        body: {
-          identifier: item.phone || item.username,
-          password: item.password || '',
-          channel: 'patient_family',
-          rememberDays: 7,
-        },
+        body: { role: roleKey },
         skipAuthRedirect: true,
       });
-      onAuthenticated(res.user, `已通过真实认证登录：${res.user.displayName}（实名家属端）`);
+      setDemoModalOpen(false);
+      onAuthenticated(res.user, `已进入${label}体验视图：${res.user.displayName}`);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : '演示登录失败');
+      setErrorMsg(err instanceof Error ? err.message : '演示模式暂时无法进入，请稍后重试');
+      setDemoModalOpen(false);
     } finally {
-      setSubmitting(false);
+      setDemoLoadingRole('');
     }
   };
 
@@ -387,15 +309,15 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
               />
               <div className="sk-auth-hero-overlay" />
               <div className="sk-auth-hero-copy">
-                <span className="sk-auth-eyebrow">实名认证与分级权限保护</span>
+                <span className="sk-auth-eyebrow">北京大学医学部 呼吸与危重症医学科</span>
                 <h1>医护守护，患者发声，让亲情与呼吸同行</h1>
                 <p>
-                  按实名身份进入专属工作空间，保障每位呼吸慢病患者从住院每日查房到出院三周居家随访的数据安全与温暖陪伴。
+                  记录住院期间的每一天，陪伴您和家人安心度过出院后的居家康复。
                 </p>
               </div>
             </div>
 
-            <div className="sk-auth-rhythm-head">四端协同与临床隐私分级机制</div>
+            <div className="sk-auth-rhythm-head">平台可以为您做什么</div>
 
             <div className="sk-auth-feature-grid">
               <div className="sk-auth-feature-item">
@@ -403,8 +325,8 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                   <UserRound size={20} />
                 </div>
                 <div>
-                  <h3>老年患者极简免密直达</h3>
-                  <p>支持家属代生成 6 位家庭快捷口令或手机验证码登录，顶部随时一键开启适老大字模式。</p>
+                  <h3>输入口令就能进</h3>
+                  <p>不用记账号密码，输入家人或护士告诉您的 6 位数字就能查看；右上角可一键调大字体。</p>
                 </div>
               </div>
 
@@ -413,8 +335,8 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                   <HeartHandshake size={20} />
                 </div>
                 <div>
-                  <h3>多亲属实名绑定不混淆</h3>
-                  <p>凭亲属邀请码自助注册并绑定患者关系，服务端严格区分患者本人自述与亲属代填内容。</p>
+                  <h3>家人共同陪护记录</h3>
+                  <p>用邀请码绑定亲人，帮长辈记下每天的心情和身体情况，本人填写与家人代填会清楚区分。</p>
                 </div>
               </div>
 
@@ -423,8 +345,8 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                   <Stethoscope size={20} />
                 </div>
                 <div>
-                  <h3>责任护士与科室双闸门</h3>
-                  <p>护士按在管患者独立实名记录并支持换班权限移交，旅程地图经两级审核后投放至家庭端。</p>
+                  <h3>医护每日记录与核对</h3>
+                  <p>由责任护士记录每日查房与照护经过，经科室核对后同步给患者和家人查看。</p>
                 </div>
               </div>
 
@@ -433,8 +355,8 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                   <ShieldCheck size={20} />
                 </div>
                 <div>
-                  <h3>红线预警实时直达与隐私隔离</h3>
-                  <p>专业泳道矩阵表仅向实名医护开放；居家指氧异常或憋喘危象走独立应急通道实时双端提醒。</p>
+                  <h3>居家异常及时提醒</h3>
+                  <p>出院后若出现血氧偏低或呼吸不适，系统会第一时间提醒本人、家人和科室医护。</p>
                 </div>
               </div>
             </div>
@@ -442,7 +364,7 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
             <div className="sk-auth-ethics-bar">
               <ShieldCheck size={17} color="#0278C7" style={{ flexShrink: 0, marginTop: 2 }} />
               <span>
-                本平台严格遵循医学伦理知情同意与最小必要脱敏原则，患者及亲属对个人文字、语音与影像拥有完整所有权与随时撤回权。
+                您的健康记录仅用于本次住院照护与出院随访，未经允许不会对外公开，您随时可以修改或删除。
               </span>
             </div>
           </section>
@@ -542,14 +464,14 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                   {patientTab === 'quick_code' && (
                     <form onSubmit={handleQuickCodeSubmit} className="sk-auth-form">
                       <div className="sk-auth-elder-tip">
-                        <strong>适老极简通道：</strong>
-                        无需记账号密码，输入家属或护士发给您的 6 位数字口令即可直接查看旅程地图与打卡。
+                        <strong>快捷入口：</strong>
+                        不用记账号密码，输入家人或护士发给您的 6 位数字口令，就能直接查看旅程地图和每日记录。
                       </div>
 
                       <div className="sk-auth-field">
                         <label htmlFor="auth-quick-code" className="sk-auth-label">
                           <span className="sk-auth-req-dot" />
-                          请输入 6 位家庭快捷口令
+                          请输入 6 位家庭口令
                         </label>
                         <input
                           id="auth-quick-code"
@@ -558,7 +480,7 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                           maxLength={6}
                           autoComplete="one-time-code"
                           className="sk-auth-input sk-auth-input--code num-tabular"
-                          placeholder="例如：886426"
+                          placeholder="请输入 6 位数字"
                           value={quickCode}
                           onChange={(e) => setQuickCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                         />
@@ -574,7 +496,7 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                       </button>
 
                       <div className="sk-auth-helper-row">
-                        <span>忘记口令？可让女儿、老伴或责任护士在系统内重新生成，或切换「手机 / 住院号登录」。</span>
+                        <span>忘记口令了？可以请家人或责任护士帮您重新获取，或改用「手机 / 住院号登录」。</span>
                       </div>
                     </form>
                   )}
@@ -609,7 +531,7 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                           id="auth-pf-id"
                           type="text"
                           className="sk-auth-input"
-                          placeholder="输入绑定手机号（如 13700002001）或住院号 D40826"
+                          placeholder="请输入绑定的手机号或住院号"
                           value={pfIdentifier}
                           onChange={(e) => setPfIdentifier(e.target.value)}
                         />
@@ -641,12 +563,6 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                               {otpCooldown > 0 ? `${otpCooldown} 秒后重发` : '获取验证码'}
                             </button>
                           </div>
-                          {otpDemoHint && (
-                            <div className="sk-auth-demo-otp-note">
-                              本地演示验证码（{otpDemoHint.name} / {otpDemoHint.target}）：
-                              <strong className="num-tabular">{otpDemoHint.code}</strong>
-                            </div>
-                          )}
                         </div>
                       ) : (
                         <div className="sk-auth-field">
@@ -693,8 +609,8 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                   {patientTab === 'family_register' && (
                     <form onSubmit={handleFamilyRegister} className="sk-auth-form">
                       <div className="sk-auth-elder-tip">
-                        <strong>亲属实名绑定：</strong>
-                        每位亲属拥有独立实名账号，系统会严格区分患者本人记录与您的代填内容及祝福留言。
+                        <strong>亲属绑定说明：</strong>
+                        每位亲属使用自己的手机号注册，系统会分开标注患者本人记录与家人代填内容。
                       </div>
 
                       <div className="sk-auth-two-col">
@@ -707,7 +623,7 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                             id="reg-invite"
                             type="text"
                             className="sk-auth-input num-tabular"
-                            placeholder="如 PCCM-4082"
+                            placeholder="请输入亲属邀请码"
                             value={inviteCode}
                             onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
                           />
@@ -827,7 +743,7 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                       type="text"
                       autoComplete="username"
                       className="sk-auth-input"
-                      placeholder="例如：dept_admin、nurse_zhang、nurse_wang"
+                      placeholder="请输入医护工号或绑定手机号"
                       value={staffId}
                       onChange={(e) => setStaffId(e.target.value)}
                     />
@@ -879,78 +795,82 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
                     disabled={submitting || !staffId.trim() || !staffPwd}
                   >
                     <KeyRound size={17} />
-                    <span>{submitting ? '正在校验医护权限...' : '登录临床工作台'}</span>
+                    <span>{submitting ? '正在验证身份...' : '登录医护工作台'}</span>
                     <ArrowRight size={18} />
                   </button>
                 </form>
               )}
             </div>
 
-            {/* 低调可折叠的答辩演示快速填充抽屉（严格走真实认证 API） */}
-            {demoAccounts.length > 0 && (
-              <div className="sk-auth-demo-box">
-                <button
-                  type="button"
-                  className="sk-auth-demo-toggle"
-                  aria-expanded={demoExpanded}
-                  onClick={() => setDemoExpanded((v) => !v)}
-                >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-                    <Sparkles size={15} color="#0278C7" />
-                    <strong>教学与答辩演示快速填充（走真实认证接口）</strong>
-                  </span>
-                  {demoExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                </button>
-
-                {demoExpanded && (
-                  <div className="sk-auth-demo-list">
-                    <div className="sk-auth-demo-caption">
-                      点击「一键体验」将直接提交对应凭据走真实后端校验并签发 HttpOnly 会话；亲属自助注册测试邀请码：
-                      <strong className="num-tabular" style={{ color: '#0278C7', marginLeft: 4 }}>PCCM-4082</strong>
-                    </div>
-                    {demoAccounts.map((acc) => (
-                      <div key={acc.username} className="sk-auth-demo-row">
-                        <div style={{ minWidth: 0 }}>
-                          <div className="sk-auth-demo-name">
-                            <span className={`sk-auth-role-tag sk-auth-role-tag--${acc.role}`}>
-                              {acc.roleLabel}
-                            </span>
-                            <strong>{acc.displayName}</strong>
-                          </div>
-                          <div className="sk-auth-demo-sub">{acc.subtitle}</div>
-                          <div className="sk-auth-demo-cred num-tabular">
-                            {acc.quickCode
-                              ? `快捷口令：${acc.quickCode} ／ 手机号：${acc.phone}`
-                              : `账号：${acc.username}${acc.phone ? ` ／ 手机：${acc.phone}` : ''} ／ 密码：${acc.password}`}
-                          </div>
-                        </div>
-                        <div className="sk-auth-demo-btns">
-                          <button
-                            type="button"
-                            className="sk-auth-mini-btn"
-                            disabled={submitting}
-                            onClick={() => handleQuickDemoLogin(acc, false)}
-                          >
-                            填入
-                          </button>
-                          <button
-                            type="button"
-                            className="sk-auth-mini-btn sk-auth-mini-btn--primary"
-                            disabled={submitting}
-                            onClick={() => handleQuickDemoLogin(acc, true)}
-                          >
-                            一键体验
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
+            <div className="sk-auth-demo-link-wrap">
+              <button
+                type="button"
+                className="sk-auth-demo-link"
+                onClick={() => setDemoModalOpen(true)}
+              >
+                演示模式？请点击此处
+              </button>
+            </div>
           </section>
         </div>
       </main>
+
+      {/* 演示模式：简洁身份选择弹窗（无明文账号密码与开发者信息） */}
+      {demoModalOpen && (
+        <div
+          className="sk-modal-backdrop"
+          onClick={() => !demoLoadingRole && setDemoModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="选择演示体验身份"
+        >
+          <div className="sk-modal-box" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 480 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+              <h3 style={{ margin: 0, fontSize: 18, color: '#0278c7' }}>选择体验身份</h3>
+              <button
+                type="button"
+                className="sk-btn-ghost"
+                style={{ minHeight: 34, padding: '4px 10px' }}
+                disabled={Boolean(demoLoadingRole)}
+                onClick={() => setDemoModalOpen(false)}
+                aria-label="关闭弹窗"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <p style={{ margin: '0 0 14px', fontSize: 13.5, color: '#5a6a7a', lineHeight: 1.6 }}>
+              无需输入账号密码，点击下方任意身份即可直接进入对应视角体验完整功能。
+            </p>
+            <div className="sk-auth-demo-role-grid">
+              {[
+                { key: 'department' as const, badge: '科室端', name: '陈主任', desc: '患者建档、终审发布与账号管理' },
+                { key: 'nurse' as const, badge: '护士端', name: '张晓梅（主管护师）', desc: '每日查房记录、初审与交接班' },
+                { key: 'patient' as const, badge: '患者端', name: '陈建国（68岁）', desc: '查看旅程地图、每日心情记录与呼吸答疑' },
+                { key: 'family' as const, badge: '家属端', name: '陈敏（女儿）', desc: '亲属代填区分、暖心祝福与出院随访' },
+              ].map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  className="sk-auth-demo-role-card"
+                  disabled={Boolean(demoLoadingRole)}
+                  onClick={() => handleDemoEnter(item.key, item.badge)}
+                >
+                  <div style={{ textAlign: 'left', minWidth: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 3 }}>
+                      <span className={`sk-auth-role-tag sk-auth-role-tag--${item.key}`}>{item.badge}</span>
+                      <strong style={{ fontSize: 15, color: '#1e293b' }}>{item.name}</strong>
+                    </div>
+                    <div style={{ fontSize: 12.5, color: '#5a6a7a' }}>{item.desc}</div>
+                  </div>
+                  <span className="sk-auth-demo-role-go">
+                    {demoLoadingRole === item.key ? '进入中...' : '进入 →'}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 登录前通用呼吸急症求助与隐私说明弹窗（不含任何患者个人隐私） */}
       {helpModalOpen && (
@@ -979,9 +899,9 @@ export const LoginPortal: React.FC<LoginPortalProps> = ({
               <div>3. 慢阻肺伴二氧化碳潴留患者请维持低流量吸氧（1 至 2 升/分），切勿自行盲目调大流量。</div>
             </div>
 
-            <div style={{ background: '#f6f2ea', borderRadius: 10, padding: 14, fontSize: 13.5, lineHeight: 1.7, color: '#334155' }}>
-              <strong>数据安全与隐私隔离说明：</strong>
-              <div>本平台全部患者个人医疗记录均受实名会话与角色权限保护，未登录前不展示任何个人病历信息；医护、患者与实名亲属按最小必要原则访问各自授权范围内的数据。</div>
+            <div style={{ background: '#f2f7fb', borderRadius: 10, padding: 14, fontSize: 13.5, lineHeight: 1.7, color: '#334155' }}>
+              <strong>隐私与信息保护说明：</strong>
+              <div>患者个人健康记录仅在登录后可见，不同身份只能查看各自授权范围内的内容，不会向无关人员公开。</div>
             </div>
 
             <div style={{ marginTop: 14, display: 'flex', justifyContent: 'flex-end' }}>

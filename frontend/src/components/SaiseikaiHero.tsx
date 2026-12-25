@@ -1,13 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import {
-  Building2,
-  ChevronRight,
-  Heart,
-  Lock,
-  Stethoscope,
-  UserRound,
-} from 'lucide-react';
-import { AuthUser, PatientRecord, PortalRole } from '../api';
+import { ChevronRight } from 'lucide-react';
+import { PatientRecord } from '../api';
 import { BlurText } from './motion/MotionPrimitives';
 import { FrostedBreathOrb3D } from './motion/FrostedBreathOrb3D';
 
@@ -52,19 +45,13 @@ const HERO_SLIDES: HeroSlide[] = [
 ];
 
 interface SaiseikaiHeroProps {
-  currentUser: AuthUser;
-  role: PortalRole;
   activePatient: PatientRecord;
-  onRequestSwitchRole: (targetRole: PortalRole) => void;
   onJumpB6: () => void;
   onOpenPatientProfile: () => void;
 }
 
 export const SaiseikaiHero: React.FC<SaiseikaiHeroProps> = ({
-  currentUser,
-  role,
   activePatient,
-  onRequestSwitchRole,
   onJumpB6,
   onOpenPatientProfile,
 }) => {
@@ -82,37 +69,6 @@ export const SaiseikaiHero: React.FC<SaiseikaiHeroProps> = ({
 
   const currentSlide = HERO_SLIDES[slideIndex] ?? HERO_SLIDES[0];
   const isWhiteCopy = currentSlide.copyTone === 'white';
-  const portals: Array<{
-    id: PortalRole;
-    title: string;
-    desc: string;
-    icon: React.ReactNode;
-  }> = [
-    {
-      id: 'department',
-      title: '科室管理',
-      desc: '建档、警报处置与终审投放',
-      icon: <Building2 size={26} strokeWidth={1.75} />,
-    },
-    {
-      id: 'nurse',
-      title: '责任护理',
-      desc: `当前负责：${activePatient.assignedNurseName}`,
-      icon: <Stethoscope size={26} strokeWidth={1.75} />,
-    },
-    {
-      id: 'patient',
-      title: '患者自述',
-      desc: `${activePatient.nickname}记录心情与看图`,
-      icon: <UserRound size={26} strokeWidth={1.75} />,
-    },
-    {
-      id: 'family',
-      title: '亲属陪伴',
-      desc: `${activePatient.familyAccounts.length} 位实名家属协同祝福`,
-      icon: <Heart size={26} strokeWidth={1.75} />,
-    },
-  ];
 
   return (
     <div className="no-print">
@@ -210,34 +166,6 @@ export const SaiseikaiHero: React.FC<SaiseikaiHeroProps> = ({
           </button>
         </div>
       </section>
-
-      {/* 济生会标志性跨界浮起四方实名入口坞（居家随访已收归至各端工作台下） */}
-      <div className="sk-portal-dock-band">
-        <div className="sk-portal-dock" role="tablist" aria-label="四方实名角色入口">
-          {portals.map((p) => {
-            const isCurrent = role === p.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                role="tab"
-                aria-selected={isCurrent}
-                className={`sk-portal-card ${isCurrent ? 'active' : 'sk-portal-card--locked'}`}
-                onClick={() => onRequestSwitchRole(p.id)}
-              >
-                <div className="sk-portal-icon-ring">{p.icon}</div>
-                <h2 className="sk-portal-card-title">
-                  {p.title}
-                  {!isCurrent && <Lock size={13} style={{ marginLeft: 5, opacity: 0.55 }} />}
-                </h2>
-                <p className="sk-portal-card-desc">
-                  {isCurrent ? `当前实名登录：${currentUser.displayName}` : `${p.desc}（需切换账号登录）`}
-                </p>
-              </button>
-            );
-          })}
-        </div>
-      </div>
     </div>
   );
 };

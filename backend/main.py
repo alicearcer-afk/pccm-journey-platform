@@ -25,6 +25,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any, Literal, Optional
@@ -76,6 +77,20 @@ from journey_rules import (
     sanitize_clinical_copy,
 )
 from medical_record_extractor import extract_medical_record_deterministic
+from medical_agent import (
+    build_local_enhanced_reply,
+    call_gemini_multiturn,
+    detect_and_execute_tools,
+    extract_clinical_metrics,
+    extract_image_text_offline,
+    get_session_history,
+    infer_context_from_history,
+)
+from swimlane_exporter import (
+    export_swimlane_csv,
+    export_swimlane_png,
+    export_swimlane_xlsx,
+)
 from swimlane_rules import (
     SWIMLANE_GEMINI_SYSTEM_PROMPT,
     build_structured_swimlane_matrix,
@@ -1156,7 +1171,10 @@ class AgentChatReq(BaseModel):
     patientId: str
     senderRole: Literal["patient", "family", "nurse", "department"] = "patient"
     senderName: str = "老陈"
-    message: str
+    message: str = ""
+    sessionId: Optional[str] = None
+    imageDataUrl: Optional[str] = None
+    imageName: Optional[str] = None
 
 
 class PasswordLoginReq(BaseModel):
@@ -1239,6 +1257,41 @@ def health() -> dict[str, Any]:
         "cloudSyncEnabled": is_postgres_enabled(),
         "time": now_str(),
     }
+
+
+class DemoEnterReq(BaseModel):
+    role: Literal["department", "nurse", "patient", "family"]
+
+
+_DEMO_ROLE_USERNAME_MAP = {
+    "department": "dept_admin",
+    "nurse": "nurse_zhang",
+    "patient": "D40826",
+    "family": "fam_daughter",
+}
+
+
+@app.post("/api/auth/demo-enter")
+def auth_demo_enter(req: DemoEnterReq, request: Request, response: Response) -> dict[str, Any]:
+    """免明文密码暴露的一键演示模式入口：仅允许切换至内置 4 类示范角色并签发正常会话。"""
+    init_db()
+    target_username = _DEMO_ROLE_USERNAME_MAP.get(req.role)
+    if not target_username:
+        raise HTTPException(status_code=400, detail="无效的演示身份")
+    conn = auth_conn()
+    row = conn.execute("SELECT * FROM auth_users WHERE username = ?", (target_username,)).fetchone()
+    conn.close()
+    if not row:
+        raise HTTPException(status_code=404, detail="未找到对应的演示账号")
+    user = serialize_user(row)
+    raw_token, expires_at = create_session(
+        user["id"],
+        remember_days=1,
+        user_agent=request.headers.get("user-agent", ""),
+    )
+    set_session_cookie(response, raw_token, remember_days=1)
+    record_audit("LOGIN_DEMO", user, target=user["username"], detail=f"演示模式进入角色 {user['role']}")
+    return {"ok": True, "user": user, "token": raw_token, "expiresAt": expires_at}
 
 
 @app.get("/api/auth/demo-accounts")
@@ -2930,6 +2983,48 @@ def get_patient_swimlane_matrix(
     return {"ok": True, **res}
 
 
+@app.get("/api/patients/{patient_id}/swimlane-matrix/export")
+def export_patient_swimlane_matrix(
+    patient_id: str,
+    format: Literal["xlsx", "csv", "png"] = "xlsx",
+    granularity: Literal["compact", "daily"] = "daily",
+    provenance: Literal["clinical", "research"] = "clinical",
+    user: dict[str, Any] = Depends(get_current_user),
+) -> Response:
+    """将实时构建的患者泳道矩阵表导出为 XLSX / CSV / 高清 PNG（严格仅医护可见）。"""
+    require_role(user, ("department", "nurse"), "泳道矩阵表属于临床内部专业视图，仅科室端与护士端可导出")
+    state = load_state()
+    p = find_patient(state, patient_id)
+    check_patient_access(user, p)
+    res = build_structured_swimlane_matrix(p, granularity=granularity, provenance=provenance)
+    matrix = res["matrix"]
+    safe_name = re.sub(r'[\\/:*?"<>|\s]+', "", str(p.get("name") or patient_id)) or patient_id
+
+    if format == "xlsx":
+        payload = export_swimlane_xlsx(matrix)
+        media_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        ext = "xlsx"
+    elif format == "csv":
+        payload = export_swimlane_csv(matrix)
+        media_type = "text/csv; charset=utf-8"
+        ext = "csv"
+    else:
+        payload = export_swimlane_png(matrix)
+        media_type = "image/png"
+        ext = "png"
+
+    filename = f"{safe_name}_全周期旅程泳道矩阵.{ext}"
+    encoded_name = urllib.parse.quote(filename)
+    return Response(
+        content=payload,
+        media_type=media_type,
+        headers={
+            "Content-Disposition": f"attachment; filename=\"swimlane.{ext}\"; filename*=UTF-8''{encoded_name}",
+            "Cache-Control": "no-store",
+        },
+    )
+
+
 @app.post("/api/patients/{patient_id}/swimlane-matrix/extract")
 def extract_text_into_swimlane_matrix(
     patient_id: str,
@@ -3325,33 +3420,88 @@ def agent_chat(
         else (f"{user['titleOrRelation']}（{user['displayName']}）" if user["role"] == "family" else user["displayName"])
     )
 
-    spo2_match = re.search(r"(?:血氧|指氧|spo2|SpO2)[^\d]{0,4}(\d{2,3})", req.message)
-    detected_spo2 = float(spo2_match.group(1)) if spo2_match else None
-    flow_match = re.search(r"(\d+(?:\.\d+)?)\s*升", req.message)
-    detected_flow = float(flow_match.group(1)) if flow_match else None
+    session_id = (req.sessionId or "default").strip() or "default"
+    user_message = (req.message or "").strip()
+    has_image = bool(req.imageDataUrl and req.imageDataUrl.strip())
+    if not user_message and not has_image:
+        raise HTTPException(status_code=400, detail="请输入文字或上传一张图片后再发送")
 
-    urgency, signals, guidance = assess_clinical_risk(req.message, detected_spo2, detected_flow)
+    if not user_message and has_image:
+        user_message = "请帮我看看这张图片里的数值或内容"
 
-    p["agentMessages"].append({
-        "id": f"ag_u_{int(dt.datetime.now().timestamp())}",
+    # 1. 多轮上下文记忆：获取同会话最近 10 条消息
+    session_history = get_session_history(p, session_id, limit=10)
+    history_ctx = infer_context_from_history(session_history)
+
+    # 2. 多模态图片解析（解码、大小防护 + 离线 OCR 文字提取用于硬规则安全筛查）
+    image_mime: Optional[str] = None
+    image_b64: Optional[str] = None
+    ocr_text = ""
+    ocr_engine = ""
+    stored_image_url: Optional[str] = None
+    if has_image and req.imageDataUrl:
+        image_mime, raw_img_bytes = _parse_data_url(req.imageDataUrl)
+        if len(raw_img_bytes) > 3 * 1024 * 1024:
+            raise HTTPException(status_code=400, detail="上传图片过大，请控制在 3MB 以内")
+        image_b64 = base64.b64encode(raw_img_bytes).decode("ascii")
+        stored_image_url = req.imageDataUrl
+        ocr_text, ocr_engine = extract_image_text_offline(raw_img_bytes, image_mime)
+
+    # 3. 联合文字 + 图片 OCR 做临床数值抽取与硬规则安全初筛（先于大模型）
+    combined_for_risk = " ".join(filter(None, [user_message, ocr_text]))
+    metrics = extract_clinical_metrics(combined_for_risk)
+    urgency, signals, guidance = assess_clinical_risk(
+        combined_for_risk,
+        metrics["spo2"],
+        metrics["oxygenFlow"],
+    )
+
+    # 4. 写入用户消息（保留 sessionId 与图片附件）
+    user_msg_obj: dict[str, Any] = {
+        "id": f"ag_u_{int(dt.datetime.now().timestamp() * 1000)}",
+        "sessionId": session_id,
         "role": "user",
         "senderName": actual_sender,
-        "text": req.message,
+        "text": user_message,
         "createdAt": now_str(),
-    })
+    }
+    if stored_image_url:
+        user_msg_obj["imageUrl"] = stored_image_url
+        user_msg_obj["imageName"] = (req.imageName or "问诊照片").strip()
+    if ocr_text:
+        user_msg_obj["ocrText"] = ocr_text[:240]
+    p["agentMessages"].append(user_msg_obj)
 
+    # 5. 权限感知工具调用与页面联动执行（可真落库打卡/记心情、开旅程卡片、开急救卡、切大字等）
+    executed_actions, _ = detect_and_execute_tools(
+        message=user_message,
+        combined_text=combined_for_risk,
+        metrics=metrics,
+        urgency=urgency,
+        signals=signals,
+        guidance=guidance,
+        patient=p,
+        user=user,
+        actual_sender=actual_sender,
+        now_str_fn=now_str,
+    )
+
+    # 6. 红/黄风险实时写入医院后台预警队列
     triggered_alert = None
     if urgency in ("red", "yellow"):
+        raw_desc = user_message
+        if has_image and ocr_text:
+            raw_desc = f"{user_message}（图片识别：{ocr_text[:100]}）"
         triggered_alert = {
-            "id": f"al_chat_{int(dt.datetime.now().timestamp())}",
+            "id": f"al_chat_{int(dt.datetime.now().timestamp() * 1000)}",
             "patientId": p["id"],
             "patientName": p["name"],
             "bedNo": p["bedNo"],
             "severity": urgency,
-            "title": "AI 问诊对话触发送医红线警报！" if urgency == "red" else "AI 问诊对话识别波动风险",
-            "source": f"医疗 AI 智能体自由答疑（{actual_sender}）",
+            "title": "问诊对话触发送医红线警报！" if urgency == "red" else "问诊对话识别波动风险",
+            "source": f"呼吸守护助手{'（含图片识别）' if has_image else ''}（{actual_sender}）",
             "detectedSignals": signals,
-            "rawInput": req.message,
+            "rawInput": raw_desc,
             "patientGuidance": guidance,
             "createdAt": now_str(),
             "status": "open",
@@ -3359,33 +3509,68 @@ def agent_chat(
         }
         p["alerts"].insert(0, triggered_alert)
 
-    context_prompt = (
-        f"你是北京大学医学部呼吸与危重症医学科「呼吸守护 AI 随访智能体」。\n"
-        f"当前患者个人数据库（双模型交汇）：\n"
-        f"- 患者：{p['name']}（{p['gender']}，{p['age']}岁，床号 {p['bedNo']}）\n"
+    # 7. 构造多轮 + 多模态 + 工具回执系统提示词，优先纯 Gemini 2.5 Flash，离线回退本地专科引擎
+    actions_brief = (
+        "；".join(f"{a['title']}（{a['detail']}）" for a in executed_actions)
+        if executed_actions
+        else "无"
+    )
+    system_prompt = (
+        f"你是北京大学医学部呼吸与危重症医学科「呼吸守护助手」。\n"
+        f"当前患者个人档案：\n"
+        f"- 患者：{p['name']}（{p['gender']}，{p['age']}岁，床号 {p['bedNo']}，状态：{'已出院居家随访' if p.get('isDischarged') else '在院治疗中'}）\n"
         f"- 临床诊断：{'；'.join(p['diagnoses'])}\n"
         f"- 过敏史与高危红线：{p['allergies']}；{'；'.join(p['highRiskAlerts'])}\n"
         f"- 当前用药与氧疗：{'；'.join(p['currentMedications'])}\n"
         f"- 最近居家周总结：{p['postDischargeWeeks'][-1]['summary'] if p['postDischargeWeeks'] else '在院中'}\n"
-        f"- 系统安全初筛结果：风险等级={urgency}，信号={signals}\n\n"
+        f"- 系统安全初筛：风险等级={urgency}，信号={signals}\n"
+        f"- 本轮系统已自动执行的操作：{actions_brief}\n\n"
         f"回答铁律：\n"
-        f"1. 用温和、适老、通俗易懂的简体中文分条作答（120字以内），绝不用中圆点与刺激性字眼；\n"
-        f"2. 若风险等级为 red，第一句必须明确提示立刻拨打 120 送医及半坐低流量吸氧；\n"
-        f"3. 绝不擅自建议患者停药、改药量或自行调大吸氧流量。\n\n"
-        f"{actual_sender}提问：{req.message}"
+        f"1. 请结合前几轮对话上下文连贯作答；用温和、适老、清晰易懂的简体中文分条回复（150字以内），绝不用中圆点与刺激性字眼；\n"
+        f"2. 若用户上传了血氧仪、药盒或化验单照片，请先准确报出图中关键数值或药名再给建议；\n"
+        f"3. 若系统已执行页面操作或代打卡，请简短确认结果，不要重复编造未执行的操作；\n"
+        f"4. 若风险等级为 red，第一句必须明确提示立刻拨打 120 送医及半坐低流量吸氧；\n"
+        f"5. 绝不擅自建议患者停药、改药量或自行调大吸氧流量。"
     )
-    ai_reply = call_gemini_text(context_prompt, x_gemini_key)
-    if not ai_reply:
-        ai_reply = local_medical_agent_reply(p, req.message, urgency, signals, guidance)
+    current_prompt_text = f"{actual_sender}提问：{user_message}"
+    if ocr_text:
+        current_prompt_text += f"\n（附带图片文字识别参考：{ocr_text[:200]}）"
 
-    reply_msg = {
-        "id": f"ag_a_{int(dt.datetime.now().timestamp())}",
+    ai_reply = call_gemini_multiturn(
+        system_prompt=system_prompt,
+        history=session_history,
+        current_user_text=current_prompt_text,
+        image_mime=image_mime,
+        image_b64=image_b64,
+        api_key=x_gemini_key,
+    )
+    if not ai_reply:
+        ai_reply = build_local_enhanced_reply(
+            patient=p,
+            question=user_message,
+            urgency=urgency,
+            signals=signals,
+            guidance=guidance,
+            metrics=metrics,
+            ocr_text=ocr_text,
+            has_image=has_image,
+            history_ctx=history_ctx,
+            executed_actions=executed_actions,
+            fallback_base_reply_fn=local_medical_agent_reply,
+        )
+
+    reply_msg: dict[str, Any] = {
+        "id": f"ag_a_{int(dt.datetime.now().timestamp() * 1000)}",
+        "sessionId": session_id,
         "role": "assistant",
         "text": ai_reply,
         "urgency": urgency,
         "signals": signals,
+        "actions": executed_actions,
+        "memoryTurns": history_ctx["turnsCount"],
+        "ocrEngine": ocr_engine if has_image else "",
         "createdAt": now_str(),
-        "disclaimer": "AI 照护参考，不替代医生面诊与处方调整",
+        "disclaimer": "内容仅供参考，不替代医生面诊与处方调整",
         "usedGemini": bool(x_gemini_key or os.environ.get("GEMINI_API_KEY")),
     }
     p["agentMessages"].append(reply_msg)
@@ -3395,6 +3580,8 @@ def agent_chat(
         "ok": True,
         "reply": reply_msg,
         "urgency": urgency,
+        "actions": executed_actions,
+        "memoryTurns": history_ctx["turnsCount"],
         "triggeredAlert": triggered_alert,
         "state": filter_state_for_user(state, user),
     }
@@ -3473,39 +3660,14 @@ def ocr_extract(
             return {"ok": True, "text": "", "engine": "Gemini 2.5 Flash 视觉"}
         return {"ok": True, "text": gem_text.strip(), "engine": "Gemini 2.5 Flash 视觉"}
 
-    if sys.platform != "darwin":
-        raise HTTPException(
-            status_code=400,
-            detail="云端服务器当前未配置 Gemini API Key，无法执行离线图片 OCR；请在页面右上角填写 Gemini API Key 后重试。",
-        )
+    offline_text, offline_engine = extract_image_text_offline(raw_bytes, mime_type)
+    if offline_engine:
+        return {"ok": True, "text": offline_text, "engine": offline_engine}
 
-    ext = ".png"
-    if "jpeg" in mime_type or "jpg" in mime_type:
-        ext = ".jpg"
-    elif "webp" in mime_type:
-        ext = ".webp"
-    tmp_path = None
-    try:
-        with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as tf:
-            tf.write(raw_bytes)
-            tmp_path = tf.name
-        ocr_bin = Path(__file__).resolve().parent / "mac_vision_ocr"
-        if ocr_bin.exists():
-            cmd = [str(ocr_bin), tmp_path]
-        else:
-            cmd = ["swift", str(Path(__file__).resolve().parent / "mac_vision_ocr.swift"), tmp_path]
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
-        if proc.returncode != 0:
-            raise HTTPException(status_code=500, detail=f"本机 OCR 识别异常：{proc.stderr.strip()[:160]}")
-        lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
-        merged = "，".join(lines)
-        return {"ok": True, "text": merged, "engine": "macOS Vision 中文高精度 OCR"}
-    finally:
-        if tmp_path and os.path.exists(tmp_path):
-            try:
-                os.unlink(tmp_path)
-            except OSError:
-                pass
+    raise HTTPException(
+        status_code=400,
+        detail="当前服务器未检测到离线 OCR 引擎且未配置 Gemini Key，无法执行图片识别。",
+    )
 
 
 _WHISPER_MODEL: Any = None
@@ -3618,7 +3780,7 @@ class TtsSpeakReq(BaseModel):
     rate: int = 175
 
 
-_TTS_CACHE: dict[str, bytes] = {}
+from tts_engine import synthesize_natural_chinese_speech, warmup_tts_model_async
 
 
 @app.post("/api/tts/speak")
@@ -3626,53 +3788,26 @@ def tts_speak_chinese(
     req: TtsSpeakReq,
     user: dict[str, Any] = Depends(get_current_user),
 ) -> Response:
-    """使用 macOS 本机原生中文普通话语音引擎（Tingting）实时合成清晰 WAV 音频流，根治内置浏览器 speechSynthesis 无声问题。"""
-    import hashlib
-
+    """使用温暖自然的标贝神经女声（Matcha-TTS + Vocos 22kHz）/ 云端神经语音实时合成清晰中文音频。"""
     clean = re.sub(r"\s+", " ", (req.text or "").strip())
     if not clean:
         raise HTTPException(status_code=400, detail="待播报文本不能为空")
-    clean = clean[:600]
     rate = max(120, min(240, int(req.rate or 175)))
-    cache_key = hashlib.sha256(f"{rate}:{clean}".encode("utf-8")).hexdigest()
-    cached = _TTS_CACHE.get(cache_key)
-    if cached:
-        return Response(content=cached, media_type="audio/wav", headers={"Cache-Control": "no-store"})
+    result = synthesize_natural_chinese_speech(clean, rate=rate)
+    if result is None:
+        raise HTTPException(status_code=501, detail="当前环境暂未启用神经语音引擎，自动切换浏览器自然中文声线")
+    audio_bytes, media_type, engine_tag = result
+    return Response(
+        content=audio_bytes,
+        media_type=media_type,
+        headers={
+            "Cache-Control": "private, max-age=86400",
+            "X-TTS-Engine": engine_tag,
+        },
+    )
 
-    if not shutil.which("say"):
-        raise HTTPException(status_code=501, detail="云端自动切换为浏览器内置中文语音播报")
 
-    tmp_wav = ""
-    try:
-        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
-            tmp_wav = tf.name
-        proc = subprocess.run(
-            ["say", "-v", "Tingting", "-r", str(rate), "--data-format=LEI16@22050", "-o", tmp_wav, clean],
-            capture_output=True,
-            text=True,
-            timeout=25,
-        )
-        if proc.returncode != 0 or not os.path.exists(tmp_wav) or os.path.getsize(tmp_wav) < 100:
-            # 兜底不指定声音使用系统默认中文语音
-            proc2 = subprocess.run(
-                ["say", "-r", str(rate), "--data-format=LEI16@22050", "-o", tmp_wav, clean],
-                capture_output=True,
-                text=True,
-                timeout=25,
-            )
-            if proc2.returncode != 0 or not os.path.exists(tmp_wav):
-                raise HTTPException(status_code=500, detail=f"系统语音合成失败：{proc.stderr or proc2.stderr}")
-        wav_bytes = Path(tmp_wav).read_bytes()
-        if len(_TTS_CACHE) >= 32:
-            _TTS_CACHE.pop(next(iter(_TTS_CACHE)))
-        _TTS_CACHE[cache_key] = wav_bytes
-        return Response(content=wav_bytes, media_type="audio/wav", headers={"Cache-Control": "no-store"})
-    finally:
-        if tmp_wav and os.path.exists(tmp_wav):
-            try:
-                os.unlink(tmp_wav)
-            except OSError:
-                pass
+warmup_tts_model_async()
 
 
 # ==============================================================================

@@ -34,6 +34,7 @@ interface JourneyMapCanvasProps {
   patient: PatientRecord;
   geminiKey: string;
   highlightedNodeId: string | null;
+  requestedNodeOpen?: { nodeId: string; seq: number } | null;
   onStateUpdated: (next: AppState, toastMsg?: string) => void;
   onJumpSwimlane: (nodeId: string) => void;
   onOpenEmergencyCard: () => void;
@@ -47,6 +48,7 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
   patient,
   geminiKey,
   highlightedNodeId,
+  requestedNodeOpen,
   onStateUpdated,
   onJumpSwimlane,
   onOpenEmergencyCard,
@@ -128,6 +130,14 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
       }
     }
   }, [patient.journeyNodes, selectedNode?.id]);
+
+  useEffect(() => {
+    if (!requestedNodeOpen?.nodeId) return;
+    const target = patient.journeyNodes.find((n) => n.id === requestedNodeOpen.nodeId);
+    if (target) {
+      openNodeReader(target);
+    }
+  }, [requestedNodeOpen?.seq, requestedNodeOpen?.nodeId]);
 
   const openNodeReader = (node: JourneyNode) => {
     setSelectedNode(node);
@@ -459,7 +469,7 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
               style={{
                 padding: '18px 22px',
                 borderRadius: 12,
-                background: '#f6f2ea',
+                background: '#f2f7fb',
                 border: '1px solid #e2ddd4',
                 fontSize: 14,
                 color: '#455565',
@@ -492,7 +502,7 @@ export const JourneyMapCanvas: React.FC<JourneyMapCanvasProps> = ({
                     </span>
                   </div>
                   <div style={{ fontSize: 12.5, color: '#676767', marginTop: 2 }}>
-                    {patient.diagnoses[0]}
+                    主管医生：{patient.doctor} ／ 责任护士：{patient.assignedNurseName}
                   </div>
                 </div>
                 <button
